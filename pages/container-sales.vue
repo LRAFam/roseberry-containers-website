@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-if="route.path === '/container-sales'">
     <Header />
     <main>
       <!-- Hero Section -->
@@ -21,7 +21,7 @@
               Shipping Containers<br><span class="hero-gold-text">For Sale Across the UK</span>
             </h1>
             <p class="text-xl text-gray-300 mb-8 max-w-2xl">
-              10ft, 20ft and 40ft containers — 1-trip new condition and quality used stock. Fast delivery from {{ DEPOT_COUNT }} UK depots. Same-day response guaranteed.
+              10ft, 20ft and 40ft containers in 1-trip new condition or quality used grades. Fast delivery from {{ DEPOT_COUNT }} UK depots. Same-day response guaranteed.
             </p>
             <div class="flex flex-col sm:flex-row gap-4 mb-12">
               <a href="#containers" class="btn-primary">
@@ -77,7 +77,7 @@
               <span class="w-8 h-px bg-amber-500"></span>
             </div>
             <h2 class="heading-lg text-gray-900 mb-4">Containers Available Now</h2>
-            <p class="text-xl text-gray-500 max-w-2xl mx-auto">New 1-trip and quality used stock across all sizes. Delivered direct from our {{ DEPOT_COUNT }} UK depots — same-day response on all enquiries.</p>
+            <p class="text-xl text-gray-500 max-w-2xl mx-auto">New 1-trip and quality used stock across all sizes. Delivered direct from our {{ DEPOT_COUNT }} UK depots, with a same-day response on all enquiries.</p>
           </div>
 
           <!-- Main Size Cards -->
@@ -99,7 +99,7 @@
                     <h3 class="text-3xl font-bold text-gray-900">10ft Container</h3>
                     <span class="text-gray-400 font-medium text-sm">Compact</span>
                   </div>
-                  <p class="text-gray-500 mb-6">Perfect where space is tight — driveways, gardens, small yards. Ideal for tool storage, garden use, or small workshop conversion. Available used (Grade A/B) or new 1-trip condition.</p>
+                  <p class="text-gray-500 mb-6">Suitable where space is tight, including driveways, gardens and small yards. Ideal for tool storage, garden use or small workshop conversions. Available used (Grade A/B) or in new 1-trip condition.</p>
                   <div class="grid grid-cols-3 gap-4 mb-6 p-4 bg-gray-50 rounded-xl text-center text-sm">
                     <div><div class="font-bold text-gray-900">10' × 8'</div><div class="text-gray-500 text-xs mt-0.5">Footprint</div></div>
                     <div class="border-x border-gray-200"><div class="font-bold text-gray-900">8'6"</div><div class="text-gray-500 text-xs mt-0.5">Height</div></div>
@@ -108,10 +108,10 @@
                   <div class="flex flex-col gap-3">
                     <div class="flex gap-3">
                       <button @click="openEnquiry('10ft Container (Used)')" class="flex-1 py-3 px-4 border-2 border-primary-700 text-primary-700 font-semibold rounded-xl hover:bg-primary-700 hover:text-white transition-all duration-200 text-sm">
-                        Enquire — Used
+                        Enquire about used
                       </button>
                       <button @click="openEnquiry('10ft Container (1-Trip New)')" class="flex-1 py-3 px-4 bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-xl transition-all duration-200 text-sm">
-                        Enquire — 1-Trip
+                        Enquire about 1-trip
                       </button>
                     </div>
                     <NuxtLink to="/container-sales/10ft-containers" class="text-center text-sm text-primary-700 font-semibold hover:text-primary-900 transition-colors">
@@ -130,7 +130,7 @@
                     <h3 class="text-3xl font-bold text-gray-900">20ft Container</h3>
                     <span class="text-gray-400 font-medium text-sm">Most Popular</span>
                   </div>
-                  <p class="text-gray-500 mb-6">The industry standard — holds the equivalent of a 3-bedroom home. Trusted by businesses, builders, and homeowners across the UK for secure on-site storage. Available used or 1-trip new.</p>
+                  <p class="text-gray-500 mb-6">The industry standard, holding the equivalent of a 3-bedroom home. Used by businesses, builders and homeowners across the UK for secure on-site storage. Available used or 1-trip new.</p>
                   <div class="grid grid-cols-3 gap-4 mb-6 p-4 bg-gray-50 rounded-xl text-center text-sm">
                     <div><div class="font-bold text-gray-900">20' × 8'</div><div class="text-gray-500 text-xs mt-0.5">Footprint</div></div>
                     <div class="border-x border-gray-200"><div class="font-bold text-gray-900">8'6"</div><div class="text-gray-500 text-xs mt-0.5">Height</div></div>
@@ -139,10 +139,10 @@
                   <div class="flex flex-col gap-3">
                     <div class="flex gap-3">
                       <button @click="openEnquiry('20ft Container (Used)')" class="flex-1 py-3 px-4 border-2 border-primary-700 text-primary-700 font-semibold rounded-xl hover:bg-primary-700 hover:text-white transition-all duration-200 text-sm">
-                        Enquire — Used
+                        Enquire about used
                       </button>
                       <button @click="openEnquiry('20ft Container (1-Trip New)')" class="flex-1 py-3 px-4 bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-xl transition-all duration-200 text-sm">
-                        Enquire — 1-Trip
+                        Enquire about 1-trip
                       </button>
                     </div>
                     <NuxtLink to="/container-sales/20ft-containers" class="text-center text-sm text-primary-700 font-semibold hover:text-primary-900 transition-colors">
@@ -176,7 +176,7 @@
                     <h3 class="text-3xl font-bold text-gray-900">40ft Container</h3>
                     <span class="text-gray-400 font-medium text-sm">Maximum Capacity</span>
                   </div>
-                  <p class="text-gray-500 mb-6">Our largest standard size — unbeatable capacity for large-scale storage, industrial use, or container conversions. Standard and Hi-Cube (9'6" height) options available new or used.</p>
+                  <p class="text-gray-500 mb-6">Our largest standard size, with capacity for large-scale storage, industrial use or container conversions. Standard and Hi-Cube (9'6" height) options are available new or used.</p>
                   <div class="grid grid-cols-3 gap-4 mb-6 p-4 bg-gray-50 rounded-xl text-center text-sm">
                     <div><div class="font-bold text-gray-900">40' × 8'</div><div class="text-gray-500 text-xs mt-0.5">Footprint</div></div>
                     <div class="border-x border-gray-200"><div class="font-bold text-gray-900">8'6" / 9'6"</div><div class="text-gray-500 text-xs mt-0.5">Std / Hi-Cube</div></div>
@@ -185,10 +185,10 @@
                   <div class="flex flex-col gap-3">
                     <div class="flex gap-3">
                       <button @click="openEnquiry('40ft Container (Used)')" class="flex-1 py-3 px-4 border-2 border-primary-700 text-primary-700 font-semibold rounded-xl hover:bg-primary-700 hover:text-white transition-all duration-200 text-sm">
-                        Enquire — Used
+                        Enquire about used
                       </button>
                       <button @click="openEnquiry('40ft Container (1-Trip New)')" class="flex-1 py-3 px-4 bg-amber-500 hover:bg-amber-600 text-white font-semibold rounded-xl transition-all duration-200 text-sm">
-                        Enquire — 1-Trip
+                        Enquire about 1-trip
                       </button>
                     </div>
                     <NuxtLink to="/container-sales/40ft-containers" class="text-center text-sm text-primary-700 font-semibold hover:text-primary-900 transition-colors">
@@ -234,7 +234,7 @@
               </div>
               <div class="p-6">
                 <h3 class="text-xl font-bold text-gray-900 mb-2">Hi-Cube Container</h3>
-                <p class="text-gray-500 text-sm mb-4">1ft extra headroom over standard — perfect for conversion projects, bulky items, or anyone wanting more usable interior space.</p>
+                <p class="text-gray-500 text-sm mb-4">One foot of extra headroom over standard containers, suitable for conversion projects, bulky items or anyone needing more usable interior space.</p>
                 <ul class="space-y-1.5 text-gray-600 text-sm mb-5">
                   <li class="flex items-center gap-2"><svg class="w-4 h-4 text-amber-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>9'6" internal height</li>
                   <li class="flex items-center gap-2"><svg class="w-4 h-4 text-amber-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Available in 20ft &amp; 40ft</li>
@@ -255,7 +255,7 @@
               </div>
               <div class="p-6">
                 <h3 class="text-xl font-bold text-gray-900 mb-2">Container Conversions</h3>
-                <p class="text-gray-500 text-sm mb-4">Fully converted containers — garden offices, workshops, retail units, and more. Basic shell to fully fitted and ready to use.</p>
+                <p class="text-gray-500 text-sm mb-4">Fully converted containers for garden offices, workshops, retail units and more. Available as a basic shell or fully fitted and ready to use.</p>
                 <ul class="space-y-1.5 text-gray-600 text-sm mb-5">
                   <li class="flex items-center gap-2"><svg class="w-4 h-4 text-amber-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Basic partial or fully fitted</li>
                   <li class="flex items-center gap-2"><svg class="w-4 h-4 text-amber-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Electrics, insulation &amp; cladding</li>
@@ -288,7 +288,7 @@
                 </div>
                 <h3 class="text-xl font-bold text-white">1-Trip New</h3>
               </div>
-              <p class="text-gray-300 text-sm leading-relaxed mb-4">Used just once to ship cargo from the manufacturer — as close to brand new as a shipping container gets. Pristine interior, minimal exterior wear. Ideal for conversions, offices, and premium storage.</p>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">Used once to ship cargo from the manufacturer, so it is as close to brand new as a shipping container gets. Expect a pristine interior and minimal exterior wear. Ideal for conversions, offices and premium storage.</p>
               <div class="text-amber-300 text-xs font-semibold uppercase tracking-wide">Best for: Conversions · Premium storage · Long term</div>
             </div>
             <div class="bg-white/5 border border-white/10 rounded-2xl p-8">
@@ -308,12 +308,12 @@
                 </div>
                 <h3 class="text-xl font-bold text-white">Grade B Used</h3>
               </div>
-              <p class="text-gray-300 text-sm leading-relaxed mb-4">Fully functional and watertight with more visible surface wear — dents, surface rust, and faded paintwork are normal. Structurally solid and checked before despatch. Our most cost-effective option.</p>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">Fully functional and watertight with more visible surface wear. Dents, surface rust and faded paintwork are normal. Each unit is structurally sound and checked before despatch. This is our most cost-effective option.</p>
               <div class="text-gray-400 text-xs font-semibold uppercase tracking-wide">Best for: Tight budgets · Short-term · Site storage</div>
             </div>
           </div>
           <div class="text-center mt-10">
-            <p class="text-gray-400 text-sm">Not sure which grade is right for you? <button @click="openEnquiry('Container Grade Advice')" class="text-amber-400 hover:text-amber-300 underline underline-offset-2 transition-colors">Ask us for advice</button> — we'll recommend the best option for your use case.</p>
+            <p class="text-gray-400 text-sm">Not sure which grade is right for you? <button @click="openEnquiry('Container Grade Advice')" class="text-amber-400 hover:text-amber-300 underline underline-offset-2 transition-colors">Ask us for advice</button> and we'll recommend the best option for your use case.</p>
           </div>
         </div>
       </section>
@@ -432,7 +432,7 @@
           </button>
 
           <h3 class="text-2xl font-bold text-gray-900 mb-1">Container Enquiry</h3>
-          <p class="text-gray-500 mb-6 text-sm">Interested in a <strong>{{ enquirySubject }}</strong> — fill in your details and we'll be in touch.</p>
+          <p class="text-gray-500 mb-6 text-sm">Interested in a <strong>{{ enquirySubject }}</strong>? Fill in your details and we'll be in touch.</p>
 
           <form @submit.prevent="submitEnquiry" class="space-y-4">
             <div>
@@ -469,13 +469,16 @@
       </div>
     </Teleport>
   </div>
+  <NuxtPage v-else />
 </template>
 
 <script setup lang="ts">
 import { containerSalesFaqs, faqPageSchema, localBusinessProvider } from '~/utils/container-sales-seo'
 import { DEPOT_COUNT } from '~/utils/depots'
 
-useHead({
+const route = useRoute()
+
+useHead(() => route.path === '/container-sales' ? ({
   title: 'Buy Shipping Containers UK | New & Used 10ft, 20ft, 40ft | Roseberry',
   meta: [
     { name: 'description', content: `Buy new 1-trip and quality used 10ft, 20ft and 40ft shipping containers from Roseberry Containers. 20ft from £950 + VAT, ${DEPOT_COUNT} UK depots, nationwide delivery. Get a free quote today.` },
@@ -517,7 +520,7 @@ useHead({
       innerHTML: JSON.stringify(faqPageSchema(containerSalesFaqs)),
     },
   ]
-})
+}) : {})
 
 const config = useRuntimeConfig()
 const clientId = config.public.clientId
@@ -533,17 +536,17 @@ const trustBar = [
 const whyUs = [
   {
     title: 'Rigorous Quality Checks',
-    body: 'Every container — 1-trip or used — passes inspection before despatch. No nasty surprises on delivery.',
+    body: 'Every container, whether 1-trip or used, passes inspection before despatch. No nasty surprises on delivery.',
     icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>',
   },
   {
     title: 'Transparent Pricing',
-    body: 'No hidden costs. Get a clear quote upfront — delivery, placement, and VAT included so you know exactly what you\'re paying.',
+    body: 'No hidden costs. Get a clear quote upfront that includes delivery, placement and VAT so you know exactly what you\'re paying.',
     icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>',
   },
   {
     title: 'Expert Site Delivery',
-    body: 'Our drivers are experienced with all access types — narrow lanes, sloped ground, tight yards. We place the container where you need it.',
+    body: 'Our drivers are experienced with narrow lanes, sloped ground and tight yards. We place the container where you need it.',
     icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1"/>',
   },
   {
@@ -553,12 +556,12 @@ const whyUs = [
   },
   {
     title: 'Built to Last 25+ Years',
-    body: 'Corten steel construction — designed to be watertight, weather-resistant, and structurally sound for decades with minimal maintenance.',
+    body: 'Corten steel construction is designed to be watertight, weather-resistant and structurally sound for decades with minimal maintenance.',
     icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/>',
   },
   {
     title: 'Versatile by Design',
-    body: 'From simple on-site storage to full bespoke conversions — containers are the most adaptable modular structure available. We stock them all.',
+    body: 'From simple on-site storage to full bespoke conversions, containers are adaptable modular structures. We stock options for a wide range of uses.',
     icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>',
   },
 ]

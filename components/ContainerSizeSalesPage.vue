@@ -97,6 +97,8 @@
         subtitle="Answers to the most common questions about buying this size."
       />
 
+      <DeliveryEvidenceSection />
+
       <DepotLinksSection
         :title="`Buy ${sizeLabel} Containers from Your Nearest Depot`"
         :subtitle="`We deliver ${sizeLabel} shipping containers nationwide from ${DEPOT_COUNT} UK depot locations.`"

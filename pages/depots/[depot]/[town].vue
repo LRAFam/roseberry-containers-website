@@ -74,6 +74,14 @@
         </div>
       </section>
 
+      <DepotPricingSection :location-name="town.name" :depot-name="town.parentDepotName" />
+
+      <DeliveryAccessSection
+        :location-name="town.name"
+        :route-summary="parentDepot.deliveryRoutes"
+        :access-summary="parentDepot.accessConsiderations"
+      />
+
       <section class="section-padding bg-gray-50">
         <div class="container-custom">
           <h2 class="heading-lg text-gray-900 mb-6 text-center">Also Covered from {{ town.parentDepotName }}</h2>
@@ -89,6 +97,8 @@
           </div>
         </div>
       </section>
+
+      <DeliveryEvidenceSection />
 
       <section class="section-padding bg-white border-t border-gray-100">
         <div class="container-custom max-w-3xl">

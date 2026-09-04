@@ -1,4 +1,5 @@
-import { SITE_URL } from './depots'
+import { depotPageUrl, SITE_URL } from './depots'
+import { containerOfferCatalogSchema } from './container-product-data'
 
 export const TRUSTPILOT_RATING = {
   ratingValue: 4.3,
@@ -26,7 +27,7 @@ export const containerSalesFaqs: ContainerFaq[] = [
   },
   {
     question: 'What is a 1-trip shipping container?',
-    answer: 'A 1-trip container has made a single journey from the manufacturer with cargo inside. It is effectively new — pristine interior, minimal exterior wear — and is the best choice for conversions, offices and long-term premium storage.',
+    answer: 'A 1-trip container has made a single journey from the manufacturer with cargo inside. It is effectively new, with a pristine interior and minimal exterior wear. It is the best choice for conversions, offices and long-term premium storage.',
   },
   {
     question: 'What is the difference between Grade A and Grade B used containers?',
@@ -34,7 +35,7 @@ export const containerSalesFaqs: ContainerFaq[] = [
   },
   {
     question: 'What sizes of shipping containers can I buy?',
-    answer: 'Roseberry Containers supply 10ft, 20ft and 40ft shipping containers for sale. The 20ft is the most popular size for general storage and site use. Hi-cube and side-opening variants are also available — contact us for availability.',
+    answer: 'Roseberry Containers supply 10ft, 20ft and 40ft shipping containers for sale. The 20ft is the most popular size for general storage and site use. Hi-cube and side-opening variants are also available. Contact us for availability.',
   },
   {
     question: 'How much does container delivery cost?',
@@ -42,7 +43,7 @@ export const containerSalesFaqs: ContainerFaq[] = [
   },
   {
     question: 'Are your containers wind and watertight?',
-    answer: 'Yes. Every container we sell — whether 1-trip new or used — is inspected to ensure it is structurally sound, wind and watertight before despatch.',
+    answer: 'Yes. Every container we sell, whether 1-trip new or used, is inspected to ensure it is structurally sound, wind and watertight before despatch.',
   },
   {
     question: 'Do I need planning permission for a shipping container?',
@@ -100,9 +101,11 @@ export type DepotSchemaInput = {
   postalCode?: string
   areasServed?: string[]
   heroImage?: string
+  deliveryRoutes: string
+  accessConsiderations: string
 }
 
-export function depotFaqs(depot: Pick<DepotSchemaInput, 'name' | 'region' | 'addressLocality'>): ContainerFaq[] {
+export function depotFaqs(depot: Pick<DepotSchemaInput, 'name' | 'region' | 'addressLocality' | 'deliveryRoutes' | 'accessConsiderations'>): ContainerFaq[] {
   const locality = depot.addressLocality || depot.name
   return [
     {
@@ -120,6 +123,14 @@ export function depotFaqs(depot: Pick<DepotSchemaInput, 'name' | 'region' | 'add
     {
       question: `How do I get a quote for a container in ${depot.name}?`,
       answer: `Call us on 07793 251550 or submit an enquiry through our website. We respond the same day with a clear quote covering the container, delivery to your ${locality} address and VAT.`,
+    },
+    {
+      question: `Which routes do you use for container delivery from ${depot.name}?`,
+      answer: `Our common ${depot.name} delivery routes are ${depot.deliveryRoutes} The final route depends on your postcode, vehicle access and any local restrictions.`,
+    },
+    {
+      question: `What site access is needed for a container delivery near ${depot.name}?`,
+      answer: `We confirm site access before every ${depot.name} delivery. ${depot.accessConsiderations} Send the entrance width, turning space, overhead clearance, ground condition, placement distance and site photos so we can choose the right vehicle.`,
     },
   ]
 }
@@ -151,7 +162,7 @@ export function depotBreadcrumbSchema(depot: Pick<DepotSchemaInput, 'slug' | 'na
         '@type': 'ListItem',
         position: 4,
         name: depot.name,
-        item: `${SITE_URL}/depots/${depot.slug}`,
+        item: depotPageUrl(depot.slug),
       },
     ],
   }
@@ -165,10 +176,11 @@ export function depotLocalBusinessSchema(depot: DepotSchemaInput) {
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    name: `Roseberry Containers — ${depot.name}`,
+    name: `Roseberry Containers | ${depot.name}`,
     description: `Buy shipping containers near ${depot.name}, ${depot.region}. Roseberry Containers supply 10ft, 20ft and 40ft containers with fast local delivery.`,
-    url: `${SITE_URL}/depots/${depot.slug}`,
+    url: depotPageUrl(depot.slug),
     telephone: '+447793251550',
+    priceRange: '£950–£3,050 plus VAT and delivery',
     image: depot.heroImage ? `${SITE_URL}${depot.heroImage}` : `${SITE_URL}/logo.jpg`,
     address: {
       '@type': 'PostalAddress',
@@ -184,6 +196,7 @@ export function depotLocalBusinessSchema(depot: DepotSchemaInput) {
       name: 'Roseberry Containers',
       url: SITE_URL,
     },
+    hasOfferCatalog: containerOfferCatalogSchema(depot.name),
     aggregateRating: aggregateRatingSchema(),
   }
 }
@@ -208,6 +221,10 @@ export function townFaqs(town: {
     {
       question: `How do I get a quote for a container in ${town.name}?`,
       answer: `Call us on 07793 251550 or submit an enquiry through our website. We respond the same day with a clear quote covering the container, delivery to ${town.name} and VAT.`,
+    },
+    {
+      question: `What access information do you need for delivery in ${town.name}?`,
+      answer: `We check access before every ${town.name} delivery. Send the narrowest entrance width, available turning space, overhead clearance, ground condition, intended container position and clear site photos so we can select the appropriate vehicle.`,
     },
   ]
 }
@@ -244,7 +261,7 @@ export function townBreadcrumbSchema(town: {
         '@type': 'ListItem',
         position: 4,
         name: town.parentDepotName,
-        item: `${SITE_URL}/depots/${town.parentDepotSlug}`,
+        item: depotPageUrl(town.parentDepotSlug),
       },
       {
         '@type': 'ListItem',
@@ -270,10 +287,11 @@ export function townServiceSchema(town: {
     url: `${SITE_URL}/depots/${town.parentDepotSlug}/${town.slug}`,
     serviceType: 'Shipping Container Sales',
     areaServed: { '@type': 'Place', name: town.name },
+    hasOfferCatalog: containerOfferCatalogSchema(town.name),
     provider: {
       '@type': 'LocalBusiness',
-      name: `Roseberry Containers — ${town.parentDepotName}`,
-      url: `${SITE_URL}/depots/${town.parentDepotSlug}`,
+      name: `Roseberry Containers | ${town.parentDepotName}`,
+      url: depotPageUrl(town.parentDepotSlug),
       telephone: '+447793251550',
       parentOrganization: {
         '@type': 'Organization',

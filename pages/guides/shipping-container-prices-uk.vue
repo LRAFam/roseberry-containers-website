@@ -18,7 +18,7 @@
               Shipping Container Prices UK
             </h1>
             <p class="text-xl text-gray-300">
-              A straightforward guide to what shipping containers cost in the UK — by size, condition and delivery. Updated for 2026.
+              A straightforward guide to what shipping containers cost in the UK by size, condition and delivery. Updated for 2026.
             </p>
           </div>
         </div>
@@ -27,7 +27,7 @@
       <section class="section-padding bg-white">
         <div class="container-custom max-w-3xl">
           <p class="text-gray-600 leading-relaxed mb-8">
-            If you are researching shipping container prices in the UK, the final cost depends on three main factors: <strong>size</strong>, <strong>condition</strong> (used vs new 1-trip) and <strong>delivery</strong> to your site. The figures below are typical UK market ranges — contact Roseberry Containers for an exact quote.
+            If you are researching shipping container prices in the UK, the final cost depends on three main factors: <strong>size</strong>, <strong>condition</strong> (used vs new 1-trip) and <strong>delivery</strong> to your site. The figures below are typical UK market ranges. Contact Roseberry Containers for an exact quote.
           </p>
 
           <h2 class="text-2xl font-bold text-gray-900 mb-6">Typical UK Container Prices by Size</h2>
@@ -63,7 +63,7 @@
 
           <h2 class="text-2xl font-bold text-gray-900 mb-4">Delivery Costs</h2>
           <p class="text-gray-600 leading-relaxed mb-4">
-            UK container delivery typically adds <strong>£250–£700 + VAT</strong> depending on distance, access and whether a crane lift is needed. Narrow lanes, sloped ground and tight yards may require specialist placement — always confirm delivery costs upfront before buying.
+            UK container delivery typically adds <strong>£250–£700 + VAT</strong> depending on distance, access and whether a crane lift is needed. Narrow lanes, sloped ground and tight yards may require specialist placement, so always confirm delivery costs upfront before buying.
           </p>
           <p class="text-gray-600 leading-relaxed mb-10">
             Roseberry Containers provide transparent quotes that include the container, delivery and VAT so you know the total cost before committing.
@@ -96,19 +96,27 @@
 
 <script setup lang="ts">
 import { containerSalesFaqs, faqPageSchema } from '~/utils/container-sales-seo'
+import { containerPriceRows } from '~/utils/container-product-data'
 
 const canonical = 'https://www.roseberrycontainers.com/guides/shipping-container-prices-uk'
 
-const priceTable = [
-  { size: '10ft Container', used: 'Refurb from £1,650 + VAT', new: 'From £2,750 + VAT', link: '/container-sales/10ft-containers' },
-  { size: '20ft Container', used: 'Low grade from £950 + VAT', new: 'From £1,900 + VAT', link: '/container-sales/20ft-containers' },
-  { size: '40ft Container', used: 'Used from £1,450 + VAT', new: 'From £3,050 + VAT', link: '/container-sales/40ft-containers' },
-]
+const priceTable = ['10ft', '20ft', '40ft'].map((size) => {
+  const rows = containerPriceRows.filter(row => row.size === size)
+  const used = rows.find(row => row.condition !== 'New 1-trip')!
+  const oneTrip = rows.find(row => row.condition === 'New 1-trip')!
+
+  return {
+    size: `${size} Container`,
+    used: `${used.condition} ${used.displayPrice.replace('From', 'from')}`,
+    new: oneTrip.displayPrice,
+    link: used.link,
+  }
+})
 
 const priceFactors = [
   {
     title: 'Condition: Used vs 1-Trip New',
-    body: 'Used wind-and-watertight containers are the most affordable option. Grade A used units have minor cosmetic wear; Grade B shows more surface rust and dents but remains fully functional. New 1-trip containers have made a single journey and are effectively brand new — best for conversions and long-term use.',
+    body: 'Used wind-and-watertight containers are the most affordable option. Grade A used units have minor cosmetic wear; Grade B shows more surface rust and dents but remains fully functional. New 1-trip containers have made a single journey and are effectively brand new, making them suitable for conversions and long-term use.',
   },
   {
     title: 'Size',
@@ -127,7 +135,7 @@ useHead({
   meta: [
     { name: 'description', content: 'How much does a shipping container cost in the UK? 20ft low grade from £950 + VAT, 10ft refurb from £1,650 + VAT, 40ft used from £1,450 + VAT. 1-trip new from £1,900 + VAT. Get an exact quote from Roseberry Containers.' },
     { property: 'og:title', content: 'Shipping Container Prices UK | Roseberry Containers' },
-    { property: 'og:description', content: 'UK shipping container price guide — typical costs for 10ft, 20ft and 40ft containers by condition, plus delivery.' },
+    { property: 'og:description', content: 'UK shipping container price guide with typical costs for 10ft, 20ft and 40ft containers by condition, plus delivery.' },
     { property: 'og:url', content: canonical },
     { property: 'og:image', content: 'https://www.roseberrycontainers.com/logo.jpg' },
     { property: 'og:type', content: 'article' },

@@ -34,7 +34,12 @@
               {{ depot.region }}
             </div>
             <h1 class="text-4xl sm:text-5xl font-bold leading-tight mb-6">
-              Shipping Containers for Sale &mdash; <span class="hero-gold-text">{{ depot.name }}</span>
+              <template v-if="depot.slug === 'leeds'">
+                Leeds Container Depot <span class="hero-gold-text">and Yorkshire Coverage</span>
+              </template>
+              <template v-else>
+                Shipping Containers for Sale: <span class="hero-gold-text">{{ depot.name }}</span>
+              </template>
             </h1>
             <p class="text-xl text-gray-300 mb-8">{{ depot.heroText }}</p>
             <div class="flex flex-col sm:flex-row gap-4">
@@ -44,6 +49,13 @@
               </a>
               <a href="tel:07793251550" class="inline-flex items-center justify-center gap-2 border-2 border-white/40 hover:border-white text-white font-semibold py-3 px-8 rounded-lg transition-all duration-200 hover:bg-white/10">Call 07793 251550</a>
             </div>
+            <NuxtLink
+              v-if="depot.slug === 'leeds'"
+              to="/container-sales/leeds"
+              class="inline-flex mt-5 text-sm font-semibold text-amber-300 hover:text-white transition-colors"
+            >
+              View Leeds containers for sale and current prices →
+            </NuxtLink>
             <div class="grid grid-cols-4 gap-4 max-w-lg mt-12 border-t border-amber-500/20 pt-8">
               <div class="text-center">
                 <div class="text-2xl font-bold hero-gold-text">10ft</div>
@@ -76,7 +88,7 @@
                 Local Availability
                 <span class="w-8 h-px bg-amber-500"></span>
               </div>
-              <h2 class="heading-lg text-gray-900 mb-6">Container Sales Near {{ depot.name }}</h2>
+              <h2 class="heading-lg text-gray-900 mb-6">{{ depot.slug === 'leeds' ? 'Leeds Depot and Regional Coverage' : `Container Sales Near ${depot.name}` }}</h2>
               <div class="prose prose-gray max-w-none">
                 <p class="body-lg mb-4">{{ depot.areaDescription }}</p>
                 <p class="text-gray-600 leading-relaxed mb-4">{{ depot.containerInfo }}</p>
@@ -114,7 +126,7 @@
       </section>
 
       <!-- What we sell -->
-      <section class="section-padding bg-gray-50">
+      <section v-if="depot.slug !== 'leeds'" class="section-padding bg-gray-50">
         <div class="container-custom">
           <div class="text-center mb-10">
             <div class="inline-flex items-center gap-2 text-amber-600 font-semibold text-sm uppercase tracking-widest mb-3">
@@ -155,6 +167,14 @@
         </div>
       </section>
 
+      <DepotPricingSection v-if="depot.slug !== 'leeds'" :location-name="depot.name" />
+
+      <DeliveryAccessSection
+        :location-name="depot.name"
+        :route-summary="depot.deliveryRoutes"
+        :access-summary="depot.accessConsiderations"
+      />
+
       <!-- Areas served -->
       <section v-if="depotTowns.length" class="section-padding bg-white border-t border-gray-100">
         <div class="container-custom">
@@ -181,6 +201,8 @@
         </div>
       </section>
 
+      <DeliveryEvidenceSection />
+
       <!-- FAQ -->
       <section class="section-padding bg-white border-t border-gray-100">
         <div class="container-custom max-w-3xl">
@@ -190,7 +212,7 @@
               FAQs
               <span class="w-8 h-px bg-amber-500"></span>
             </div>
-            <h2 class="heading-lg text-gray-900">Container Sales in {{ depot.name }}: Common Questions</h2>
+            <h2 class="heading-lg text-gray-900">{{ depot.slug === 'leeds' ? 'Leeds Depot: Common Questions' : `Container Sales in ${depot.name}: Common Questions` }}</h2>
           </div>
           <div class="space-y-4">
             <details v-for="faq in depotFaqItems" :key="faq.question" class="group bg-gray-50 rounded-xl border border-gray-200 open:border-amber-300 open:bg-amber-50/30 transition-colors">
@@ -254,11 +276,19 @@ useHead(() => {
   }
 
   const canonical = depotPageUrl(depot.value.slug)
+  const isLeedsDepot = depot.value.slug === 'leeds'
   const nearbyTowns = (depot.value.areasServed ?? []).slice(0, 4).join(', ')
-  const description = nearbyTowns
+  const description = isLeedsDepot
+    ? 'Leeds container depot coverage for West Yorkshire and the wider region. View delivery routes, areas served, access guidance and local service information.'
+    : nearbyTowns
     ? `Buy shipping containers in ${depot.value.name} and across ${depot.value.region}. 10ft, 20ft and 40ft new and used containers from £950 + VAT. Fast delivery to ${nearbyTowns} and surrounding areas. Call 07793 251550.`
     : `Buy shipping containers in ${depot.value.name}, ${depot.value.region}. 10ft, 20ft and 40ft new & used containers from £950 + VAT. Fast local delivery from our ${depot.value.name} depot. Call 07793 251550 for a quote.`
-  const keywordParts = [
+  const keywordParts = isLeedsDepot ? [
+    'Leeds container depot',
+    'container delivery Yorkshire',
+    'West Yorkshire container depot',
+    'shipping container delivery Leeds',
+  ] : [
     `shipping containers ${depot.value.name}`,
     `shipping containers for sale ${depot.value.name}`,
     `container sales ${depot.value.name}`,
@@ -273,20 +303,23 @@ useHead(() => {
   const ogImage = depot.value.heroImage
     ? `${SITE_URL}${depot.value.heroImage}`
     : `${SITE_URL}/logo.jpg`
+  const pageTitle = isLeedsDepot
+    ? 'Leeds Container Depot | Yorkshire Delivery Coverage'
+    : `Shipping Containers for Sale ${depot.value.name} | Roseberry Containers`
 
   return {
-    title: `Shipping Containers for Sale ${depot.value.name} | Roseberry Containers`,
+    title: pageTitle,
     meta: [
       { name: 'description', content: description },
       { name: 'keywords', content: keywords },
-      { property: 'og:title', content: `Shipping Containers for Sale ${depot.value.name} | Roseberry Containers` },
+      { property: 'og:title', content: pageTitle },
       { property: 'og:description', content: description },
       { property: 'og:url', content: canonical },
       { property: 'og:image', content: ogImage },
       { property: 'og:type', content: 'website' },
       { property: 'og:locale', content: 'en_GB' },
       { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: `Shipping Containers for Sale ${depot.value.name} | Roseberry Containers` },
+      { name: 'twitter:title', content: pageTitle },
       { name: 'twitter:description', content: description },
       { name: 'twitter:image', content: ogImage },
     ],

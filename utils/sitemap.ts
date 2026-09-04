@@ -16,6 +16,7 @@ export const staticSitemapEntries: SitemapEntry[] = [
   { loc: '/container-sales/40ft-containers', changefreq: 'weekly', priority: 0.95 },
   { loc: '/guides/shipping-container-prices-uk', changefreq: 'monthly', priority: 0.9 },
   { loc: '/container-sales/nationwide', changefreq: 'weekly', priority: 0.85 },
+  { loc: '/container-sales/leeds', changefreq: 'weekly', priority: 0.9 },
   ...depots.map(d => ({
     loc: `/depots/${d.slug}`,
     changefreq: 'weekly' as const,
