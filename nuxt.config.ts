@@ -27,12 +27,6 @@ export default defineNuxtConfig({
 
   routeRules: {
     '/admin/**': { ssr: false },
-    ...Object.fromEntries(
-      depots.filter(d => d.slug !== 'leeds').map(d => [
-        `/container-sales/${d.slug}`,
-        { redirect: { to: `/depots/${d.slug}`, statusCode: 301 } },
-      ]),
-    ),
     '/**': {
       headers: {
         'X-Frame-Options': 'SAMEORIGIN',
@@ -52,7 +46,7 @@ export default defineNuxtConfig({
         '/container-sales/10ft-containers',
         '/container-sales/20ft-containers',
         '/container-sales/40ft-containers',
-        '/container-sales/leeds',
+        ...depots.map(d => `/container-sales/${d.slug}`),
         '/container-sales/nationwide',
         '/container-hire',
         '/container-conversions',

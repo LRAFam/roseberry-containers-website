@@ -156,10 +156,36 @@ export const depots: Depot[] = [
     deliveryInfo: 'Delivery across the North West is quick and competitive from our Liverpool depot. We regularly supply to Manchester, Preston, Chester, Wigan, Warrington and all surrounding areas.',
     deliveryRoutes: 'M57, M58, M62 and M56 across Merseyside, Greater Manchester and Cheshire, with onward routes into Lancashire and North Wales.',
     accessConsiderations: 'Urban yards may have restricted entrances or parked vehicles, while rural Cheshire, Lancashire and North Wales sites may need lane-width and ground-condition checks.',
-    nearbyDepots: [{ slug: 'leeds', name: 'Leeds' }, { slug: 'birmingham', name: 'Birmingham' }],
+    nearbyDepots: [{ slug: 'manchester', name: 'Manchester' }, { slug: 'leeds', name: 'Leeds' }, { slug: 'birmingham', name: 'Birmingham' }],
     addressLocality: 'Liverpool',
     addressRegion: 'Merseyside',
     areasServed: ['Liverpool', 'Merseyside', 'Greater Manchester', 'Lancashire', 'Cheshire', 'North Wales', 'Warrington', 'Wigan'],
+  },
+  {
+    slug: 'manchester',
+    name: 'Manchester',
+    region: 'Greater Manchester, North West',
+    highlight: 'North West hub for Greater Manchester delivery',
+    heroText: 'Our Manchester depot supplies new and used shipping containers across Greater Manchester, Lancashire and Cheshire with clear delivered pricing.',
+    areaDescription: 'Manchester sits at the centre of the North West motorway network. Our depot serves commercial yards, construction sites, farms and private customers across Greater Manchester and the surrounding counties.',
+    containerInfo: 'From Manchester we supply 10ft, 20ft and 40ft shipping containers in new 1-trip, refurbished and used grades. We regularly arrange delivery to Salford, Stockport, Bolton, Oldham, Rochdale and nearby North West locations.',
+    deliveryInfo: 'We quote delivery from Manchester using your postcode, site access and placement requirements. Most Greater Manchester destinations are reached via the M60, with connections to the M62, M56 and M6 for wider North West coverage.',
+    deliveryRoutes: 'M60, M62, M56 and M6 across Greater Manchester, Cheshire and Lancashire.',
+    accessConsiderations: 'City sites can have restricted entrances, parked vehicles and limited crane working space. Tell us about access controls, overhead cables and the intended placement area before booking.',
+    nearbyDepots: [{ slug: 'liverpool', name: 'Liverpool' }, { slug: 'leeds', name: 'Leeds' }, { slug: 'birmingham', name: 'Birmingham' }],
+    addressLocality: 'Manchester',
+    addressRegion: 'Greater Manchester',
+    areasServed: ['Manchester', 'Salford', 'Stockport', 'Bolton', 'Oldham', 'Rochdale', 'Greater Manchester', 'Cheshire', 'Lancashire'],
+    extraFaqs: [
+      {
+        question: 'Where do you deliver shipping containers around Manchester?',
+        answer: 'We arrange delivery across Manchester, Salford, Stockport, Bolton, Oldham, Rochdale and the wider Greater Manchester area. Send your postcode and site details for an accurate delivered price.',
+      },
+      {
+        question: 'Can you place a container on a restricted Manchester site?',
+        answer: 'Often, but the correct vehicle depends on entrance width, turning room, overhead clearance and the final position. Send measurements and site photos so we can check access before confirming delivery.',
+      },
+    ],
   },
   {
     slug: 'leeds',
@@ -173,7 +199,7 @@ export const depots: Depot[] = [
     deliveryInfo: "Yorkshire's excellent road network via the M1, M62 and A1(M) means we can deliver containers to most Yorkshire postcodes within 2-3 working days of order confirmation.",
     deliveryRoutes: 'M1, M62 and A1(M) across Yorkshire, with the A64 towards York and the east of the region.',
     accessConsiderations: 'City sites may have limited loading space, while farms and rural properties need suitable gateways, firm ground and clearance from trees or overhead cables.',
-    nearbyDepots: [{ slug: 'newcastle', name: 'Newcastle' }, { slug: 'teesside', name: 'Teesside' }, { slug: 'immingham', name: 'Immingham' }],
+    nearbyDepots: [{ slug: 'doncaster', name: 'Doncaster' }, { slug: 'newcastle', name: 'Newcastle' }, { slug: 'teesside', name: 'Teesside' }, { slug: 'immingham', name: 'Immingham' }],
     addressLocality: 'Leeds',
     addressRegion: 'West Yorkshire',
     areasServed: [
@@ -197,6 +223,32 @@ export const depots: Depot[] = [
       {
         question: 'How quickly can you deliver a shipping container in Leeds and Yorkshire?',
         answer: 'Most Yorkshire deliveries can be arranged within 2–4 working days of order confirmation, depending on stock and site access. We quote delivery clearly upfront with no hidden costs.',
+      },
+    ],
+  },
+  {
+    slug: 'doncaster',
+    name: 'Doncaster',
+    region: 'South Yorkshire',
+    highlight: 'South Yorkshire hub near the A1 and M18',
+    heroText: 'Our Doncaster depot supplies shipping containers across South Yorkshire, North Nottinghamshire and North Lincolnshire from a well-connected inland location.',
+    areaDescription: 'Doncaster is positioned where the A1(M), M18 and M1 corridors meet, making it a practical base for container delivery across South Yorkshire and neighbouring parts of the East Midlands.',
+    containerInfo: 'We supply 10ft, 20ft and 40ft containers from Doncaster in new 1-trip, refurbished and used conditions. Common delivery areas include Rotherham, Barnsley, Worksop, Retford and surrounding towns.',
+    deliveryInfo: 'Delivery is quoted for the exact postcode and site. The Doncaster location gives direct access to South Yorkshire and fast onward routes into Nottinghamshire, Lincolnshire and the Humber region.',
+    deliveryRoutes: 'A1(M), M18 and M1 across South Yorkshire, with A630, A638 and A19 connections to surrounding towns.',
+    accessConsiderations: 'Industrial estates are often straightforward, while farms and rural sites may have narrow gateways, soft verges or limited turning space. We check the route and placement area before delivery.',
+    nearbyDepots: [{ slug: 'leeds', name: 'Leeds' }, { slug: 'immingham', name: 'Immingham' }, { slug: 'manchester', name: 'Manchester' }],
+    addressLocality: 'Doncaster',
+    addressRegion: 'South Yorkshire',
+    areasServed: ['Doncaster', 'Rotherham', 'Barnsley', 'Worksop', 'Retford', 'South Yorkshire', 'North Nottinghamshire', 'North Lincolnshire'],
+    extraFaqs: [
+      {
+        question: 'Which areas are served from the Doncaster depot?',
+        answer: 'We supply Doncaster, Rotherham, Barnsley, Worksop, Retford and surrounding South Yorkshire, Nottinghamshire and Lincolnshire postcodes. Delivery is priced for your exact address.',
+      },
+      {
+        question: 'Why is Doncaster useful for container delivery?',
+        answer: 'Doncaster has direct links to the A1(M), M18 and M1. That allows us to plan practical delivery routes across South Yorkshire and into neighbouring counties.',
       },
     ],
   },
@@ -240,10 +292,36 @@ export const depots: Depot[] = [
     deliveryInfo: 'We deliver from Immingham across the Humber region, South Yorkshire, Nottinghamshire and into the East Midlands via the M180 and A1 corridors. Most local postcodes can be reached within 2-4 working days.',
     deliveryRoutes: 'A180 and M180 around the Humber, with A15 and A1 connections into Lincolnshire, South Yorkshire and the East Midlands.',
     accessConsiderations: 'Port and industrial sites are often suitable for larger vehicles, but farms and rural Lincolnshire properties may need gateway, verge and ground-condition checks.',
-    nearbyDepots: [{ slug: 'newcastle', name: 'Newcastle' }, { slug: 'teesside', name: 'Teesside' }, { slug: 'leeds', name: 'Leeds' }],
+    nearbyDepots: [{ slug: 'doncaster', name: 'Doncaster' }, { slug: 'newcastle', name: 'Newcastle' }, { slug: 'teesside', name: 'Teesside' }, { slug: 'leeds', name: 'Leeds' }],
     addressLocality: 'Immingham',
     addressRegion: 'North Lincolnshire',
     areasServed: ['Immingham', 'Grimsby', 'North Lincolnshire', 'Lincolnshire', 'Humberside', 'South Yorkshire', 'Nottinghamshire', 'Derbyshire'],
+  },
+  {
+    slug: 'newport',
+    name: 'Newport',
+    region: 'South Wales',
+    highlight: 'South Wales depot for M4 corridor delivery',
+    heroText: 'Our Newport depot serves South Wales and the Welsh borders with new and used shipping containers for business, site and private storage.',
+    areaDescription: 'Newport is well placed on the M4 between Cardiff and the Severn crossings. Our South Wales depot gives customers across the region a practical source for containers without relying on a long haul from England or the North West.',
+    containerInfo: 'From Newport we supply 10ft, 20ft and 40ft containers in new 1-trip, refurbished and used grades. We arrange delivery across Cardiff, Bridgend, Swansea, the Valleys, Monmouthshire and nearby border counties.',
+    deliveryInfo: 'Delivery costs depend on the postcode, access and lifting requirements. Newport provides strong coverage along the M4 corridor and north through the A449 and A40 towards Monmouthshire and the border.',
+    deliveryRoutes: 'M4 across South Wales, with A449 and A40 connections into Monmouthshire and the Welsh borders.',
+    accessConsiderations: 'Valley and rural deliveries can involve steep approaches, narrow lanes and limited turning space. Send site measurements, ground details and photos so we can select a suitable vehicle.',
+    nearbyDepots: [{ slug: 'birmingham', name: 'Birmingham' }, { slug: 'southampton', name: 'Southampton' }, { slug: 'liverpool', name: 'Liverpool' }],
+    addressLocality: 'Newport',
+    addressRegion: 'Wales',
+    areasServed: ['Newport', 'Cardiff', 'Bridgend', 'Swansea', 'Monmouthshire', 'South Wales', 'Welsh Valleys', 'Welsh borders'],
+    extraFaqs: [
+      {
+        question: 'Do you deliver shipping containers across South Wales?',
+        answer: 'Yes. Our Newport depot serves Cardiff, Bridgend, Swansea, Monmouthshire, the Valleys and other South Wales locations. Contact us with your postcode for a delivered price.',
+      },
+      {
+        question: 'Can you deliver to rural and valley sites in Wales?',
+        answer: 'Often, provided the route and site are suitable for the delivery vehicle. We need entrance measurements, turning space, overhead clearance, ground conditions and clear photos before confirming the job.',
+      },
+    ],
   },
   {
     slug: 'bathgate',
@@ -283,4 +361,12 @@ export function depotPagePath(slug: string) {
 
 export function depotPageUrl(slug: string) {
   return `${SITE_URL}/depots/${slug}`
+}
+
+export function depotSalesPagePath(slug: string) {
+  return `/container-sales/${slug}`
+}
+
+export function depotSalesPageUrl(slug: string) {
+  return `${SITE_URL}${depotSalesPagePath(slug)}`
 }

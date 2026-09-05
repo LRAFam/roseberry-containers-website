@@ -16,6 +16,12 @@ export type DepotTown = {
   extraFaqs?: DepotTownFaq[]
 }
 
+type DepotTownDetails = Omit<DepotTown, 'parentDepotSlug' | 'parentDepotName'>
+
+function defineDepotTowns(parentDepotSlug: string, parentDepotName: string, towns: DepotTownDetails[]): DepotTown[] {
+  return towns.map(town => ({ ...town, parentDepotSlug, parentDepotName }))
+}
+
 export const birminghamTowns: DepotTown[] = [
   {
     slug: 'coventry',
@@ -288,9 +294,361 @@ export const leedsTowns: DepotTown[] = [
   },
 ]
 
+export const teessideTowns = defineDepotTowns('teesside', 'Teesside', [
+  {
+    slug: 'middlesbrough',
+    name: 'Middlesbrough',
+    heroText: 'Shipping containers for sale in Middlesbrough, supplied from our Teesside depot for business, construction and private storage.',
+    areaDescription: 'Middlesbrough is the closest major town to our Teesside base on Westerby Road. We supply new and used containers across the town, from industrial sites near the A66 to private and commercial addresses around the wider TS postcode area.',
+    deliveryInfo: 'Local Middlesbrough deliveries use the A66, A19 and surrounding industrial routes. We confirm entrance width, working space and ground conditions before assigning the delivery vehicle.',
+  },
+  {
+    slug: 'stockton-on-tees',
+    name: 'Stockton-on-Tees',
+    heroText: 'Buy 10ft, 20ft and 40ft shipping containers in Stockton-on-Tees with short-haul delivery from our Teesside depot.',
+    areaDescription: 'Stockton-on-Tees sits directly west of our main Teesside yard and is a regular delivery area for site storage, trade yards, farms and private customers. The A66 provides a practical route across the borough.',
+    deliveryInfo: 'We quote delivery to the exact Stockton postcode and placement point. Urban streets, industrial estates and rural edges each need different access checks, so site photos are useful when you enquire.',
+  },
+  {
+    slug: 'hartlepool',
+    name: 'Hartlepool',
+    heroText: 'Shipping containers for sale in Hartlepool, delivered from our Teesside depot for coastal, industrial and commercial sites.',
+    areaDescription: 'Hartlepool is within straightforward delivery range of Teesside via the A19 and A689. We supply secure containers to port-related businesses, construction sites, farms and customers needing extra storage around the town.',
+    deliveryInfo: 'Delivery is priced using your Hartlepool postcode, access and lifting requirements. Restricted yards and coastal sites should provide clear dimensions and photographs before booking.',
+  },
+  {
+    slug: 'darlington',
+    name: 'Darlington',
+    heroText: 'New and used shipping containers for sale in Darlington with delivery from our Teesside depot via the A66 corridor.',
+    areaDescription: 'Darlington is a key delivery area west of Teesside, well connected by the A66. We supply containers to industrial estates, building projects, agricultural sites and private land across Darlington and nearby County Durham.',
+    deliveryInfo: 'We calculate the delivered price for your exact Darlington address. Rural lanes, gateways and soft ground may affect the vehicle choice, so we review access before confirming a date.',
+  },
+])
+
+export const felixstoweTowns = defineDepotTowns('felixstowe', 'Felixstowe', [
+  {
+    slug: 'ipswich',
+    name: 'Ipswich',
+    heroText: 'Shipping containers for sale in Ipswich with delivery from our Felixstowe depot and access to new and used port stock.',
+    areaDescription: 'Ipswich is a short run inland from Felixstowe along the A14. We supply containers for commercial yards, construction projects, farms and private storage across Ipswich and the surrounding Suffolk villages.',
+    deliveryInfo: 'Short-haul delivery from Felixstowe helps keep Ipswich transport costs competitive. We still need the postcode, entrance dimensions and intended position to provide an accurate quote.',
+  },
+  {
+    slug: 'norwich',
+    name: 'Norwich',
+    heroText: 'Buy shipping containers in Norwich with delivery from Felixstowe across Norfolk and the wider East Anglia region.',
+    areaDescription: 'Norwich customers can access container stock through our Felixstowe depot using routes through Suffolk and Norfolk. We supply agricultural, commercial, construction and private sites in and around the city.',
+    deliveryInfo: 'The final price depends on the Norwich postcode and route, particularly for rural sites outside the city. Tell us about narrow lanes, gates, trees and overhead lines when requesting a quote.',
+  },
+  {
+    slug: 'colchester',
+    name: 'Colchester',
+    heroText: 'New and used shipping containers for sale in Colchester, delivered from our Felixstowe depot via the A12 and A14.',
+    areaDescription: 'Colchester is well positioned between our Felixstowe and Tilbury locations. Felixstowe provides practical access to port stock for customers across north Essex, including farms, yards and development sites.',
+    deliveryInfo: 'We plan Colchester deliveries using the A12 and local approaches. Urban restrictions, residential access and rural ground conditions are checked before the delivery vehicle is booked.',
+  },
+  {
+    slug: 'cambridge',
+    name: 'Cambridge',
+    heroText: 'Shipping containers for sale in Cambridge with delivery from our Felixstowe depot across Cambridgeshire.',
+    areaDescription: 'Cambridge and nearby Cambridgeshire sites are served from Felixstowe via the A14 corridor. We supply containers for research, construction, agricultural and general storage uses across the city and surrounding business parks.',
+    deliveryInfo: 'Cambridge deliveries can involve controlled streets, busy sites or rural approaches. Send the full postcode and access details so we can quote the correct vehicle and placement method.',
+  },
+])
+
+export const tilburyTowns = defineDepotTowns('tilbury', 'Tilbury', [
+  {
+    slug: 'basildon',
+    name: 'Basildon',
+    heroText: 'Shipping containers for sale in Basildon with local delivery from our Tilbury depot across south Essex.',
+    areaDescription: 'Basildon is within a short delivery radius of Tilbury through the A13 corridor. We supply containers to industrial estates, construction sites, commercial yards and private customers across the town.',
+    deliveryInfo: 'We price Basildon delivery using the exact postcode, entrance and placement point. Busy estates and restricted sites may need additional turning or parking information.',
+  },
+  {
+    slug: 'chelmsford',
+    name: 'Chelmsford',
+    heroText: 'Buy new and used shipping containers in Chelmsford with delivery from our Tilbury depot across central Essex.',
+    areaDescription: 'Chelmsford is reached from Tilbury through the south and central Essex road network. We supply secure storage containers for businesses, building sites, farms and private properties in the city and nearby villages.',
+    deliveryInfo: 'Urban streets and rural approaches around Chelmsford require different delivery vehicles. We confirm route access, overhead clearance and firm working ground before booking.',
+  },
+  {
+    slug: 'dartford',
+    name: 'Dartford',
+    heroText: 'Shipping containers for sale in Dartford, supplied from our Tilbury depot across the Thames Estuary.',
+    areaDescription: 'Dartford sits opposite Tilbury across the Thames and is a practical Kent delivery area via the crossing and M25. We serve logistics sites, industrial parks, construction projects and private buyers around Dartford.',
+    deliveryInfo: 'Crossing conditions and local traffic can affect scheduling, so delivery is quoted for the exact Dartford site. Restricted yards should provide entrance and turning-space measurements.',
+  },
+  {
+    slug: 'london',
+    name: 'London',
+    heroText: 'Shipping containers for sale in London with planned urban delivery from our Tilbury depot on the Thames Estuary.',
+    areaDescription: 'Tilbury is our principal supply point for Greater London. We arrange container sales for commercial premises, developments, schools and suitable private sites across the capital without claiming a separate central London yard.',
+    deliveryInfo: 'London delivery needs careful planning for vehicle restrictions, parking, timing, overhead clearance and crane working space. The quote reflects the postcode and any local charges or access requirements.',
+  },
+])
+
+export const southamptonTowns = defineDepotTowns('southampton', 'Southampton', [
+  {
+    slug: 'portsmouth',
+    name: 'Portsmouth',
+    heroText: 'Shipping containers for sale in Portsmouth with delivery from our Southampton depot along the M27 corridor.',
+    areaDescription: 'Portsmouth is a natural South Coast delivery area from Southampton. We supply containers to port-related businesses, commercial yards, construction sites and suitable private properties across Portsmouth and Havant.',
+    deliveryInfo: 'Delivery is planned around the M27 and local city access. Tight streets, parking and limited working space should be documented with measurements and photographs.',
+  },
+  {
+    slug: 'bournemouth',
+    name: 'Bournemouth',
+    heroText: 'Buy new and used shipping containers in Bournemouth with delivery from our Southampton South Coast depot.',
+    areaDescription: 'Bournemouth and the wider Dorset coast are served west from Southampton through the M27 and A31. We supply storage containers for hospitality, construction, trade and private use across the conurbation.',
+    deliveryInfo: 'Coastal traffic, residential streets and restricted sites can influence Bournemouth delivery. We quote against the full postcode, access route and placement requirements.',
+  },
+  {
+    slug: 'winchester',
+    name: 'Winchester',
+    heroText: 'Shipping containers for sale in Winchester with short-haul delivery from our Southampton depot.',
+    areaDescription: 'Winchester sits north of Southampton on the M3 and is well placed for delivery from our South Coast stock. We supply businesses, farms, schools, building sites and private customers across the city and rural Hampshire.',
+    deliveryInfo: 'Central Winchester and rural Hampshire sites present different access challenges. Send gate widths, ground details and overhead-clearance information for an accurate delivery plan.',
+  },
+  {
+    slug: 'salisbury',
+    name: 'Salisbury',
+    heroText: 'Shipping containers for sale in Salisbury, delivered from our Southampton depot across south Wiltshire.',
+    areaDescription: 'Salisbury is within practical reach of Southampton through the Test Valley and south Wiltshire road network. Containers are available for farms, commercial sites, construction projects and private storage around the city.',
+    deliveryInfo: 'Rural lanes and site entrances are important when planning Salisbury deliveries. We review the route, turning area and final container position before confirming the vehicle.',
+  },
+])
+
+export const liverpoolTowns = defineDepotTowns('liverpool', 'Liverpool', [
+  {
+    slug: 'wirral',
+    name: 'Wirral',
+    heroText: 'Shipping containers for sale across the Wirral with delivery from our Liverpool depot on the Mersey.',
+    areaDescription: 'The Wirral is a core delivery area for our Liverpool depot. We supply containers to commercial premises, construction projects, farms and suitable private sites from Birkenhead to the western peninsula.',
+    deliveryInfo: 'Mersey crossings and the final local route are included when we price delivery. Tell us about narrow roads, gates and working space before the job is scheduled.',
+  },
+  {
+    slug: 'chester',
+    name: 'Chester',
+    heroText: 'Buy shipping containers in Chester with delivery from our Liverpool depot across Cheshire.',
+    areaDescription: 'Chester is reached from Liverpool through the M53 and surrounding Cheshire routes. We supply 10ft, 20ft and 40ft units to business parks, building sites, agricultural customers and private land.',
+    deliveryInfo: 'Historic streets and rural approaches around Chester can restrict larger vehicles. We use the postcode, access measurements and site photographs to quote the correct delivery method.',
+  },
+  {
+    slug: 'warrington',
+    name: 'Warrington',
+    heroText: 'Shipping containers for sale in Warrington, supplied from our Liverpool depot along the M62 corridor.',
+    areaDescription: 'Warrington sits between Liverpool and Manchester and is well connected to our Merseyside stock. We serve logistics facilities, industrial estates, construction sites and private buyers around the town.',
+    deliveryInfo: 'We quote delivery for the exact Warrington postcode and placement area. Busy commercial sites should confirm booking rules, entrance size and available turning room.',
+  },
+  {
+    slug: 'preston',
+    name: 'Preston',
+    heroText: 'New and used shipping containers for sale in Preston with delivery from our Liverpool North West depot.',
+    areaDescription: 'Preston and central Lancashire are served north from Liverpool using the M58 and M6 network. We supply containers for manufacturing, construction, agriculture and general secure storage.',
+    deliveryInfo: 'Delivery costs depend on the Preston postcode and the site approach. Rural Lancashire destinations should flag narrow lanes, verges, gradients and soft ground.',
+  },
+])
+
+export const manchesterTowns = defineDepotTowns('manchester', 'Manchester', [
+  {
+    slug: 'salford',
+    name: 'Salford',
+    heroText: 'Shipping containers for sale in Salford with local delivery from our Manchester depot.',
+    areaDescription: 'Salford is directly within our Greater Manchester delivery area. We supply secure containers for regeneration projects, industrial sites, businesses and suitable private premises across Salford and Eccles.',
+    deliveryInfo: 'Urban access, parked vehicles and restricted working space can affect delivery in Salford. We confirm the route and lift area before allocating a vehicle.',
+  },
+  {
+    slug: 'stockport',
+    name: 'Stockport',
+    heroText: 'Buy 10ft, 20ft and 40ft shipping containers in Stockport with delivery from our Manchester depot.',
+    areaDescription: 'Stockport is served from Manchester through the M60 and A6 corridors. Containers are available for commercial yards, construction projects, workshops and private storage across the borough.',
+    deliveryInfo: 'Some Stockport sites have sloping approaches or limited turning room. Send the exact postcode, entrance dimensions and intended position so we can plan delivery correctly.',
+  },
+  {
+    slug: 'bolton',
+    name: 'Bolton',
+    heroText: 'Shipping containers for sale in Bolton with delivery from our Greater Manchester depot.',
+    areaDescription: 'Bolton lies north-west of Manchester with strong motorway access for container haulage. We supply businesses, builders, farms and private customers across Bolton and nearby towns.',
+    deliveryInfo: 'Bolton delivery is priced for the full postcode and site conditions. Urban premises and rural edges may require different vehicle and crane arrangements.',
+  },
+  {
+    slug: 'rochdale',
+    name: 'Rochdale',
+    heroText: 'New and used shipping containers for sale in Rochdale, delivered from our Manchester depot.',
+    areaDescription: 'Rochdale is linked to Manchester by the M62 and is a practical delivery area for our North West depot. We serve industrial estates, construction sites, farms and private land around the borough.',
+    deliveryInfo: 'Gradients, narrow approaches and firm standing are important around Rochdale and the Pennine edge. We check these details before confirming the delivery plan.',
+  },
+])
+
+export const doncasterTowns = defineDepotTowns('doncaster', 'Doncaster', [
+  {
+    slug: 'rotherham',
+    name: 'Rotherham',
+    heroText: 'Shipping containers for sale in Rotherham with delivery from our Doncaster depot across South Yorkshire.',
+    areaDescription: 'Rotherham is a short run from Doncaster along the M18. We supply containers to manufacturing sites, business yards, construction projects and suitable private land across the borough.',
+    deliveryInfo: 'M18 access keeps the main haul straightforward, while the final Rotherham site determines the vehicle needed. We review entrance width, turning space and overhead clearance.',
+  },
+  {
+    slug: 'barnsley',
+    name: 'Barnsley',
+    heroText: 'Buy new and used shipping containers in Barnsley with delivery from our Doncaster depot.',
+    areaDescription: 'Barnsley is served from Doncaster through South Yorkshire routes connecting the M18, A1(M) and M1. Containers are available for industrial, agricultural, construction and private storage use.',
+    deliveryInfo: 'Town-centre and rural Barnsley sites need different access planning. Send photographs and measurements so we can quote haulage and placement accurately.',
+  },
+  {
+    slug: 'worksop',
+    name: 'Worksop',
+    heroText: 'Shipping containers for sale in Worksop, delivered from our Doncaster depot into north Nottinghamshire.',
+    areaDescription: 'Worksop sits south of Doncaster with direct A1 access, making it a practical local delivery area. We serve distribution, manufacturing, building and agricultural sites around the town.',
+    deliveryInfo: 'Delivery is calculated for the Worksop postcode and site approach. Rural locations should flag narrow gateways, weak verges or restricted turning areas.',
+  },
+  {
+    slug: 'retford',
+    name: 'Retford',
+    heroText: 'Shipping containers for sale in Retford with delivery from our Doncaster South Yorkshire depot.',
+    areaDescription: 'Retford is connected to Doncaster by the A1 corridor. We supply 10ft, 20ft and 40ft containers for farms, trade premises, development sites and private storage across the surrounding district.',
+    deliveryInfo: 'We check access and ground conditions before scheduling Retford deliveries. The delivered price includes the planned haul and any crane-assisted placement required.',
+  },
+])
+
+export const newcastleTowns = defineDepotTowns('newcastle', 'Newcastle', [
+  {
+    slug: 'gateshead',
+    name: 'Gateshead',
+    heroText: 'Shipping containers for sale in Gateshead with local delivery from our Newcastle depot.',
+    areaDescription: 'Gateshead sits directly across the Tyne from Newcastle and is a core delivery area for our Tyneside depot. We supply industrial estates, construction projects, businesses and suitable private sites.',
+    deliveryInfo: 'Urban traffic, restricted entrances and limited crane space can affect Gateshead deliveries. We review the exact site before confirming the vehicle and price.',
+  },
+  {
+    slug: 'sunderland',
+    name: 'Sunderland',
+    heroText: 'Buy shipping containers in Sunderland with delivery from our Newcastle depot across Wearside.',
+    areaDescription: 'Sunderland is served from Newcastle via the A19 and local Wearside routes. Containers are available for port-related businesses, manufacturing, construction and general storage across the city.',
+    deliveryInfo: 'We quote the complete delivery to your Sunderland postcode. Site entrances, parked vehicles, overhead cables and placement distance are checked in advance.',
+  },
+  {
+    slug: 'durham',
+    name: 'Durham',
+    heroText: 'New and used shipping containers for sale in Durham with delivery from our Newcastle depot.',
+    areaDescription: 'Durham and the surrounding county are within practical delivery range of Newcastle through the A1(M). We serve universities, businesses, construction sites, farms and private customers.',
+    deliveryInfo: 'Central Durham restrictions and rural County Durham lanes require careful route planning. Send the postcode, dimensions and site photographs for an accurate quote.',
+  },
+  {
+    slug: 'morpeth',
+    name: 'Morpeth',
+    heroText: 'Shipping containers for sale in Morpeth, delivered north from our Newcastle depot into Northumberland.',
+    areaDescription: 'Morpeth is reached directly from Newcastle along the A1 and provides a useful gateway to customers across south and central Northumberland. We supply farms, businesses, builders and private landowners.',
+    deliveryInfo: 'Rural Northumberland sites may involve narrow lanes, gradients and soft ground. We check the complete approach and working area before booking a Morpeth delivery.',
+  },
+])
+
+export const imminghamTowns = defineDepotTowns('immingham', 'Immingham', [
+  {
+    slug: 'grimsby',
+    name: 'Grimsby',
+    heroText: 'Shipping containers for sale in Grimsby with short-haul delivery from our Immingham depot.',
+    areaDescription: 'Grimsby neighbours Immingham on the Humber and is one of the closest service areas for our port depot. We supply containers to seafood, logistics, industrial, construction and private customers.',
+    deliveryInfo: 'Local delivery is quoted for the exact Grimsby site and placement point. Port and industrial rules should be provided when you enquire so the correct vehicle can be arranged.',
+  },
+  {
+    slug: 'scunthorpe',
+    name: 'Scunthorpe',
+    heroText: 'Buy shipping containers in Scunthorpe with delivery from our Immingham depot across North Lincolnshire.',
+    areaDescription: 'Scunthorpe is connected to Immingham by the M180 and is a regular North Lincolnshire delivery area. We serve steel, manufacturing, construction, agricultural and general storage sites.',
+    deliveryInfo: 'The M180 covers the main haul, while access at the Scunthorpe address determines the final cost and vehicle. We confirm all site details before delivery.',
+  },
+  {
+    slug: 'lincoln',
+    name: 'Lincoln',
+    heroText: 'New and used shipping containers for sale in Lincoln with delivery from our Immingham depot.',
+    areaDescription: 'Lincoln is served south from Immingham through the A15 corridor. Containers are available for city businesses, construction projects, farms and private customers across central Lincolnshire.',
+    deliveryInfo: 'Historic streets, rural lanes and site ground conditions can all influence Lincoln delivery. Send accurate access information so we can plan the route and placement.',
+  },
+  {
+    slug: 'cleethorpes',
+    name: 'Cleethorpes',
+    heroText: 'Shipping containers for sale in Cleethorpes with local delivery from our Immingham depot.',
+    areaDescription: 'Cleethorpes sits within the immediate Humber delivery area of Immingham. We supply secure containers for hospitality, trade, construction and suitable private storage around the coastal town.',
+    deliveryInfo: 'Residential streets and coastal sites may have limited access or working space. We quote Cleethorpes delivery after checking the postcode, entrance and final position.',
+  },
+])
+
+export const newportTowns = defineDepotTowns('newport', 'Newport', [
+  {
+    slug: 'cardiff',
+    name: 'Cardiff',
+    heroText: 'Shipping containers for sale in Cardiff with delivery from our Newport depot along the M4.',
+    areaDescription: 'Cardiff is a short run west of Newport and is a core South Wales delivery area. We supply containers to commercial premises, construction projects, education sites and suitable private land across the capital.',
+    deliveryInfo: 'Urban restrictions, parking and crane working space can affect Cardiff delivery. We confirm the postcode, approach and placement requirements before quoting.',
+  },
+  {
+    slug: 'swansea',
+    name: 'Swansea',
+    heroText: 'Buy new and used shipping containers in Swansea with delivery from our Newport South Wales depot.',
+    areaDescription: 'Swansea is served west from Newport along the M4 corridor. We supply 10ft, 20ft and 40ft containers for port, industrial, construction, agricultural and private storage uses.',
+    deliveryInfo: 'The final Swansea route and site access determine the delivery price. Valley roads, gradients and restricted yards should be described clearly when requesting a quote.',
+  },
+  {
+    slug: 'bridgend',
+    name: 'Bridgend',
+    heroText: 'Shipping containers for sale in Bridgend, delivered from our Newport depot across the South Wales M4 corridor.',
+    areaDescription: 'Bridgend sits between Cardiff and Swansea and is well connected to our Newport stock. We serve industrial estates, distribution sites, builders, farms and private buyers across the county borough.',
+    deliveryInfo: 'We calculate delivery for the full Bridgend postcode and placement area. Rural or valley-edge sites should provide gate widths, gradients and ground details.',
+  },
+  {
+    slug: 'monmouth',
+    name: 'Monmouth',
+    heroText: 'Shipping containers for sale in Monmouth with delivery from our Newport depot through the A449 corridor.',
+    areaDescription: 'Monmouth and the surrounding border area are served north from Newport using the A449 and A40. We supply containers to farms, rural businesses, construction sites and private properties.',
+    deliveryInfo: 'Rural Monmouthshire routes can involve narrow lanes, bridges and limited turning space. We review the complete approach and firm standing before confirming delivery.',
+  },
+])
+
+export const bathgateTowns = defineDepotTowns('bathgate', 'Bathgate', [
+  {
+    slug: 'edinburgh',
+    name: 'Edinburgh',
+    heroText: 'Shipping containers for sale in Edinburgh with delivery from our Bathgate depot in West Lothian.',
+    areaDescription: 'Edinburgh is served east from Bathgate along the M8 and local city routes. We supply containers for commercial, construction, education and suitable private sites across the capital and the Lothians.',
+    deliveryInfo: 'City restrictions, parking and limited crane space can affect Edinburgh delivery. We review the exact site and any local controls before confirming the quote.',
+  },
+  {
+    slug: 'glasgow',
+    name: 'Glasgow',
+    heroText: 'Buy new and used shipping containers in Glasgow with delivery from our Bathgate depot across central Scotland.',
+    areaDescription: 'Glasgow is connected to Bathgate by the M8, giving customers access to Scottish stock without a long-distance haul from England. We serve business, industrial, construction and private sites.',
+    deliveryInfo: 'Glasgow delivery is priced for the postcode, access route and placement method. Restricted streets and busy commercial premises need additional planning information.',
+  },
+  {
+    slug: 'livingston',
+    name: 'Livingston',
+    heroText: 'Shipping containers for sale in Livingston with short-haul delivery from our nearby Bathgate depot.',
+    areaDescription: 'Livingston is one of the closest major service areas to Bathgate. We supply secure containers to distribution centres, industrial estates, building projects and suitable private premises across West Lothian.',
+    deliveryInfo: 'Short local routes help keep Livingston haulage competitive. We still confirm entrance width, turning room, overhead clearance and the final position before delivery.',
+  },
+  {
+    slug: 'falkirk',
+    name: 'Falkirk',
+    heroText: 'Shipping containers for sale in Falkirk, delivered from our Bathgate depot across Scotland\'s central belt.',
+    areaDescription: 'Falkirk is reached from Bathgate through the M8 and M9 network. Containers are available for industrial sites, businesses, construction, agriculture and private storage around the town.',
+    deliveryInfo: 'We quote Falkirk delivery using the exact site and access requirements. Rural edges and restricted industrial premises may need different vehicle arrangements.',
+  },
+])
+
 const townsByDepot: Record<string, DepotTown[]> = {
   birmingham: birminghamTowns,
+  bathgate: bathgateTowns,
+  doncaster: doncasterTowns,
+  felixstowe: felixstoweTowns,
+  immingham: imminghamTowns,
   leeds: leedsTowns,
+  liverpool: liverpoolTowns,
+  manchester: manchesterTowns,
+  newcastle: newcastleTowns,
+  newport: newportTowns,
+  southampton: southamptonTowns,
+  teesside: teessideTowns,
+  tilbury: tilburyTowns,
 }
 
 export function townsForDepot(depotSlug: string): DepotTown[] {

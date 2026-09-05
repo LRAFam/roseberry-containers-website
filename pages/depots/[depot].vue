@@ -34,12 +34,7 @@
               {{ depot.region }}
             </div>
             <h1 class="text-4xl sm:text-5xl font-bold leading-tight mb-6">
-              <template v-if="depot.slug === 'leeds'">
-                Leeds Container Depot <span class="hero-gold-text">and Yorkshire Coverage</span>
-              </template>
-              <template v-else>
-                Shipping Containers for Sale: <span class="hero-gold-text">{{ depot.name }}</span>
-              </template>
+              {{ depot.name }} Container Depot <span class="hero-gold-text">and Regional Coverage</span>
             </h1>
             <p class="text-xl text-gray-300 mb-8">{{ depot.heroText }}</p>
             <div class="flex flex-col sm:flex-row gap-4">
@@ -50,11 +45,10 @@
               <a href="tel:07793251550" class="inline-flex items-center justify-center gap-2 border-2 border-white/40 hover:border-white text-white font-semibold py-3 px-8 rounded-lg transition-all duration-200 hover:bg-white/10">Call 07793 251550</a>
             </div>
             <NuxtLink
-              v-if="depot.slug === 'leeds'"
-              to="/container-sales/leeds"
+              :to="depotSalesPagePath(depot.slug)"
               class="inline-flex mt-5 text-sm font-semibold text-amber-300 hover:text-white transition-colors"
             >
-              View Leeds containers for sale and current prices →
+              View {{ depot.name }} containers for sale and current prices →
             </NuxtLink>
             <div class="grid grid-cols-4 gap-4 max-w-lg mt-12 border-t border-amber-500/20 pt-8">
               <div class="text-center">
@@ -88,7 +82,7 @@
                 Local Availability
                 <span class="w-8 h-px bg-amber-500"></span>
               </div>
-              <h2 class="heading-lg text-gray-900 mb-6">{{ depot.slug === 'leeds' ? 'Leeds Depot and Regional Coverage' : `Container Sales Near ${depot.name}` }}</h2>
+              <h2 class="heading-lg text-gray-900 mb-6">{{ depot.name }} Depot and Regional Coverage</h2>
               <div class="prose prose-gray max-w-none">
                 <p class="body-lg mb-4">{{ depot.areaDescription }}</p>
                 <p class="text-gray-600 leading-relaxed mb-4">{{ depot.containerInfo }}</p>
@@ -212,7 +206,7 @@
               FAQs
               <span class="w-8 h-px bg-amber-500"></span>
             </div>
-            <h2 class="heading-lg text-gray-900">{{ depot.slug === 'leeds' ? 'Leeds Depot: Common Questions' : `Container Sales in ${depot.name}: Common Questions` }}</h2>
+            <h2 class="heading-lg text-gray-900">{{ depot.name }} Depot: Common Questions</h2>
           </div>
           <div class="space-y-4">
             <details v-for="faq in depotFaqItems" :key="faq.question" class="group bg-gray-50 rounded-xl border border-gray-200 open:border-amber-300 open:bg-amber-50/30 transition-colors">
@@ -252,7 +246,7 @@
 </template>
 
 <script setup lang="ts">
-import { getDepotBySlug, depotPagePath, depotPageUrl, SITE_URL } from '~/utils/depots'
+import { getDepotBySlug, depotPagePath, depotPageUrl, depotSalesPagePath, SITE_URL } from '~/utils/depots'
 import { townsForDepot, townPagePath } from '~/utils/depot-towns'
 import { depotLocalBusinessSchema, depotBreadcrumbSchema, depotFaqs, faqPageSchema } from '~/utils/container-sales-seo'
 
@@ -276,26 +270,13 @@ useHead(() => {
   }
 
   const canonical = depotPageUrl(depot.value.slug)
-  const isLeedsDepot = depot.value.slug === 'leeds'
-  const nearbyTowns = (depot.value.areasServed ?? []).slice(0, 4).join(', ')
-  const description = isLeedsDepot
-    ? 'Leeds container depot coverage for West Yorkshire and the wider region. View delivery routes, areas served, access guidance and local service information.'
-    : nearbyTowns
-    ? `Buy shipping containers in ${depot.value.name} and across ${depot.value.region}. 10ft, 20ft and 40ft new and used containers from £950 + VAT. Fast delivery to ${nearbyTowns} and surrounding areas. Call 07793 251550.`
-    : `Buy shipping containers in ${depot.value.name}, ${depot.value.region}. 10ft, 20ft and 40ft new & used containers from £950 + VAT. Fast local delivery from our ${depot.value.name} depot. Call 07793 251550 for a quote.`
-  const keywordParts = isLeedsDepot ? [
-    'Leeds container depot',
-    'container delivery Yorkshire',
-    'West Yorkshire container depot',
-    'shipping container delivery Leeds',
-  ] : [
-    `shipping containers ${depot.value.name}`,
-    `shipping containers for sale ${depot.value.name}`,
-    `container sales ${depot.value.name}`,
-    `buy shipping container ${depot.value.addressLocality}`,
-    `20ft container ${depot.value.name}`,
-    `used shipping containers ${depot.value.region}`,
-    ...(depot.value.areasServed ?? []).slice(0, 6).map(area => `shipping containers ${area}`),
+  const description = `${depot.value.name} container depot coverage for ${depot.value.region}. View delivery routes, areas served, site-access guidance and local service information.`
+  const keywordParts = [
+    `${depot.value.name} container depot`,
+    `container delivery ${depot.value.name}`,
+    `${depot.value.region} container depot`,
+    `shipping container delivery ${depot.value.name}`,
+    ...(depot.value.areasServed ?? []).slice(0, 6).map(area => `container delivery ${area}`),
   ]
   const keywords = [...new Set(keywordParts)].join(', ')
 
@@ -303,9 +284,7 @@ useHead(() => {
   const ogImage = depot.value.heroImage
     ? `${SITE_URL}${depot.value.heroImage}`
     : `${SITE_URL}/logo.jpg`
-  const pageTitle = isLeedsDepot
-    ? 'Leeds Container Depot | Yorkshire Delivery Coverage'
-    : `Shipping Containers for Sale ${depot.value.name} | Roseberry Containers`
+  const pageTitle = `${depot.value.name} Container Depot | Delivery Coverage`
 
   return {
     title: pageTitle,

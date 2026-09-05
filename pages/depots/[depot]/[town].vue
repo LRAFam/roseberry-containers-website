@@ -156,6 +156,10 @@ const route = useRoute()
 const depotSlug = computed(() => String(route.params.depot))
 const townSlug = computed(() => String(route.params.town))
 
+if (!getDepotBySlug(depotSlug.value) || !getTownBySlugs(depotSlug.value, townSlug.value)) {
+  throw createError({ statusCode: 404, statusMessage: 'Area not found' })
+}
+
 const parentDepot = computed(() => getDepotBySlug(depotSlug.value))
 const town = computed(() => getTownBySlugs(depotSlug.value, townSlug.value))
 
@@ -180,6 +184,9 @@ useHead(() => {
   const t = town.value
   const canonical = townPageUrl(t.parentDepotSlug, t.slug)
   const description = `Buy shipping containers in ${t.name}. 10ft, 20ft and 40ft new and used containers from £950 + VAT, delivered from our ${t.parentDepotName} depot. Call 07793 251550.`
+  const socialImage = parentDepot.value.heroImage
+    ? `${SITE_URL}${parentDepot.value.heroImage}`
+    : `${SITE_URL}/logo.jpg`
   const keywords = [
     `shipping containers ${t.name}`,
     `shipping containers for sale ${t.name}`,
@@ -197,12 +204,14 @@ useHead(() => {
       { property: 'og:title', content: `Shipping Containers for Sale ${t.name} | Roseberry Containers` },
       { property: 'og:description', content: description },
       { property: 'og:url', content: canonical },
-      { property: 'og:image', content: `${SITE_URL}/logo.jpg` },
+      { property: 'og:image', content: socialImage },
+      { property: 'og:image:alt', content: `Shipping containers delivered to ${t.name} from ${t.parentDepotName}` },
       { property: 'og:type', content: 'website' },
       { property: 'og:locale', content: 'en_GB' },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: `Shipping Containers for Sale ${t.name} | Roseberry Containers` },
       { name: 'twitter:description', content: description },
+      { name: 'twitter:image', content: socialImage },
     ],
     link: [{ rel: 'canonical', href: canonical }],
     script: [
