@@ -1,156 +1,34 @@
 <template>
-  <div>
+  <div class="contact-page refined-page">
     <Header />
     <main>
-      <!-- Hero -->
-      <section class="relative text-white overflow-hidden" style="clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);">
-        <div class="absolute inset-0">
-          <img src="/container-20ft.jpg" alt="Contact Roseberry Containers" class="w-full h-full object-cover" loading="lazy" />
-          <div class="absolute inset-0 bg-primary-950/92"></div>
-        </div>
-        <div class="absolute inset-0 opacity-[0.04] pointer-events-none" style="background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 28px 28px;"></div>
-        <div class="absolute top-0 right-0 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2"></div>
-        <div class="container-custom relative z-10 pt-20 md:pt-28 pb-24 md:pb-32">
-          <div class="max-w-3xl">
-            <div class="inline-flex items-center gap-2 bg-amber-500/10 text-amber-300 border border-amber-500/30 px-4 py-1.5 rounded-full text-sm font-semibold mb-6">
-              <span class="w-1.5 h-1.5 bg-amber-400 rounded-full animate-pulse"></span>
-              Get In Touch · We Respond Fast
-            </div>
-            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-6">
-              Contact<br><span class="hero-gold-text">Roseberry Containers</span>
-            </h1>
-            <p class="text-xl text-gray-300 mb-8 max-w-2xl">
-              Based in Teesside, serving the whole UK. Call, email or drop us a line and we will get back to you fast.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 mb-12">
-              <a href="tel:07793251550" class="btn-primary">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-                Call 07793 251550
-              </a>
-              <a href="#enquire" class="inline-flex items-center justify-center gap-2 border-2 border-white/40 hover:border-white text-white font-semibold py-3 px-8 rounded-lg transition-all duration-200 hover:bg-white/10">
-                Send a Message
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-              </a>
-            </div>
-            <div class="grid grid-cols-3 gap-4 max-w-md border-t border-amber-500/20 pt-8">
-              <div class="text-center">
-                <div class="text-2xl font-bold hero-gold-text">07793 251550</div>
-                <div class="text-xs text-amber-300/70 mt-1 uppercase tracking-wide">Call Us</div>
-              </div>
-              <div class="text-center border-x border-white/10">
-                <div class="text-2xl font-bold hero-gold-text">Teesside</div>
-                <div class="text-xs text-amber-300/70 mt-1 uppercase tracking-wide">UK Based</div>
-              </div>
-              <div class="text-center">
-                <div class="text-2xl font-bold hero-gold-text">Mon&ndash;Sat</div>
-                <div class="text-xs text-amber-300/70 mt-1 uppercase tracking-wide">8am&ndash;6pm</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Contact cards -->
-      <section class="py-16 bg-primary-950 text-white">
+      <section class="contact-intro">
         <div class="container-custom">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <!-- Phone -->
-            <div class="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 hover:border-amber-500/30 transition-all duration-300 group">
-              <div class="w-12 h-12 bg-amber-500/10 group-hover:bg-amber-500/20 border border-amber-500/30 rounded-xl flex items-center justify-center mb-5 transition-colors duration-300">
-                <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-              </div>
-              <h3 class="font-bold text-white text-lg mb-3">Call Us</h3>
-              <a href="tel:07793251550" class="block text-amber-400 font-bold text-lg hover:text-amber-300 transition-colors mb-1">07793 251550</a>
-              <a href="tel:07873082655" class="block text-amber-400/70 font-semibold hover:text-amber-300 transition-colors mb-3">07873 082655</a>
-              <p class="text-gray-500 text-sm">Available Mon&ndash;Sat 8am&ndash;6pm</p>
-            </div>
-            <!-- Email -->
-            <div class="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 hover:border-amber-500/30 transition-all duration-300 group">
-              <div class="w-12 h-12 bg-amber-500/10 group-hover:bg-amber-500/20 border border-amber-500/30 rounded-xl flex items-center justify-center mb-5 transition-colors duration-300">
-                <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <h3 class="font-bold text-white text-lg mb-3">Email Us</h3>
-              <a href="mailto:james@roseberrycontainers.com" class="block text-amber-400 font-medium hover:text-amber-300 transition-colors break-all mb-3">james@roseberrycontainers.com</a>
-              <p class="text-gray-500 text-sm">We reply within 24 hours</p>
-            </div>
-            <!-- Address -->
-            <div class="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 hover:border-amber-500/30 transition-all duration-300 group">
-              <div class="w-12 h-12 bg-amber-500/10 group-hover:bg-amber-500/20 border border-amber-500/30 rounded-xl flex items-center justify-center mb-5 transition-colors duration-300">
-                <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </div>
-              <h3 class="font-bold text-white text-lg mb-3">Visit Us</h3>
-              <p class="text-white font-medium mb-1">Roseberry Containers</p>
-              <p class="text-gray-400 mb-3">Westerby Rd, Middlesbrough, TS1</p>
-              <p class="text-gray-500 text-sm">Mon&ndash;Sat: 8am&ndash;6pm</p>
-            </div>
-          </div>
+          <nav aria-label="Breadcrumb" class="contact-breadcrumb"><NuxtLink to="/">Home</NuxtLink><span aria-hidden="true">/</span><span>Contact</span></nav>
+          <div class="intro-layout"><h1>Contact us</h1><p>Talk to us about buying or hiring a container, self storage or a conversion. Based in Teesside, delivering across the UK.</p></div>
+          <a class="mobile-enquiry-link" href="#enquire">Send an enquiry <span aria-hidden="true">↓</span></a>
         </div>
       </section>
-
-      <!-- Quick links + map -->
-      <section class="py-16 bg-gray-50">
-        <div class="container-custom">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            <!-- Quick links -->
-            <div>
-              <div class="inline-flex items-center gap-2 text-amber-600 font-semibold text-sm uppercase tracking-widest mb-4">
-                <span class="w-8 h-px bg-amber-500"></span>
-                Our Services
-              </div>
-              <h2 class="heading-lg text-gray-900 mb-5">How Can We Help?</h2>
-              <p class="text-lg text-gray-500 mb-8">We offer a full range of container services — from straightforward sales to bespoke conversions. Get in touch and we will point you in the right direction.</p>
-              <ul class="space-y-3">
-                <li v-for="service in services" :key="service.slug" class="bg-white rounded-xl border border-gray-100 hover:border-amber-200 hover:shadow-sm transition-all">
-                  <NuxtLink :to="service.href" class="flex items-start gap-3 p-4">
-                    <div class="w-9 h-9 bg-amber-50 border border-amber-200 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </div>
-                    <div>
-                      <div class="font-semibold text-gray-900">{{ service.title }}</div>
-                      <div class="text-gray-500 text-sm">{{ service.description }}</div>
-                    </div>
-                  </NuxtLink>
-                </li>
-              </ul>
-            </div>
-            <!-- Map -->
-            <div>
-              <div class="inline-flex items-center gap-2 text-amber-600 font-semibold text-sm uppercase tracking-widest mb-4">
-                <span class="w-8 h-px bg-amber-500"></span>
-                Location
-              </div>
-              <h2 class="heading-lg text-gray-900 mb-5">Find Us</h2>
-              <div class="rounded-2xl overflow-hidden h-80 bg-gray-200 shadow-card">
-                <iframe
-                  src="https://maps.google.com/maps?q=Westerby+Road,+Middlesbrough,+TS1&output=embed"
-                  width="100%"
-                  height="100%"
-                  style="border:0;"
-                  allowfullscreen=""
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                ></iframe>
-              </div>
-            </div>
+      <section class="contact-main" aria-label="Contact details and enquiry form">
+        <div class="container-custom contact-layout">
+          <div class="contact-details">
+            <h2>Speak to the team</h2>
+            <p class="opening-hours">Monday to Saturday, 8am to 6pm</p>
+            <div class="contact-method"><h3>Call us</h3><a class="phone-primary" href="tel:07793251550">07793 251550</a><a class="phone-secondary" href="tel:07873082655">07873 082655</a></div>
+            <div class="contact-method"><h3>Email</h3><a class="email-link" href="mailto:james@roseberrycontainers.com">james@roseberrycontainers.com</a></div>
+            <a class="whatsapp-link" href="https://wa.me/447793251550" target="_blank" rel="noopener noreferrer">Message us on WhatsApp <span aria-hidden="true">↗</span></a>
+            <div class="contact-socials"><a href="https://www.instagram.com/roseberrystorage/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/profile.php?id=100090823632941" target="_blank" rel="noopener noreferrer">Facebook</a></div>
           </div>
+          <div id="enquire" class="enquiry-panel"><h2>Send us a message</h2><p class="form-intro">Tell us what you need and we’ll get back to you.</p><ContactForm /></div>
         </div>
       </section>
-
-      <!-- Contact form -->
-      <div id="enquire">
-        <ContactSection />
-      </div>
+      <section class="contact-location" aria-labelledby="location-heading">
+        <div class="container-custom location-layout">
+          <div class="location-copy"><h2 id="location-heading">Find us in Middlesbrough</h2><address>Roseberry Containers<br>Westerby Road<br>Middlesbrough, TS1</address><p>Monday to Saturday<br>8am to 6pm</p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Westerby+Road,+Middlesbrough,+TS1" target="_blank" rel="noopener noreferrer" class="directions-link">Get directions <span aria-hidden="true">↗</span></a></div>
+          <div class="location-map"><iframe title="Map showing Westerby Road in Middlesbrough" src="https://maps.google.com/maps?q=Westerby+Road,+Middlesbrough,+TS1&amp;output=embed" width="100%" height="100%" style="border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        </div>
+      </section>
+      <nav class="contact-services container-custom" aria-label="Our container services"><p>Explore our services</p><div><NuxtLink v-for="service in services" :key="service.href" :to="service.href">{{ service.title }}<span aria-hidden="true">→</span></NuxtLink></div></nav>
     </main>
     <Footer />
   </div>
@@ -162,7 +40,7 @@ useHead({
   meta: [
     { name: 'description', content: 'Contact Roseberry Containers in Teesside. Call 07793 251550, email james@roseberrycontainers.com or visit us at Westerby Rd, Middlesbrough. We serve the whole of the UK.' },
     { property: 'og:title', content: 'Contact Us | Roseberry Containers' },
-    { property: 'og:description', content: 'Get in touch with Roseberry Containers. Call, email or visit us in Middlesbrough. We respond the same day.' },
+    { property: 'og:description', content: 'Get in touch with Roseberry Containers. Call, email or visit us in Middlesbrough. Ask about container sales, hire, storage or conversions.' },
     { property: 'og:url', content: 'https://www.roseberrycontainers.com/contact' },
     { property: 'og:image', content: 'https://www.roseberrycontainers.com/logo.jpg' },
     { property: 'og:type', content: 'website' },
@@ -174,9 +52,66 @@ useHead({
 })
 
 const services = [
-  { href: '/container-sales', title: 'Container Sales', description: 'Buy 10ft, 20ft and 40ft shipping containers &mdash; new or used.' },
-  { href: '/container-hire', title: 'Container Hire', description: 'Flexible short and long-term hire delivered to your site.' },
-  { href: '/self-storage', title: 'Self Storage', description: 'Secure, affordable storage units at our Teesside facility.' },
-  { href: '/container-conversions', title: 'Container Conversions', description: 'Bespoke conversions into offices, shops, catering units and more.' },
+  { href: '/container-sales', title: 'Container sales' },
+  { href: '/container-hire', title: 'Container hire' },
+  { href: '/self-storage', title: 'Self storage' },
+  { href: '/container-conversions', title: 'Container conversions' },
 ]
 </script>
+
+<style scoped>
+.contact-intro { background: #123725; color: white; padding: 28px 0 54px; }
+.contact-breadcrumb { display: flex; align-items: center; gap: 12px; font-size: 12px; color: #c3d0c2; margin-bottom: 32px; }
+.contact-breadcrumb a:hover { color: #dec17b; }
+.intro-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 64px; align-items: center; }
+.intro-layout h1 { font-size: clamp(40px, 4.8vw, 62px); line-height: 1.1; letter-spacing: -.045em; font-weight: 700; }
+.intro-layout p { max-width: 480px; font-size: 17px; line-height: 1.75; color: #d3ded1; }
+.mobile-enquiry-link { display: none; }
+.contact-main { padding: 64px 0 72px; background: #f8faf6; }
+.contact-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 64px; align-items: start; }
+.contact-details { padding-top: 12px; }
+.contact-page h2 { font-size: 28px; font-weight: 650; letter-spacing: -.03em; color: #173e2c; line-height: 1.2; }
+.opening-hours { margin-top: 14px; color: #596852; font-size: 14px; }
+.contact-method { margin-top: 30px; padding-top: 24px; border-top: 1px solid #d9e2d2; }
+.contact-method h3 { color: #607059; font-size: 13px; margin-bottom: 10px; }
+.contact-method a { display: block; width: fit-content; color: #173e2c; }
+.phone-primary { font-size: clamp(26px, 3vw, 34px); font-weight: 650; letter-spacing: -.025em; }
+.phone-secondary { padding: 8px 0; font-size: 18px; }
+.email-link { font-size: 16px; padding: 5px 0; overflow-wrap: anywhere; }
+.contact-method a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.whatsapp-link { display: flex; justify-content: space-between; align-items: center; width: fit-content; gap: 22px; min-height: 48px; padding: 12px 18px; border: 1px solid #b3c2a9; border-radius: 4px; margin-top: 28px; color: #173e2c; font-size: 14px; font-weight: 600; transition: background-color 180ms; }
+.whatsapp-link:hover { background: #e9efe3; }
+.contact-socials { display: flex; gap: 24px; margin-top: 15px; color: #5d6c56; font-size: 12px; }
+.contact-socials a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.enquiry-panel { min-width: 0; padding: 34px; background: white; border: 1px solid #dce4d7; border-radius: 8px; box-shadow: 0 8px 26px rgb(20 49 33 / 5%); scroll-margin-top: 100px; }
+.form-intro { margin: 12px 0 28px; color: #5b6853; font-size: 14px; line-height: 1.7; }
+.contact-location { border-top: 1px solid #dce4d7; background: #eef2e9; padding: 64px 0; }
+.location-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 64px; align-items: center; }
+.location-copy h2 { max-width: 300px; }
+.location-copy address { margin-top: 24px; font-style: normal; font-size: 16px; line-height: 1.8; color: #40533c; }
+.location-copy p { margin-top: 18px; color: #5b6853; font-size: 14px; line-height: 1.7; }
+.directions-link { display: inline-flex; gap: 28px; align-items: center; min-height: 48px; margin-top: 18px; border-bottom: 1px solid #88997b; color: #173e2c; font-size: 14px; font-weight: 600; }
+.location-map { height: 340px; background: #dce4d7; border: 1px solid #ccd6c5; border-radius: 5px; overflow: hidden; }
+.contact-services { padding-top: 40px; padding-bottom: 40px; }
+.contact-services p { color: #64715b; font-size: 13px; margin-bottom: 16px; }
+.contact-services > div { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 28px; }
+.contact-services a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding: 10px 0; border-bottom: 1px solid #dce4d7; color: #173e2c; font-size: 14px; font-weight: 600; transition: border-color 180ms; }
+.contact-services a:hover { border-color: #617e50; }
+.contact-services a span { transition: transform 180ms; }
+.contact-services a:hover span { transform: translateX(3px); }
+.contact-page main a:focus-visible { outline: 2px solid #a98c43; outline-offset: 4px; }
+@media(prefers-reduced-motion: no-preference) { .intro-layout { animation: site-copy-enter 500ms ease both; } }
+@media(max-width: 1023px) { .intro-layout, .contact-layout, .location-layout { gap: 32px; grid-template-columns: .9fr 1.1fr; } .enquiry-panel { padding: 26px; } .contact-services > div { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width: 767px) {
+  .mobile-enquiry-link { display: inline-flex; align-items: center; gap: 20px; min-height: 44px; margin-top: 14px; color: #dec17b; font-size: 14px; font-weight: 600; }
+  .contact-intro { padding: 22px 0 34px; } .contact-breadcrumb { margin-bottom: 24px; }
+  .intro-layout, .contact-layout, .location-layout { grid-template-columns: 1fr; gap: 30px; }
+  .intro-layout { gap: 18px; } .intro-layout p { font-size: 16px; }
+  .contact-main { padding: 32px 0 40px; } .contact-details { padding-top: 0; }
+  .contact-page h2 { font-size: 25px; } .contact-method { margin-top: 20px; padding-top: 18px; }
+  .contact-socials { margin-top: 8px; } .enquiry-panel { padding: 24px 20px; }
+  .contact-location { padding: 40px 0; } .location-copy h2 { max-width: none; } .location-map { height: 280px; }
+  .contact-services { padding-top: 30px; padding-bottom: 30px; } .contact-services > div { gap: 8px 24px; }
+}
+@media(max-width: 379px) { .contact-services > div { grid-template-columns: 1fr; } }
+</style>

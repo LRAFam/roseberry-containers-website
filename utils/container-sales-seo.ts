@@ -27,7 +27,7 @@ export const containerSalesFaqs: ContainerFaq[] = [
   },
   {
     question: 'What is a 1-trip shipping container?',
-    answer: 'A 1-trip container has made a single journey from the manufacturer with cargo inside. It is effectively new, with a pristine interior and minimal exterior wear. It is the best choice for conversions, offices and long-term premium storage.',
+    answer: 'A 1-trip container has carried cargo once from the manufacturer. It usually has less wear than a used container and is often chosen for offices, conversions and long-term storage.',
   },
   {
     question: 'What is the difference between Grade A and Grade B used containers?',

@@ -1,85 +1,162 @@
 <template>
-  <section class="section-padding bg-white">
+  <section class="home-services section-padding" aria-labelledby="services-title">
     <div class="container-custom">
-      <div class="text-center mb-12">
-        <p class="text-primary-700 text-sm font-semibold uppercase tracking-[0.16em] mb-4">What we do</p>
-        <h2 class="heading-lg text-gray-900 mb-4">Everything Containers, Nationwide</h2>
-        <p class="body-lg max-w-2xl mx-auto">
-          From 10ft storage containers to full bespoke conversions — we supply, deliver and build across the entire UK.
-        </p>
+      <div class="services-heading">
+        <div><h2 id="services-title">Container services</h2></div>
+        <p>Sales, hire, conversions and self storage.</p>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-
-        <!-- Container Sales -->
-        <NuxtLink to="/container-sales" class="group bg-white rounded-xl overflow-hidden border border-gray-200 hover:border-primary-300 transition-colors flex flex-col">
-          <div class="relative h-48 overflow-hidden bg-gray-100">
-            <img src="/container-20ft.jpg" alt="20ft shipping container for sale" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-          </div>
-          <div class="p-6 flex flex-col flex-1">
-            <h3 class="heading-sm text-gray-900 mb-2">Container Sales</h3>
-            <p class="body-sm mb-4 flex-1">New 1-trip and quality used containers. {{ DEPOT_COUNT }} UK depot locations with nationwide delivery direct to your door.</p>
-            <span class="text-sm font-semibold text-primary-700 group-hover:text-primary-900 flex items-center gap-1">
-              Browse containers
-              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </span>
-          </div>
+      <div class="services-grid">
+        <NuxtLink v-for="service in services" :key="service.link" :to="service.link" class="service">
+          <div class="service-title"><h3>{{ service.title }}</h3></div>
+          <p>{{ service.description }}</p>
+          <span class="service-link">{{ service.action }} <span aria-hidden="true">→</span></span>
         </NuxtLink>
-
-        <!-- Container Hire -->
-        <NuxtLink to="/container-hire" class="group bg-white rounded-xl overflow-hidden border border-gray-200 hover:border-primary-300 transition-colors flex flex-col">
-          <div class="relative h-48 overflow-hidden bg-gray-100">
-            <img src="/container-10ft.jpg" alt="Container hire" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-          </div>
-          <div class="p-6 flex flex-col flex-1">
-            <h3 class="heading-sm text-gray-900 mb-2">Container Hire</h3>
-            <p class="body-sm mb-4 flex-1">Flexible short and long-term hire. Perfect for construction sites, events and temporary business storage — delivered to you.</p>
-            <span class="text-sm font-semibold text-blue-700 group-hover:text-blue-900 flex items-center gap-1">
-              Hire a container
-              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </span>
-          </div>
-        </NuxtLink>
-
-        <!-- Container Conversions -->
-        <NuxtLink to="/container-conversions" class="group bg-white rounded-xl overflow-hidden border border-gray-200 hover:border-primary-300 transition-colors flex flex-col">
-          <div class="relative h-48 overflow-hidden bg-gray-100">
-            <img src="/container-conversion-full.jpg" alt="Container conversion - business premises" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-          </div>
-          <div class="p-6 flex flex-col flex-1">
-            <h3 class="heading-sm text-gray-900 mb-2">Container Conversions</h3>
-            <p class="body-sm mb-4 flex-1">Home offices, shops, catering units and more. Fully bespoke — we fit windows, doors, electrics and insulation.</p>
-            <span class="text-sm font-semibold text-amber-700 group-hover:text-amber-900 flex items-center gap-1">
-              See conversions
-              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </span>
-          </div>
-        </NuxtLink>
-
-        <!-- Self Storage -->
-        <NuxtLink to="/self-storage" class="group bg-white rounded-xl overflow-hidden border border-gray-200 hover:border-primary-300 transition-colors flex flex-col">
-          <div class="relative h-48 overflow-hidden bg-gray-100">
-            <img src="/container-40ft.jpg" alt="Self storage containers Teesside" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-          </div>
-          <div class="p-6 flex flex-col flex-1">
-            <h3 class="heading-sm text-gray-900 mb-2">Self Storage</h3>
-            <p class="body-sm mb-4 flex-1">Secure self storage at our Teesside site. 24/7 CCTV, easy drive-up access and flexible rental periods.</p>
-            <span class="text-sm font-semibold text-rose-700 group-hover:text-rose-900 flex items-center gap-1">
-              Find out more
-              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </span>
-          </div>
-        </NuxtLink>
-
       </div>
     </div>
   </section>
 </template>
-
 <script setup lang="ts">
-import { DEPOT_COUNT } from '~/utils/depots'
+const services = [
+  { title: 'Buy a container', description: 'New and used containers in 10ft, 20ft and 40ft sizes, delivered to your site.', action: 'View containers for sale', link: '/container-sales', image: '/container-20ft.jpg', alt: '20ft shipping container' },
+  { title: 'Hire a container', description: 'Short and long-term container hire for sites, projects and business storage.', action: 'Find out about hire', link: '/container-hire', image: '/container-10ft.jpg', alt: 'Compact container available for hire' },
+  { title: 'Container conversions', description: 'Offices, shops and catering units, converted around your plans.', action: 'View conversions', link: '/container-conversions', image: '/container-conversion-full.jpg', alt: 'Shipping container converted into business premises' },
+  { title: 'Self storage', description: 'Secure self storage in Teesside, with drive-up access and flexible rental.', action: 'View self storage', link: '/self-storage', image: '/container-40ft.jpg', alt: 'Storage container' },
+]
 </script>
+<style scoped>
+.home-services {
+  background:#fff;
+}
+
+.eyebrow {
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#627266;
+  margin-bottom:14px;
+}
+
+.services-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:30px;
+  margin-bottom:36px;
+}
+
+.services-heading h2 {
+  font-size:clamp(28px,3vw,38px);
+  font-weight:600;
+  letter-spacing:-.035em;
+  color:#183b2b;
+}
+
+.services-heading>p {
+  font-size:14px;
+  line-height:1.8;
+  color:#647168;
+}
+
+.services-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:24px;
+}
+
+.service {
+  display:flex;
+  flex-direction:column;
+}
+
+.service-image {
+  overflow:hidden;
+  border-radius:3px;
+  background:#eef0ed;
+}
+
+.service img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  transition:transform .25s;
+}
+
+.service:hover img {
+  transform:scale(1.025);
+}
+
+.service-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin:21px 0 11px;
+  color:#183b2b;
+}
+
+.service h3 {
+  font-size:20px;
+  font-weight:600;
+  letter-spacing:-.025em;
+}
+
+.service-title>span {
+  font-size:22px;
+}
+
+.service>p {
+  font-size:14px;
+  line-height:1.8;
+  color:#647168;
+  flex:1;
+}
+
+.service-link {
+  font-size:12px;
+  font-weight:600;
+  color:#183b2b;
+  margin-top:22px;
+  border-top:1px solid #dfe5df;
+  padding-top:16px;
+  display:flex;
+  justify-content:space-between;
+}
+
+.service:focus-visible {
+  outline:3px solid #95742b;
+  outline-offset:7px;
+}
+
+@media(max-width:1023px) {
+  .services-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:32px 24px;
+  }
+}
+
+@media(max-width:639px) {
+  .services-heading {
+    display:block;
+  }
+  .services-heading>p {
+    margin-top:16px;
+  }
+  .services-grid {
+    grid-template-columns:1fr;
+  }
+  .service img {
+    height:220px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .service img {
+    transition:none;
+  }
+  .service:hover img {
+    transform:none;
+  }
+}
+
+</style>

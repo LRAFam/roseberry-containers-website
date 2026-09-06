@@ -4,8 +4,8 @@
     <button
       @click="openChat"
       :aria-label="isOpen ? 'Close chat with James' : 'Chat with James'"
-      class="fixed bottom-6 right-6 z-50 w-20 h-20 rounded-full shadow-xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 overflow-hidden border-2 border-white"
-      :class="isOpen ? 'bg-gray-700' : 'bg-emerald-600 hover:bg-emerald-700'"
+      class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-lg shadow-sm flex items-center justify-center border border-white/30"
+      :class="isOpen ? 'bg-gray-700' : 'bg-primary-950 hover:bg-primary-900'"
     >
       <!-- Unread badge -->
       <span
@@ -13,14 +13,9 @@
         class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center z-10"
       >{{ unreadCount > 9 ? '9+' : unreadCount }}</span>
 
-      <!-- Pulse ring when there's an unread message -->
-      <span
-        v-if="unreadCount > 0 && !isOpen"
-        class="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-30"
-      />
 
       <Transition mode="out-in" enter-active-class="transition-all duration-150" enter-from-class="opacity-0 rotate-90 scale-75" enter-to-class="opacity-100 rotate-0 scale-100" leave-active-class="transition-all duration-150" leave-from-class="opacity-100 rotate-0 scale-100" leave-to-class="opacity-0 -rotate-90 scale-75">
-        <img v-if="!isOpen" src="/chatbot-avatar.jpg" alt="James — Roseberry Assistant" class="w-full h-full object-cover" style="object-position: center 30%" />
+        <svg v-if="!isOpen" aria-hidden="true" class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 3V6a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h7"/></svg>
         <svg v-else xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
         </svg>

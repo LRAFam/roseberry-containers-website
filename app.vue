@@ -14,6 +14,8 @@ const showChat = computed(() => !route.path.startsWith('/admin'))
 
 <style>
 @import "./assets/css/main.css";
+@import "./assets/css/refined-pages.css";
+@import "./assets/css/page-imagery.css";
 </style>
 
 

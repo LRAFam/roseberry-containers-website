@@ -1,272 +1,62 @@
 <template>
-  <div>
+  <div class="storage-page refined-page">
     <Header />
     <main>
-      <!-- Hero -->
-      <section class="relative text-white overflow-hidden" style="clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);">
-        <div class="absolute inset-0">
-          <img src="/container-20ft.jpg" alt="Secure self storage containers in Teesside" class="w-full h-full object-cover" loading="lazy" />
-          <div class="absolute inset-0 bg-primary-950/88"></div>
-        </div>
-        <div class="absolute inset-0 opacity-[0.04] pointer-events-none" style="background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 28px 28px;"></div>
-        <div class="absolute top-0 right-0 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2"></div>
-        <div class="container-custom relative z-10 pt-20 md:pt-28 pb-24 md:pb-32">
-          <div class="max-w-3xl">
-            <div class="inline-flex items-center gap-2 bg-amber-500/10 text-amber-300 border border-amber-500/30 px-4 py-1.5 rounded-full text-sm font-semibold mb-6">
-              <span class="w-1.5 h-1.5 bg-amber-400 rounded-full animate-pulse"></span>
-              Teesside Self Storage · Drive-Up Access
-            </div>
-            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-6">
-              Safe, Affordable<br>Self Storage <span class="hero-gold-text">in Teesside</span>
-            </h1>
-            <p class="text-xl text-gray-300 mb-8 max-w-2xl">
-              Store your belongings, business stock or equipment at our secure Teesside facility. 24/7 CCTV, easy drive-up access and flexible rental periods from just one month.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 mb-12">
-              <a href="#enquire" class="btn-primary">
-                Check Availability
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-              </a>
-              <a href="tel:07793251550" class="inline-flex items-center justify-center gap-2 border-2 border-white/40 hover:border-white text-white font-semibold py-3 px-8 rounded-lg transition-all duration-200 hover:bg-white/10">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-                Call 07793 251550
-              </a>
-            </div>
-            <div class="grid grid-cols-4 gap-4 max-w-md border-t border-amber-500/20 pt-8">
-              <div class="text-center">
-                <div class="text-2xl font-bold hero-gold-text">24/7</div>
-                <div class="text-xs text-amber-300/70 mt-1 uppercase tracking-wide">CCTV</div>
-              </div>
-              <div class="text-center border-x border-white/10">
-                <div class="text-2xl font-bold hero-gold-text">3</div>
-                <div class="text-xs text-amber-300/70 mt-1 uppercase tracking-wide">Unit Sizes</div>
-              </div>
-              <div class="text-center border-r border-white/10">
-                <div class="text-2xl font-bold hero-gold-text">1 Mo</div>
-                <div class="text-xs text-amber-300/70 mt-1 uppercase tracking-wide">Minimum</div>
-              </div>
-              <div class="text-center">
-                <div class="text-2xl font-bold hero-gold-text">Easy</div>
-                <div class="text-xs text-amber-300/70 mt-1 uppercase tracking-wide">Access</div>
-              </div>
-            </div>
+      <section class="storage-intro" aria-labelledby="storage-title">
+        <div class="container-custom storage-intro-grid">
+          <div class="storage-copy">
+            <p class="storage-local">Westerby Road, Middlesbrough</p>
+            <h1 id="storage-title">Self storage<br>in Teesside</h1>
+            <p>Container storage for your belongings, business stock and equipment. Drive up to your unit to load and unload, with rentals from one month.</p>
+            <div class="storage-actions"><a href="#enquire" class="storage-button">Check availability</a><a href="#units" class="storage-text-link">Compare unit sizes</a></div>
           </div>
+          <aside class="storage-visit" aria-labelledby="visit-title">
+            <h2 id="visit-title">Visiting the site</h2>
+            <address>Roseberry Containers<br>Westerby Road<br>Middlesbrough, TS1</address>
+            <dl><div><dt>Monday to Saturday</dt><dd>8am to 6pm</dd></div><div><dt>Sunday</dt><dd>By appointment</dd></div></dl>
+            <a href="tel:07793251550" class="storage-visit-phone">07793 251550</a>
+            <a href="#location" class="storage-text-link">View location and map <span aria-hidden="true">→</span></a>
+          </aside>
         </div>
       </section>
 
-      <!-- Features -->
-      <section class="section-padding bg-primary-950 text-white">
+      <section id="units" class="section-padding storage-units" aria-labelledby="units-title">
         <div class="container-custom">
-          <div class="text-center mb-12">
-            <div class="inline-flex items-center gap-2 text-amber-400 font-semibold text-sm uppercase tracking-widest mb-3">
-              <span class="w-8 h-px bg-amber-500"></span>
-              Why Store With Us
-              <span class="w-8 h-px bg-amber-500"></span>
-            </div>
-            <h2 class="heading-lg text-white mb-4">Security You Can Rely On</h2>
-            <p class="text-gray-400 text-lg max-w-2xl mx-auto">Our Teesside storage site is built around one priority: keeping your belongings completely safe.</p>
+          <div class="storage-heading"><h2 id="units-title">Choose a storage unit</h2><p>Not sure which size you need? Tell us what you plan to store and we can advise.</p></div>
+          <div class="storage-unit-list">
+            <article v-for="unit in units" :key="unit.size" class="storage-unit">
+              <img :src="unit.image" :alt="`${unit.size} storage container`" loading="lazy">
+              <div class="storage-unit-size"><h3>{{ unit.size }} unit</h3><p>{{ unit.dimensions }}</p><span>External dimensions</span></div>
+              <p class="storage-unit-use">{{ unit.use }}</p>
+              <a href="#enquire" class="storage-unit-link" :aria-label="`Ask about ${unit.size} storage availability`">Ask about {{ unit.size }} <span aria-hidden="true">→</span></a>
+            </article>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            <div v-for="feature in features" :key="feature.title" class="bg-white/5 border border-white/10 rounded-2xl p-7 hover:bg-white/10 hover:border-amber-500/30 transition-all duration-300 group">
-              <div class="w-12 h-12 bg-amber-500/10 group-hover:bg-amber-500/20 border border-amber-500/30 rounded-xl flex items-center justify-center mb-5 transition-colors duration-300">
-                <div v-html="feature.icon" class="w-6 h-6 text-amber-400"></div>
-              </div>
-              <h3 class="font-bold text-white text-lg mb-2">{{ feature.title }}</h3>
-              <p class="text-gray-400 text-sm leading-relaxed">{{ feature.description }}</p>
-            </div>
-          </div>
+          <p class="storage-unit-note">Prices and availability are confirmed when you enquire.</p>
         </div>
       </section>
 
-      <!-- Sizes -->
-      <section class="section-padding bg-gray-50">
-        <div class="container-custom">
-          <div class="text-center mb-12">
-            <div class="inline-flex items-center gap-2 text-amber-600 font-semibold text-sm uppercase tracking-widest mb-3">
-              <span class="w-8 h-px bg-amber-500"></span>
-              Storage Sizes
-              <span class="w-8 h-px bg-amber-500"></span>
-            </div>
-            <h2 class="heading-lg text-gray-900 mb-4">Choose Your Unit Size</h2>
-            <p class="text-xl text-gray-500 max-w-xl mx-auto">Three sizes to match exactly what you need — from personal to commercial scale.</p>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            <div class="bg-white rounded-2xl shadow-card overflow-hidden group hover:shadow-card-lg hover:-translate-y-1 transition-all duration-300">
-              <div class="relative h-52 overflow-hidden">
-                <img src="/container-10ft.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="10ft storage container" />
-                <div class="absolute inset-0 bg-gradient-to-t from-primary-950/70 to-transparent"></div>
-                <div class="absolute bottom-4 left-4 right-4">
-                  <div class="text-4xl font-black text-white">10ft</div>
-                  <div class="text-amber-300 text-xs font-semibold mt-0.5">~14 m³ · ~560 ft³</div>
-                </div>
-              </div>
-              <div class="p-6">
-                <p class="text-gray-600 text-sm mb-5">Great for personal belongings, student storage or small business stock. Fits easily in tight spaces.</p>
-                <ul class="space-y-1.5 text-gray-600 text-sm mb-5">
-                  <li class="flex items-center gap-2"><svg class="w-4 h-4 text-amber-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>10' × 8' × 8'6"</li>
-                  <li class="flex items-center gap-2"><svg class="w-4 h-4 text-amber-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Your lock, your key</li>
-                </ul>
-                <a href="#enquire" class="btn-primary w-full justify-center text-sm">Check Availability</a>
-              </div>
-            </div>
-            <div class="bg-white rounded-2xl shadow-card overflow-hidden group hover:shadow-card-lg hover:-translate-y-1 transition-all duration-300 ring-2 ring-amber-400">
-              <div class="relative h-52 overflow-hidden">
-                <img src="/container-20ft.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="20ft storage container" />
-                <div class="absolute inset-0 bg-gradient-to-t from-primary-950/70 to-transparent"></div>
-                <div class="absolute top-3 right-3">
-                  <span class="bg-amber-500 text-white text-xs font-bold px-3 py-1.5 rounded-full">Most Popular</span>
-                </div>
-                <div class="absolute bottom-4 left-4 right-4">
-                  <div class="text-4xl font-black text-white">20ft</div>
-                  <div class="text-amber-300 text-xs font-semibold mt-0.5">~28 m³ · ~1,360 ft³</div>
-                </div>
-              </div>
-              <div class="p-6">
-                <p class="text-gray-600 text-sm mb-5">The most popular choice — holds a full 3-bedroom home. Ideal for business stock and equipment.</p>
-                <ul class="space-y-1.5 text-gray-600 text-sm mb-5">
-                  <li class="flex items-center gap-2"><svg class="w-4 h-4 text-amber-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>20' × 8' × 8'6"</li>
-                  <li class="flex items-center gap-2"><svg class="w-4 h-4 text-amber-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Drive-up ground level access</li>
-                </ul>
-                <a href="#enquire" class="btn-primary w-full justify-center text-sm">Check Availability</a>
-              </div>
-            </div>
-            <div class="bg-white rounded-2xl shadow-card overflow-hidden group hover:shadow-card-lg hover:-translate-y-1 transition-all duration-300">
-              <div class="relative h-52 overflow-hidden">
-                <img src="/container-40ft.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="40ft storage container" />
-                <div class="absolute inset-0 bg-gradient-to-t from-primary-950/70 to-transparent"></div>
-                <div class="absolute bottom-4 left-4 right-4">
-                  <div class="text-4xl font-black text-white">40ft</div>
-                  <div class="text-amber-300 text-xs font-semibold mt-0.5">~56 m³ · ~2,720 ft³</div>
-                </div>
-              </div>
-              <div class="p-6">
-                <p class="text-gray-600 text-sm mb-5">Maximum capacity for large households, commercial stock or long-term archive storage.</p>
-                <ul class="space-y-1.5 text-gray-600 text-sm mb-5">
-                  <li class="flex items-center gap-2"><svg class="w-4 h-4 text-amber-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>40' × 8' × 8'6"</li>
-                  <li class="flex items-center gap-2"><svg class="w-4 h-4 text-amber-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Ideal for business &amp; trade use</li>
-                </ul>
-                <a href="#enquire" class="btn-primary w-full justify-center text-sm">Check Availability</a>
-              </div>
-            </div>
-          </div>
+      <section class="section-padding storage-facilities" aria-labelledby="facilities-title">
+        <div class="container-custom storage-facilities-grid">
+          <div><h2 id="facilities-title">Security and access</h2><p>CCTV operates 24 hours a day. Access to your unit is during the site hours shown above.</p></div>
+          <div class="storage-facility-list"><div v-for="facility in facilities" :key="facility.title"><h3>{{ facility.title }}</h3><p>{{ facility.text }}</p></div></div>
         </div>
       </section>
 
-      <!-- How to Get Started -->
-      <section class="section-padding bg-primary-950 text-white">
-        <div class="container-custom">
-          <div class="text-center mb-12">
-            <div class="inline-flex items-center gap-2 bg-amber-500/10 text-amber-300 border border-amber-500/30 px-4 py-1.5 rounded-full text-sm font-semibold mb-6">
-              <span class="w-1.5 h-1.5 bg-amber-400 rounded-full animate-pulse"></span>
-              It's Easy
-            </div>
-            <h2 class="heading-lg text-white mb-4">How to Get Started</h2>
-            <p class="body-lg text-gray-400 max-w-xl mx-auto">Renting a storage unit with Roseberry is quick and hassle-free.</p>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            <div class="text-center">
-              <div class="w-16 h-16 bg-amber-500 text-white rounded-full flex items-center justify-center font-black text-2xl mx-auto mb-5">1</div>
-              <h3 class="font-bold text-white text-lg mb-2">Call or Enquire Online</h3>
-              <p class="text-gray-400 text-sm">Get in touch to check availability and pricing for the unit size you need. We will answer any questions you have.</p>
-            </div>
-            <div class="text-center">
-              <div class="w-16 h-16 bg-amber-500 text-white rounded-full flex items-center justify-center font-black text-2xl mx-auto mb-5">2</div>
-              <h3 class="font-bold text-white text-lg mb-2">Choose Your Unit Size</h3>
-              <p class="text-gray-400 text-sm">We will help you pick the right size &mdash; 10ft, 20ft or 40ft &mdash; based on what you need to store. No wasted space or budget.</p>
-            </div>
-            <div class="text-center">
-              <div class="w-16 h-16 bg-amber-500 text-white rounded-full flex items-center justify-center font-black text-2xl mx-auto mb-5">3</div>
-              <h3 class="font-bold text-white text-lg mb-2">Move In Same Week</h3>
-              <p class="text-gray-400 text-sm">Units are typically available within days. Bring your belongings, lock up and you are done &mdash; it is that simple.</p>
-            </div>
-          </div>
+      <section class="section-padding storage-start" aria-labelledby="start-title">
+        <div class="container-custom"><div class="storage-heading"><h2 id="start-title">Renting a unit</h2></div><ol><li v-for="step in steps" :key="step.title"><h3>{{ step.title }}</h3><p>{{ step.text }}</p></li></ol></div>
+      </section>
+
+      <section id="location" class="section-padding storage-location" aria-labelledby="location-title">
+        <div class="container-custom storage-location-grid">
+          <div><h2 id="location-title">Find us in Middlesbrough</h2><p>Westerby Road, Middlesbrough, TS1.</p><p>Call to check availability or arrange a visit.</p><a href="tel:07793251550" class="storage-text-link">Call 07793 251550</a><a href="https://maps.google.com/maps?q=Westerby+Road,+Middlesbrough,+TS1" target="_blank" rel="noopener noreferrer" class="storage-map-link">Open in Google Maps <span aria-hidden="true">↗</span></a></div>
+          <iframe title="Map showing Westerby Road in Middlesbrough" src="https://maps.google.com/maps?q=Westerby+Road,+Middlesbrough,+TS1&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
       </section>
 
-      <!-- Who stores with us -->
-      <section class="section-padding bg-gray-50">
-        <div class="container-custom">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div class="inline-flex items-center gap-2 text-amber-600 font-semibold text-sm uppercase tracking-widest mb-4">
-                <span class="w-8 h-px bg-amber-500"></span>
-                Who We Help
-                <span class="w-8 h-px bg-amber-500"></span>
-              </div>
-              <h2 class="heading-lg text-gray-900 mb-5">Who Uses Our Storage?</h2>
-              <p class="text-lg text-gray-500 mb-8">From individuals decluttering their homes to businesses managing stock and equipment &mdash; we cater for everyone.</p>
-              <ul class="space-y-3">
-                <li v-for="use in storageUses" :key="use" class="flex items-center gap-3 text-gray-700 bg-white rounded-xl px-4 py-3 border border-gray-100 shadow-sm">
-                  <svg class="w-5 h-5 text-amber-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                  </svg>
-                  <span class="font-medium">{{ use }}</span>
-                </li>
-              </ul>
-            </div>
-            <div class="bg-primary-950 rounded-2xl p-8 text-white space-y-5">
-              <div>
-                <div class="inline-flex items-center gap-2 text-amber-400 font-semibold text-xs uppercase tracking-widest mb-3">
-                  <span class="w-6 h-px bg-amber-500"></span>
-                  Our Location
-                </div>
-                <h3 class="text-xl font-bold mb-1">Roseberry Containers</h3>
-                <p class="text-gray-400 text-sm">Westerby Rd, Middlesbrough, TS1</p>
-              </div>
-              <div class="border-t border-white/10 pt-5 space-y-3">
-                <div class="flex items-center gap-3 text-sm text-gray-300">
-                  <svg class="w-4 h-4 text-amber-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  Mon&ndash;Sat: 8am&ndash;6pm &nbsp;·&nbsp; Sun: By appointment
-                </div>
-                <div class="flex items-center gap-3">
-                  <svg class="w-4 h-4 text-amber-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                  </svg>
-                  <a href="tel:07793251550" class="text-amber-400 font-bold hover:text-amber-300 transition-colors">07793 251550</a>
-                </div>
-              </div>
-              <div class="rounded-xl overflow-hidden h-44 bg-gray-800">
-                <iframe
-                  src="https://maps.google.com/maps?q=Westerby+Road,+Middlesbrough,+TS1&output=embed"
-                  width="100%"
-                  height="100%"
-                  style="border:0;"
-                  allowfullscreen=""
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                ></iframe>
-              </div>
-              <a href="#enquire" class="btn-primary w-full justify-center text-sm">
-                Check Availability
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ContainerSalesFaq class="storage-faq" :faqs="storageFaqs" title="Self storage questions" />
 
-      <!-- CTA -->
-      <section id="enquire" class="section-padding bg-primary-950 text-white">
-        <div class="container-custom text-center">
-          <div class="w-16 h-1 bg-amber-500 mx-auto mb-6 rounded-full"></div>
-          <h2 class="heading-lg mb-4">Ready to Reserve Your Unit?</h2>
-          <p class="body-lg text-gray-300 mb-8 max-w-xl mx-auto">Get in touch today to check availability and pricing at our Teesside site.</p>
-          <div class="border-t border-amber-500/20 pt-8 flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="tel:07793251550" class="btn-primary">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-              </svg>
-              Call 07793 251550
-            </a>
-            <NuxtLink to="/contact" class="inline-flex items-center justify-center gap-2 border-2 border-white/40 hover:border-white text-white font-semibold py-3 px-8 rounded-lg transition-all duration-200 hover:bg-white/10">
-              Send an Enquiry
-            </NuxtLink>
-          </div>
-        </div>
+      <section id="enquire" class="section-padding storage-enquiry">
+        <div class="container-custom"><div><h2>Check storage availability</h2><p>Tell us what you need to store, your preferred unit size and when you would like to start. We’ll confirm availability and the rental price.</p></div><div class="storage-enquiry-actions"><NuxtLink to="/contact" class="storage-button">Send a storage enquiry</NuxtLink><a href="tel:07793251550" class="storage-phone">Call 07793 251550</a></div></div>
       </section>
     </main>
     <Footer />
@@ -274,6 +64,30 @@
 </template>
 
 <script setup lang="ts">
+const units = [
+  { size: '10ft', image: '/container-10ft.jpg', dimensions: "10′ × 8′ × 8′6″", use: 'Boxes, personal belongings and smaller amounts of business stock.' },
+  { size: '20ft', image: '/container-20ft.jpg', dimensions: "20′ × 8′ × 8′6″", use: 'Furniture during a move, business stock and equipment.' },
+  { size: '40ft', image: '/container-40ft.jpg', dimensions: "40′ × 8′ × 8′6″", use: 'Larger household moves, commercial stock and archive storage.' },
+]
+const storageFaqs = [
+  { question: 'What sizes of storage units do you offer?', answer: 'We offer 10ft, 20ft and 40ft container storage units at our Teesside facility for personal and business use.' },
+  { question: 'Is the self storage site secure?', answer: 'The site has 24-hour CCTV monitoring. Containers are fitted with lock boxes, and you supply your own padlock and keep the key.' },
+  { question: 'How long are rental periods?', answer: 'The minimum rental period is one month. Rentals continue month by month, with no long-term contract. Contact us to discuss your dates.' },
+  { question: 'Where is your self storage facility?', answer: 'The site is on Westerby Road, Middlesbrough, TS1. Access hours are Monday to Saturday, 8am to 6pm, and Sunday by appointment.' },
+  { question: 'Do I need to provide my own lock?', answer: 'Yes. Bring your own padlock for the container lock box. You keep the key.' },
+]
+const facilities = [
+  { title: '24-hour CCTV', text: 'Cameras monitor the storage site around the clock.' },
+  { title: 'Your own padlock', text: 'Each container has a lock box. You supply the padlock and keep the key.' },
+  { title: 'Drive-up access', text: 'Load and unload directly from your vehicle at ground level.' },
+  { title: 'Wind and watertight', text: 'Enclosed container storage for your belongings, stock and equipment.' },
+]
+const steps = [
+  { title: 'Check availability', text: 'Tell us what you need to store and when you want to move in. We will confirm available sizes and prices.' },
+  { title: 'Agree your rental', text: 'Choose your unit and agree a start date. The minimum rental period is one month.' },
+  { title: 'Move into your unit', text: 'Bring your belongings and a padlock. Drive up to your container to unload.' },
+]
+
 useHead({
   title: 'Self Storage Teesside | Roseberry Containers',
   meta: [
@@ -319,60 +133,103 @@ useHead({
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'What sizes of storage units do you offer?',
-            acceptedAnswer: { '@type': 'Answer', text: 'We offer 10ft, 20ft and 40ft shipping container storage units at our Teesside facility, suitable for personal and business use.' }
-          },
-          {
-            '@type': 'Question',
-            name: 'Is the self storage site secure?',
-            acceptedAnswer: { '@type': 'Answer', text: 'Yes. Our site is monitored 24/7 with HD CCTV cameras. Every container has a heavy-duty lock box — your lock, your key, your access only.' }
-          },
-          {
-            '@type': 'Question',
-            name: 'How long are rental periods?',
-            acceptedAnswer: { '@type': 'Answer', text: 'We offer flexible month-by-month rentals with no long-term contracts. You can scale up or down as your needs change.' }
-          },
-          {
-            '@type': 'Question',
-            name: 'Where is your self storage facility?',
-            acceptedAnswer: { '@type': 'Answer', text: 'Our self storage facility is located in Middlesbrough, Teesside. Call us on 07793 251550 for the full address and availability.' }
-          },
-          {
-            '@type': 'Question',
-            name: 'Do I need to provide my own lock?',
-            acceptedAnswer: { '@type': 'Answer', text: 'Yes — you provide your own padlock for the lock box, meaning only you have access to your unit.' }
-          },
-        ]
+        mainEntity: storageFaqs.map(faq => ({
+          '@type': 'Question', name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        }))
       })
     }
   ]
 })
 
-const svgLock = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>'
-const svgCctv = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M3 8h12a2 2 0 012 2v4a2 2 0 01-2 2H3a2 2 0 01-2-2v-4a2 2 0 012-2z" /></svg>'
-const svgKey = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" /></svg>'
-const svgWeather = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>'
-const svgCalendar = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>'
-const svgPrice = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>'
 
-const features = [
-  { title: '24/7 CCTV', description: 'Our site is monitored around the clock with high-definition CCTV cameras for your peace of mind.', icon: svgCctv },
-  { title: 'Secure Lock Systems', description: 'Heavy-duty lock boxes fitted to every container. Your lock, your access — nobody else gets in.', icon: svgLock },
-  { title: 'Drive-Up Access', description: 'Load and unload directly from your vehicle. No stairs, no lifts — just easy ground-level access.', icon: svgKey },
-  { title: 'Wind & Watertight', description: 'All our storage containers are certified wind and watertight, keeping your belongings dry and safe.', icon: svgWeather },
-  { title: 'Flexible Rental', description: 'Rent month by month with no long-term contracts. Scale up or down as your needs change.', icon: svgCalendar },
-  { title: 'Competitive Pricing', description: 'Transparent pricing with no hidden fees. Call us for a personalised quote based on your requirements.', icon: svgPrice },
-]
-
-const storageUses = [
-  'Homeowners decluttering or between house moves',
-  'Students needing summer storage',
-  'Small businesses storing stock and equipment',
-  'Tradespeople and contractors',
-  'Antique dealers and collectors',
-  'Seasonal businesses with fluctuating inventory',
-]
 </script>
+
+<style scoped>
+.storage-page { color: #173e2c; }
+.storage-intro { background: #f0f3eb; }
+.storage-intro-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 100px; align-items: center; padding-block: 64px; }
+.storage-local { color: #64735d; font-size: 13px; margin-bottom: 24px; }
+.storage-copy h1 { font-size: clamp(40px, 5vw, 68px); line-height: 1.04; letter-spacing: -.045em; font-weight: 600; }
+.storage-copy h1 + p { max-width: 550px; color: #52614d; font-size: 17px; line-height: 1.8; margin-top: 26px; }
+.storage-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 30px; }
+.storage-button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 14px 24px; border-radius: 5px; background: #dec17b; color: #173e2c; font-size: 14px; font-weight: 600; transition: background-color 180ms ease, box-shadow 180ms ease; }
+.storage-button:hover { background: #edcf88; box-shadow: 0 4px 12px rgb(0 0 0 / 8%); }
+.storage-text-link { display: inline-flex; align-items: center; gap: 16px; font-size: 14px; font-weight: 600; padding-block: 12px; text-decoration: underline; text-underline-offset: 5px; }
+.storage-visit { border-left: 1px solid #becdb3; padding-left: 48px; }
+.storage-visit h2 { font-size: 22px; font-weight: 600; margin-bottom: 22px; }
+.storage-visit address { font-style: normal; font-size: 15px; line-height: 1.8; }
+.storage-visit dl { margin-block: 24px; font-size: 14px; }
+.storage-visit dl > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 18px; border-top: 1px solid #d4decc; padding-block: 12px; }
+.storage-visit dt { color: #5b6853; }
+.storage-visit-phone { display: block; font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
+.storage-visit .storage-text-link { font-size: 13px; margin-top: 10px; }
+.storage-page section[id] { scroll-margin-top: 88px; }
+.storage-page .section-padding h2 { font-size: clamp(28px, 3vw, 36px); font-weight: 600; line-height: 1.2; letter-spacing: -.035em; }
+.storage-heading { margin-bottom: 32px; }
+.storage-heading p { margin-top: 18px; color: #5b6853; font-size: 16px; line-height: 1.8; }
+.storage-unit { display: grid; grid-template-columns: 180px 1fr 1.3fr auto; gap: 32px; align-items: center; padding-block: 28px; border-top: 1px solid #d9e2d2; }
+.storage-unit:last-child { border-bottom: 1px solid #d9e2d2; }
+.storage-unit img { width: 100%; height: 140px; object-fit: contain; }
+.storage-unit h3 { font-size: 28px; font-weight: 600; letter-spacing: -.03em; margin-bottom: 12px; }
+.storage-unit-size p { font-size: 14px; }
+.storage-unit-size > span { display: block; font-size: 11px; color: #64735d; margin-top: 6px; }
+.storage-unit-use { color: #52614d; font-size: 15px; line-height: 1.8; max-width: 330px; }
+.storage-unit-link { display: flex; align-items: center; gap: 20px; padding-block: 14px; font-size: 13px; font-weight: 600; }
+.storage-unit-link span { transition: transform 180ms ease; }
+.storage-unit-link:hover span { transform: translateX(3px); }
+.storage-unit-note { margin-top: 24px; color: #64735d; font-size: 13px; }
+.storage-facilities { background: #123725; color: white; }
+.storage-facilities-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 80px; }
+.storage-facilities h2 + p { font-size: 16px; line-height: 1.8; color: #d7e2da; margin-top: 24px; }
+.storage-facility-list { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.storage-facility-list > div { border-top: 1px solid #ffffff30; padding-top: 20px; }
+.storage-facility-list h3 { font-size: 18px; font-weight: 600; margin-bottom: 12px; }
+.storage-facility-list p { font-size: 14px; line-height: 1.8; color: #d7e2da; }
+.storage-start ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; counter-reset: step; }
+.storage-start li { counter-increment: step; border-left: 1px solid #cdd8c5; padding-left: 20px; }
+.storage-start li::before { content: '0' counter(step); display: block; font-size: 13px; color: #667959; margin-bottom: 16px; }
+.storage-start h3 { font-size: 20px; font-weight: 600; margin-bottom: 14px; }
+.storage-start p { font-size: 15px; line-height: 1.8; color: #5b6853; }
+.storage-location { background: #f0f3eb; }
+.storage-location-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: center; }
+.storage-location p { color: #52614d; font-size: 16px; line-height: 1.8; margin-top: 20px; }
+.storage-map-link { display: block; font-size: 13px; padding-block: 12px; }
+.storage-location iframe { display: block; width: 100%; height: 360px; border: 0; background: #e2e8dc; }
+.storage-page :deep(.storage-faq .uppercase) { display: none; }
+.storage-page :deep(.storage-faq .rounded-2xl) { border-radius: 6px; }
+.storage-page :deep(.storage-faq details[open]) { background: #f6f8f2; }
+.storage-page :deep(.storage-faq summary) { line-height: 1.7; color: #173e2c; }
+.storage-enquiry { background: #123725; color: white; border-top: 3px solid #bd9c51; }
+.storage-enquiry > div { display: flex; align-items: center; justify-content: space-between; gap: 56px; }
+.storage-enquiry p { max-width: 600px; font-size: 16px; color: #d7e2da; line-height: 1.8; margin-top: 24px; }
+.storage-enquiry-actions { display: flex; flex-direction: column; gap: 12px; text-align: center; flex-shrink: 0; }
+.storage-phone { padding-block: 12px; font-size: 14px; color: #e1e9e3; }
+.storage-page :deep(a:focus-visible), .storage-page :deep(button:focus-visible), .storage-page :deep(summary:focus-visible) { outline: 3px solid #b79541; outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) { .storage-copy { animation: site-copy-enter 500ms cubic-bezier(.22,.61,.36,1) both; } }
+@media (max-width: 1023px) {
+  .storage-intro-grid { gap: 48px; }
+  .storage-visit { padding-left: 28px; }
+  .storage-unit { grid-template-columns: 130px 1fr 1fr; gap: 24px; }
+  .storage-unit-link { grid-column: 2 / -1; padding-top: 0; }
+  .storage-facilities-grid { gap: 40px; }
+  .storage-location-grid { gap: 32px; }
+  .storage-enquiry > div { flex-direction: column; align-items: start; gap: 28px; }
+}
+@media (max-width: 767px) {
+  .storage-intro-grid, .storage-facilities-grid, .storage-location-grid { grid-template-columns: 1fr; }
+  .storage-intro-grid { padding-block: 40px; gap: 36px; }
+  .storage-copy h1 + p { font-size: 16px; }
+  .storage-visit { border-left: 0; border-top: 1px solid #becdb3; padding: 28px 0 0; }
+  .storage-page :deep(.section-padding) { padding-block: 48px; }
+  .storage-unit { grid-template-columns: 110px 1fr; gap: 20px; }
+  .storage-unit img { height: 120px; }
+  .storage-unit-use, .storage-unit-link { grid-column: 1 / -1; max-width: none; }
+  .storage-unit-link { padding-bottom: 0; }
+  .storage-unit h3 { font-size: 25px; }
+  .storage-start ol { grid-template-columns: 1fr; gap: 28px; }
+  .storage-location iframe { height: 300px; }
+  .storage-enquiry-actions { width: 100%; }
+}
+@media (max-width: 374px) { .storage-facility-list { grid-template-columns: 1fr; } }
+</style>

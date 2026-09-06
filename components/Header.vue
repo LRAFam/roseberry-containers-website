@@ -3,12 +3,12 @@
     <nav class="container-custom">
       <div class="flex items-center justify-between h-16">
         <!-- Logo -->
-        <NuxtLink to="/" class="flex items-center" aria-label="Roseberry Containers — home">
+        <NuxtLink to="/" class="flex items-center" aria-label="Roseberry Containers home">
           <img src="/logo-nav.png" alt="Roseberry Containers" class="h-10 md:h-12 w-auto" />
         </NuxtLink>
 
         <!-- Desktop Navigation -->
-        <div class="hidden md:flex items-center gap-1">
+        <div class="hidden xl:flex items-center gap-1">
           <NuxtLink
             to="/"
             class="text-amber-200 hover:text-white font-medium px-4 py-2 rounded-lg hover:bg-white/10 transition-all"
@@ -24,7 +24,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
               </svg>
             </button>
-            <div class="absolute left-0 top-full mt-1 w-56 bg-primary-900 border border-white/10 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150">
+            <div class="absolute left-0 top-full pt-1 w-56 bg-primary-900 border border-white/10 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-150">
               <NuxtLink to="/container-sales" class="block px-4 py-2.5 text-sm text-amber-200 hover:text-white hover:bg-white/10 rounded-t-xl transition-all">Buy a Container</NuxtLink>
               <NuxtLink to="/container-sales/20ft-containers" class="block px-4 py-2.5 text-sm text-amber-200 hover:text-white hover:bg-white/10 transition-all">20ft Containers</NuxtLink>
               <NuxtLink to="/container-sales/10ft-containers" class="block px-4 py-2.5 text-sm text-amber-200 hover:text-white hover:bg-white/10 transition-all">10ft Containers</NuxtLink>
@@ -78,7 +78,7 @@
         <!-- Mobile menu button -->
         <button
           @click="mobileMenuOpen = !mobileMenuOpen"
-          class="md:hidden p-2 rounded-lg hover:bg-primary-800 transition-colors"
+          class="xl:hidden p-2 rounded-lg hover:bg-primary-800 transition-colors"
           :aria-expanded="mobileMenuOpen"
           aria-label="Toggle navigation menu"
         >
@@ -100,7 +100,7 @@
         leave-from-class="opacity-100 translate-y-0"
         leave-to-class="opacity-0 -translate-y-2"
       >
-        <div v-if="mobileMenuOpen" class="md:hidden pb-4 border-t border-white/10 pt-4 bg-primary-950/95 backdrop-blur-md">
+        <div v-if="mobileMenuOpen" class="xl:hidden max-h-[calc(100dvh-80px)] overflow-y-auto pb-4 border-t border-white/10 pt-4 bg-primary-950/95 backdrop-blur-md">
           <div class="flex flex-col gap-1">
             <NuxtLink to="/" @click="mobileMenuOpen = false" class="text-amber-200 hover:text-white hover:bg-white/10 font-medium py-2 px-3 rounded-lg transition-all" active-class="!text-white !bg-white/15 font-semibold" exact>Home</NuxtLink>
             <NuxtLink to="/container-sales" @click="mobileMenuOpen = false" class="text-amber-200 hover:text-white hover:bg-white/10 font-medium py-2 px-3 rounded-lg transition-all" active-class="!text-white !bg-white/15 font-semibold">Container Sales</NuxtLink>

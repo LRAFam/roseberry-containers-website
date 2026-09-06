@@ -1,0 +1,168 @@
+/* Shared visual treatment for the reviewed public pages. */
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) {
+  --site-ink: #173e2c;
+  --site-green: #123725;
+  --site-gold: #dec17b;
+  --site-paper: #f3f5f0;
+  --site-line: #dce4d9;
+  --site-shadow: 0 6px 22px rgb(20 49 33 / 6%);
+}
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) > header {
+  background: var(--site-green);
+  border-bottom: 1px solid rgb(255 255 255 / 12%);
+  box-shadow: 0 3px 16px rgb(15 39 25 / 8%);
+}
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) > header nav > div:first-child { height: 76px; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) > header .text-amber-200 { color: #e0e8df; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) > header .bg-amber-500 { background: var(--site-gold); color: #173e2c; box-shadow: none; border-radius: 5px; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) > header a, .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) > header button { transition: color 160ms ease, background-color 160ms ease; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.home-hero, .size-hero, .hire-hero, .sales-hero) { background-color: var(--site-green); }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.home-enquiry, .size-final, .hire-enquiry, .sales-final, .sales-grades) { background: var(--site-green); }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.hero-layout, .size-hero-grid, .hire-hero-grid) { gap: clamp(32px, 5vw, 72px); }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.hero-photo, .size-photo, .hire-photo) {
+  border-radius: 8px;
+  border: 1px solid rgb(255 255 255 / 17%);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 15%);
+}
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.hero-photo, .size-photo, .hire-photo) figcaption {
+  background: #1b4531;
+  padding: 18px 22px;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+}
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.home-eyebrow, .size-hero .size-eyebrow, .hire-intro, .sales-hero-eyebrow) {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.home-eyebrow, .size-hero .size-eyebrow, .hire-intro, .sales-hero-eyebrow)::before {
+  content: '';
+  width: 24px;
+  height: 2px;
+  background: var(--site-gold);
+  flex-shrink: 0;
+}
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.hero-description, .size-description, .hire-description) { max-width: 470px; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.home-button, .size-button, .hire-button, .enquiry-button, .btn-primary) {
+  border-radius: 5px;
+  transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.home-button, .size-button, .hire-button, .enquiry-button, .btn-primary):active { transform: translateY(1px); }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.services-heading, .range-heading, .hire-section-heading, .size-section-heading, .sales-section-heading) h2 { letter-spacing: -.035em; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.home-assurances, .hire-details, .size-specifications) {
+  background: #edf1e9;
+  border-bottom: 1px solid #d8e0d3;
+}
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .assurance-grid { padding-top: 30px; padding-bottom: 30px; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .assurance-grid > div { border-left: 2px solid #c1ccaF; padding-left: 16px; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .assurance-grid strong { font-size: 14px; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .home-services .services-grid { gap: 28px; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .service .service-image { border-radius: 7px; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .service img { height: 210px; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .service .service-title { margin-top: 20px; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .service .service-link { transition: color 180ms ease, border-color 180ms ease; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.home-range, .hire-process, .size-alternatives) { background: var(--site-paper); }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.range-card, .hire-card, .sales-size-card, .sales-specialty) {
+  background: white;
+  border: 1px solid var(--site-line);
+  border-radius: 9px;
+  box-shadow: var(--site-shadow);
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.range-card, .hire-card, .sales-specialty) > img { border-bottom: 1px solid #e1e6dd; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.range-content, .hire-card-content) { padding: 28px; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.range-link, .hire-card-link) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--site-ink);
+  transition: border-color 180ms ease, color 180ms ease;
+}
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .hire-card-link::after { content: '→'; transition: transform 180ms ease; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .range-link > span { transition: transform 180ms ease; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .sales-size-content { padding: 40px; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .sales-size-content .sales-specs {
+  background: #f4f6f1;
+  border: 1px solid #e4e9e0;
+  border-radius: 5px;
+  padding: 20px 10px;
+}
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .size-spec-grid { padding-top: 32px; padding-bottom: 32px; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .size-spec-grid dd { color: #173e2c; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .size-uses {
+  padding: 30px;
+  background: #f1f4ed;
+  border: 1px solid #e0e7db;
+  border-radius: 8px;
+}
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .size-uses li { border-color: #d7e0d0; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .size-alternative {
+  padding: 26px 28px;
+  background: white;
+  border: 1px solid #dce4d9;
+  border-radius: 7px;
+  box-shadow: 0 3px 12px rgb(20 49 33 / 3%);
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .size-alternative::after { content: '→'; margin-left: auto; transition: transform 180ms ease; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .size-alternative strong { font-size: 23px; letter-spacing: -.025em; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .hire-details-grid h2 { font-size: 16px; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .hire-process-grid { list-style: none; padding-left: 0; counter-reset: hire-step; gap: 28px; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .hire-process-grid li { counter-increment: hire-step; padding: 0 0 0 20px; border-left: 1px solid #cdd8c5; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .hire-process-grid li::before { content: '0' counter(hire-step); display: block; color: #667959; font-size: 13px; margin-bottom: 16px; font-variant-numeric: tabular-nums; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.size-faq, .hire-faq, .sales-faq) details { transition: background-color 180ms ease; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.size-faq, .hire-faq, .sales-faq) details[open] { background: #f6f8f2; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.size-faq, .hire-faq, .sales-faq) summary { padding-block: 22px; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.size-faq, .hire-faq, .sales-faq) details[open] summary { color: #295337; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.size-depots, .sales-depots) a.rounded-xl {
+  transition: background-color 180ms ease, border-color 180ms ease;
+  border-radius: 6px;
+}
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.sales-grade-grid > div) { border-radius: 7px; background: rgb(255 255 255 / 4%); }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.home-enquiry, .size-final, .hire-enquiry, .sales-final) { border-top: 3px solid #bd9c51; }
+.refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) > footer { border-top: 1px solid rgb(255 255 255 / 10%); }
+
+/* Two entrance motions; content is always present and usable without animation. */
+@media (prefers-reduced-motion: no-preference) {
+  .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.hero-copy, .size-hero-grid > div, .hire-hero-grid > div, .sales-hero .max-w-3xl) {
+    animation: site-copy-enter 500ms cubic-bezier(.22,.61,.36,1) both;
+  }
+  .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.hero-photo, .size-photo, .hire-photo) {
+    animation: site-photo-enter 650ms cubic-bezier(.22,.61,.36,1) both;
+  }
+}
+@keyframes site-copy-enter {
+  from { opacity: .65; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes site-photo-enter {
+  from { opacity: .7; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.home-button, .size-button, .hire-button, .enquiry-button, .btn-primary):hover { box-shadow: 0 4px 12px rgb(0 0 0 / 12%); }
+  .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.range-card, .hire-card, .sales-specialty):hover { border-color: #b4c4aa; box-shadow: 0 10px 28px rgb(20 49 33 / 10%); transform: translateY(-3px); }
+  .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .sales-size-card:hover { border-color: #b4c4aa; }
+  .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .service:hover .service-link { border-color: #758b66; color: #46673b; }
+  .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .size-alternative:hover { border-color: #b4c4aa; background: #fcfdf9; }
+  .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.hire-card-link, .size-alternative):hover::after { transform: translateX(3px); }
+}
+@media (max-width: 1023px) {
+  .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .sales-size-content { padding: 30px; }
+}
+@media (max-width: 767px) {
+  .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) > header nav > div:first-child { height: 68px; }
+  .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.hero-layout, .size-hero-grid, .hire-hero-grid) { gap: 30px; }
+  .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.hero-photo, .size-photo, .hire-photo) figcaption { padding: 14px 16px; }
+  .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.range-content, .hire-card-content) { padding: 24px; }
+  .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .sales-size-content { padding: 24px 20px; }
+  .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .size-uses { padding: 24px; }
+  .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .size-alternative { padding: 22px; }
+  .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .size-spec-grid { padding-top: 24px; padding-bottom: 24px; }
+  .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) .hire-details-grid h2 { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) *, .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) *::before, .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) *::after { animation: none !important; transition: none !important; }
+  .refined-page:is(.homepage, .sales-page, .size-page, .hire-page, .conversions-page, .storage-page, .contact-page) :is(.range-card, .hire-card, .sales-specialty):hover { transform: none; }
+}

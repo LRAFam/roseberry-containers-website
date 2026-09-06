@@ -1,94 +1,35 @@
 <template>
-  <div>
+  <div class="homepage refined-page">
+    <a href="#main-content" class="home-skip">Skip to content</a>
     <Header />
-    <main>
+    <main id="main-content">
       <HeroSection />
 
-      <!-- Why Choose Roseberry — trust bar -->
-      <section class="bg-white border-b border-gray-100">
-        <div class="container-custom py-10">
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0 md:divide-x divide-gray-100">
-            <div class="flex items-start gap-3 md:px-8 first:pl-0 last:pr-0">
-              <div class="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
-                <svg class="w-5 h-5 text-primary-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-              </div>
-              <div>
-                <p class="font-bold text-gray-900 text-sm">Direct from Port</p>
-                <p class="text-xs text-gray-500 mt-0.5">Sourced direct — no middlemen, better prices</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-3 md:px-8">
-              <div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
-                <svg class="w-5 h-5 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-              </div>
-              <div>
-                <p class="font-bold text-gray-900 text-sm">Same-Day Response</p>
-                <p class="text-xs text-gray-500 mt-0.5">We call back fast — no waiting around</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-3 md:px-8">
-              <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
-                <svg class="w-5 h-5 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              </div>
-              <div>
-                <p class="font-bold text-gray-900 text-sm">{{ DEPOT_COUNT }} UK Depots</p>
-                <p class="text-xs text-gray-500 mt-0.5">Nationwide stock, fast delivery anywhere</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-3 md:px-8">
-              <div class="w-10 h-10 bg-rose-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
-                <svg class="w-5 h-5 text-rose-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
-              </div>
-              <div>
-                <p class="font-bold text-gray-900 text-sm">Rated Excellent</p>
-                <p class="text-xs text-gray-500 mt-0.5">4.3★ on Trustpilot · 10 verified reviews</p>
-              </div>
-            </div>
-          </div>
+      <section class="home-assurances" aria-label="Why choose Roseberry">
+        <div class="container-custom assurance-grid">
+          <div><p><strong>UK depots</strong>{{ DEPOT_COUNT }} depots across the UK</p></div>
+          <div><p><strong>Container stock</strong>New and used containers</p></div>
+          <div><p><strong>Delivery</strong>Delivery to your location</p></div>
+          <div><p><strong>Advice by phone</strong>Help choosing your container</p></div>
         </div>
       </section>
 
       <FeaturesSection />
 
-      <!-- Container Range -->
-      <section class="section-padding bg-gray-50">
+      <section class="home-range section-padding" aria-labelledby="range-title">
         <div class="container-custom">
-          <div class="text-center mb-12">
-            <div class="inline-flex items-center gap-2 bg-primary-500/10 text-primary-700 border border-primary-500/20 px-4 py-1.5 rounded-full text-sm font-semibold mb-4">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-            </div>
-            <h2 class="heading-lg text-gray-900 mb-4">Our Container Range</h2>
-            <p class="body-lg max-w-2xl mx-auto">New 1-trip and quality used containers in stock now — available for sale, hire or conversion</p>
+          <div class="range-heading">
+            <div><h2 id="range-title">Container sizes</h2></div>
+            <NuxtLink to="/container-sales">View all containers <span aria-hidden="true">→</span></NuxtLink>
           </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div v-for="c in containers" :key="c.size" class="group bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-lg hover:-translate-y-1 transition-all duration-300 border border-gray-100">
-              <div class="relative h-52 overflow-hidden bg-gray-100">
-                <img :src="c.image" :alt="c.size + ' shipping container'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                <div class="absolute bottom-0 left-0 right-0 p-4">
-                  <h3 class="text-white text-xl font-bold">{{ c.size }}</h3>
-                  <p class="text-amber-300 text-sm font-medium">{{ c.subtitle }}</p>
-                </div>
+          <div class="range-grid">
+            <NuxtLink v-for="c in containers" :key="c.size" :to="c.link" class="range-card">
+              <img :src="c.image" :alt="c.size + ' shipping container'" width="600" height="400" loading="lazy">
+              <div class="range-content"><p class="home-label">{{ c.subtitle }}</p><h3>{{ c.size }}</h3>
+                <p class="range-dimensions">{{ c.specs[0] }} <span>External dimensions</span></p>
+                <p class="range-use">{{ c.specs[1] }}</p>
+                <span class="range-link">View container</span>
               </div>
-              <div class="p-6">
-                <ul class="space-y-2 mb-5">
-                  <li v-for="spec in c.specs" :key="spec" class="flex items-center gap-2 text-sm text-gray-600">
-                    <svg class="w-4 h-4 text-primary-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                    {{ spec }}
-                  </li>
-                </ul>
-                <NuxtLink :to="c.link" class="block text-center bg-primary-50 hover:bg-primary-100 text-primary-700 font-semibold py-2.5 rounded-lg transition-colors text-sm">
-                  View pricing &amp; availability →
-                </NuxtLink>
-              </div>
-            </div>
-          </div>
-
-          <div class="text-center mt-10">
-            <NuxtLink to="/container-sales" class="btn-primary">
-              See All Containers &amp; Depots
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
             </NuxtLink>
           </div>
         </div>
@@ -96,22 +37,10 @@
 
       <DepotLinksSection />
 
-      <!-- CTA strip -->
-      <section class="relative bg-primary-950 overflow-hidden">
-        <div class="absolute inset-0 opacity-[0.04] pointer-events-none" style="background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 28px 28px;"></div>
-        <div class="container-custom relative z-10 py-16 flex flex-col lg:flex-row items-center justify-between gap-8">
-          <div>
-            <p class="text-amber-400 text-sm font-semibold uppercase tracking-wider mb-2">Ready to get started?</p>
-            <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">Get a quote today — fast, friendly &amp; no obligation</h2>
-            <p class="text-gray-400 max-w-xl">We respond same day. Whether you're buying one container or a fleet — call us or send a message and we'll get back to you straight away.</p>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-3 flex-shrink-0">
-            <NuxtLink to="/container-sales" class="btn-primary whitespace-nowrap px-8">View Containers</NuxtLink>
-            <a href="tel:07793251550" class="inline-flex items-center justify-center gap-2 border-2 border-white/30 hover:border-white text-white font-semibold py-3 px-7 rounded-lg transition-all duration-200 hover:bg-white/10 whitespace-nowrap">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-              Call 07793 251550
-            </a>
-          </div>
+      <section class="home-enquiry">
+        <div class="container-custom">
+          <div><h2>Ask about a container</h2><p>Tell us what you need to store and where you need it.<br>We’ll help you choose a container and arrange delivery.</p></div>
+          <NuxtLink to="#contact" class="enquiry-button">Send an enquiry</NuxtLink>
         </div>
       </section>
 
@@ -155,7 +84,7 @@ useHead({
         '@context': 'https://schema.org',
         '@type': ['LocalBusiness', 'Store'],
         name: 'Roseberry Containers',
-        description: 'Buy shipping containers — new 1-trip and quality used containers. Container hire, self storage and bespoke conversions. Nationwide delivery across the UK.',
+        description: 'Buy shipping containers, new 1-trip and quality used containers. Container hire, self storage and bespoke conversions. Nationwide delivery across the UK.',
         url: 'https://www.roseberrycontainers.com',
         telephone: '+447793251550',
         email: 'james@roseberrycontainers.com',
@@ -182,24 +111,332 @@ useHead({
 const containers = [
   {
     size: '10ft Container',
-    subtitle: 'Compact & versatile',
+    subtitle: 'Compact storage',
     image: '/container-10ft.jpg',
     link: '/container-sales/10ft-containers',
-    specs: ['2.99m × 2.44m × 2.59m', 'Perfect for gardens &amp; workshops', 'Available new 1-trip or used', 'Sale &amp; hire available'],
+    specs: ['2.99m × 2.44m × 2.59m', 'Perfect for gardens & workshops', 'Available new 1-trip or used', 'Sale & hire available'],
   },
   {
     size: '20ft Container',
     subtitle: 'Most popular size',
     image: '/container-20ft.jpg',
     link: '/container-sales/20ft-containers',
-    specs: ['6.06m × 2.44m × 2.59m', 'Ideal for business storage', 'Available new 1-trip or used', 'Sale &amp; hire available'],
+    specs: ['6.06m × 2.44m × 2.59m', 'Ideal for business storage', 'Available new 1-trip or used', 'Sale & hire available'],
   },
   {
     size: '40ft Container',
     subtitle: 'Maximum capacity',
     image: '/container-40ft.jpg',
     link: '/container-sales/40ft-containers',
-    specs: ['12.19m × 2.44m × 2.59m', 'Large-scale storage &amp; conversions', 'Available new 1-trip or used', 'Sale &amp; hire available'],
+    specs: ['12.19m × 2.44m × 2.59m', 'Large-scale storage & conversions', 'Available new 1-trip or used', 'Sale & hire available'],
   },
 ]
 </script>
+
+<style scoped>
+.homepage {
+  color:#183b2b;
+}
+
+.home-skip {
+  position:fixed;
+  left:16px;
+  top:-80px;
+  z-index:100;
+  background:white;
+  padding:12px 20px;
+  color:#183b2b;
+}
+
+.home-skip:focus {
+  top:12px;
+}
+
+.home-assurances {
+  border-bottom:1px solid #e0e5df;
+  background:#f6f7f3;
+}
+
+.assurance-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  padding-top:28px;
+  padding-bottom:28px;
+  gap:25px;
+}
+
+.assurance-grid>div {
+  display:flex;
+  gap:13px;
+  align-items:start;
+}
+
+.assurance-grid>div>span {
+  font-size:10px;
+  color:#8a7450;
+  padding-top:3px;
+}
+
+.assurance-grid p {
+  font-size:12px;
+  color:#687369;
+  line-height:1.7;
+}
+
+.assurance-grid strong {
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  color:#183b2b;
+  margin-bottom:3px;
+}
+
+.home-label {
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#687369;
+  margin-bottom:12px;
+}
+
+.home-range {
+  background:#f1f3ee;
+}
+
+.range-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:24px;
+  margin-bottom:36px;
+}
+
+.range-heading h2,.home-enquiry h2 {
+  font-size:clamp(28px,3vw,38px);
+  font-weight:600;
+  letter-spacing:-.035em;
+}
+
+.range-heading>a {
+  font-size:13px;
+  font-weight:600;
+  border-bottom:1px solid #9aa89d;
+  padding:12px 0;
+}
+
+.range-heading>a span {
+  margin-left:20px;
+}
+
+.range-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:24px;
+}
+
+.range-card {
+  background:white;
+  border:1px solid #dce2da;
+  border-radius:3px;
+  overflow:hidden;
+  transition:border-color .2s;
+}
+
+.range-card:hover {
+  border-color:#607968;
+}
+
+.range-card img {
+  width:100%;
+  height:230px;
+  object-fit:cover;
+}
+
+.range-content {
+  padding:26px;
+}
+
+.range-content .home-label {
+  font-size:10px;
+  margin-bottom:8px;
+}
+
+.range-content h3 {
+  font-size:26px;
+  font-weight:600;
+  letter-spacing:-.03em;
+}
+
+.range-dimensions {
+  font-size:14px;
+  margin-top:20px;
+}
+
+.range-dimensions span {
+  display:block;
+  font-size:10px;
+  color:#738074;
+  margin-top:4px;
+}
+
+.range-use {
+  font-size:13px;
+  color:#647168;
+  margin-top:18px;
+}
+
+.range-link {
+  display:flex;
+  justify-content:space-between;
+  border-top:1px solid #e0e5df;
+  padding-top:18px;
+  margin-top:24px;
+  font-size:13px;
+  font-weight:600;
+}
+
+.home-enquiry {
+  background:#153e2c;
+  color:white;
+  padding:60px 0;
+}
+
+.home-enquiry>.container-custom {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:32px;
+}
+
+.home-enquiry .home-label {
+  color:#dfc27b;
+}
+
+.home-enquiry h2 {
+  margin-bottom:16px;
+}
+
+.home-enquiry h2+p {
+  font-size:15px;
+  line-height:1.8;
+  color:#cbd8cf;
+}
+
+.enquiry-button {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:30px;
+  flex-shrink:0;
+  background:#dfc27b;
+  color:#183b2b;
+  padding:17px 22px;
+  border-radius:3px;
+  font-size:14px;
+  font-weight:600;
+}
+
+.enquiry-button:hover {
+  background:#edcf88;
+}
+
+.homepage :deep(#contact) {
+  scroll-margin-top:96px;
+}
+
+.homepage :deep(a:focus-visible),.homepage :deep(button:focus-visible) {
+  outline:3px solid #b89642;
+  outline-offset:4px;
+}
+
+.homepage :deep(header) {
+  background:#153e2c;
+  box-shadow:none;
+  border-bottom:1px solid #ffffff20;
+}
+
+.homepage :deep(header nav>div:first-child) {
+  height:80px;
+}
+
+.homepage :deep(header .bg-amber-500) {
+  background:#dfc27b;
+  color:#183b2b;
+}
+
+.homepage :deep(header .text-amber-200) {
+  color:#dce5dc;
+}
+
+.homepage :deep(header a),.homepage :deep(header button) {
+  font-size:13px;
+}
+
+.homepage :deep(#contact .btn-primary) {
+  background:#183b2b;
+  box-shadow:none;
+  transform:none;
+}
+
+.homepage :deep(#contact .rounded-full) {
+  border-radius:3px;
+}
+
+.homepage :deep(#contact .rounded-2xl) {
+  border-radius:4px;
+  box-shadow:none;
+}
+
+@media(max-width:1023px) {
+  .assurance-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .range-card img {
+    height:180px;
+  }
+  .range-content {
+    padding:20px;
+  }
+  .home-enquiry>.container-custom {
+    align-items:start;
+    flex-direction:column;
+  }
+}
+
+@media(max-width:639px) {
+  .assurance-grid {
+    gap:22px 16px;
+  }
+  .assurance-grid>div {
+    gap:8px;
+  }
+  .assurance-grid p {
+    font-size:11px;
+  }
+  .assurance-grid strong {
+    font-size:12px;
+  }
+  .range-heading {
+    display:block;
+  }
+  .range-heading>a {
+    display:inline-block;
+    margin-top:16px;
+  }
+  .range-grid {
+    grid-template-columns:1fr;
+  }
+  .range-card img {
+    height:230px;
+  }
+  .home-enquiry {
+    padding:44px 0;
+  }
+  .homepage :deep(header nav>div:first-child) {
+    height:68px;
+  }
+}
+
+.home-label { text-transform: none; letter-spacing: normal; }
+</style>

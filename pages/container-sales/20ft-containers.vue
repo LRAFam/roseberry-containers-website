@@ -3,7 +3,7 @@
     size-label="20ft"
     slug="20ft-containers"
     h1="20ft Shipping Containers For Sale"
-    hero-description="The UK's most popular container size — buy new 1-trip or quality used 20ft shipping containers with nationwide delivery and same-day response."
+    hero-description="The UK's most popular container size. Buy new 1-trip or quality used 20ft shipping containers with nationwide delivery and same-day response."
     hero-image="/container-20ft-new.jpg"
     :body-paragraphs="bodyParagraphs"
     :specs="specs"
@@ -20,9 +20,9 @@ import { DEPOT_COUNT } from '~/utils/depots'
 const canonical = 'https://www.roseberrycontainers.com/container-sales/20ft-containers'
 
 const bodyParagraphs = [
-  'The 20ft shipping container is the industry standard — holding roughly the equivalent of a 3-bedroom home in volume. It is the most popular size for secure on-site storage, construction projects, business stock and container conversions across the UK.',
+  'A 20ft shipping container provides around 1,360 cubic feet of storage. It is commonly used for site equipment, business stock and container conversions.',
   'Roseberry Containers supply both new 1-trip and quality used 20ft containers. Every unit is inspected to be wind and watertight before despatch. Hi-cube and side-opening 20ft variants are also available on request.',
-  'We deliver 20ft containers nationwide. Contact us for a clear quote covering the container, delivery and VAT — no hidden costs.',
+  'We deliver 20ft containers nationwide. Contact us for a quote showing the container price, delivery and VAT.',
 ]
 
 const specs = [

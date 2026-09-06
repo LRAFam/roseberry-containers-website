@@ -1,101 +1,236 @@
 <template>
-  <section class="relative bg-primary-950 text-white overflow-hidden">
-    <!-- Background: real container yard photo with dark overlay -->
-    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('/images/hero-bg.jpg')">
-      <div class="absolute inset-0 bg-primary-950/75"></div>
-    </div>
-    <!-- Subtle dot pattern -->
-    <div class="absolute inset-0 opacity-[0.04] pointer-events-none" style="background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 28px 28px;"></div>
-
-    <div class="container-custom relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center pt-16 md:pt-24 pb-24 md:pb-32 lg:min-h-[680px]">
-
-        <!-- Content -->
-        <div class="space-y-7">
-          <p class="text-amber-300 text-sm font-semibold uppercase tracking-[0.16em]">Nationwide container specialists</p>
-
-          <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight text-white">
-            The UK’s Fastest Growing
-            <span class="hero-gold-text"> Shipping Container</span>
-            Supplier
-          </h1>
-
-          <p class="body-lg text-gray-300 max-w-lg">
-            Sales, hire, bespoke conversions and self storage — with {{ DEPOT_COUNT }} depots across the UK, Roseberry Containers delivers direct to your door at prices that can't be beaten.
-          </p>
-
-          <div class="flex flex-col sm:flex-row gap-4">
-            <NuxtLink to="/container-sales" class="btn-primary text-base px-8 py-3.5">
-              Get a Quote Today
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </NuxtLink>
-            <a href="tel:07793251550" class="inline-flex items-center justify-center gap-2 border-2 border-white/40 hover:border-white text-white font-semibold py-3.5 px-8 rounded-lg transition-all duration-200 hover:bg-white/10 text-base">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-              </svg>
-              Call 07793 251550
-            </a>
-          </div>
-
-          <!-- Stats -->
-          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-amber-500/20">
-            <div class="text-center">
-              <div class="text-3xl font-bold hero-gold-text">{{ DEPOT_COUNT }}</div>
-              <div class="text-xs text-amber-300/70 mt-1 uppercase tracking-wide">UK Depots</div>
-            </div>
-            <div class="text-center border-x border-white/10">
-              <div class="text-3xl font-bold hero-gold-text">500+</div>
-              <div class="text-xs text-amber-300/70 mt-1 uppercase tracking-wide">Containers Sold</div>
-            </div>
-            <div class="text-center">
-              <div class="text-3xl font-bold hero-gold-text">4.3★</div>
-              <div class="text-xs text-amber-300/70 mt-1 uppercase tracking-wide">Trustpilot</div>
-            </div>
-          </div>
+  <section class="home-hero" aria-labelledby="hero-title">
+    <div class="container-custom hero-layout">
+      <div class="hero-copy">
+        <p class="home-eyebrow">Roseberry Containers · Nationwide supply</p>
+        <h1 id="hero-title">Shipping containers<br><span>for sale and hire.</span></h1>
+        <p class="hero-description">New and used containers in 10ft, 20ft and 40ft sizes. We supply and deliver across the UK, with conversions and self storage also available.</p>
+        <div class="hero-actions">
+          <NuxtLink to="#contact" class="home-button">Get a container quote</NuxtLink>
+          <NuxtLink to="/container-sales" class="hero-secondary">View containers <span aria-hidden="true">→</span></NuxtLink>
         </div>
-
-        <!-- Container yard image -->
-        <div class="relative lg:h-[520px] h-[280px]">
-          <div class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-amber-400/60 rounded-tl-2xl pointer-events-none z-20"></div>
-          <div class="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-amber-400/60 rounded-tr-2xl pointer-events-none z-20"></div>
-          <div class="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-amber-400/60 rounded-bl-2xl pointer-events-none z-20"></div>
-          <div class="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-amber-400/60 rounded-br-2xl pointer-events-none z-20"></div>
-          <div class="absolute inset-0 rounded-2xl border border-amber-500/30 overflow-hidden">
-            <div class="absolute inset-0 pointer-events-none z-10" style="background: radial-gradient(ellipse at center, transparent 50%, rgba(3,22,14,0.65) 100%)"></div>
-            <img
-              class="w-full h-full object-cover"
-              src="/images/hero-bg.jpg"
-              alt="Shipping containers at a Roseberry Containers depot"
-              width="1920"
-              height="1080"
-              fetchpriority="high"
-              loading="eager"
-            >
-          </div>
-        </div>
-
+        <div class="hero-note"><span aria-hidden="true">✓</span> New and used containers <span aria-hidden="true">✓</span> UK-wide delivery</div>
       </div>
+      <figure class="hero-photo">
+        <img src="/images/hero-bg.jpg" alt="Rows of green shipping containers at a depot" width="1024" height="991" fetchpriority="high" loading="eager">
+      </figure>
     </div>
-
-    <!-- Depot ticker -->
-    <div class="relative z-10 border-t border-white/10 bg-primary-950/80">
-      <div class="container-custom py-3 flex items-center gap-4 overflow-hidden">
-        <span class="text-xs text-amber-400 font-semibold uppercase tracking-wider whitespace-nowrap flex-shrink-0">{{ DEPOT_COUNT }} Depots:</span>
-        <div class="flex gap-6 text-xs text-gray-400 overflow-x-auto" style="scrollbar-width:none">
-          <span v-for="depot in depots" :key="depot" class="whitespace-nowrap flex items-center gap-1.5">
-            <span class="w-1 h-1 bg-amber-400/60 rounded-full"></span>
-            {{ depot }}
-          </span>
-        </div>
-      </div>
-    </div>
+    <div class="hero-foot"><div class="container-custom"><NuxtLink to="/container-sales/nationwide">Delivery from {{ DEPOT_COUNT }} UK depots</NuxtLink><a href="tel:07793251550">Call us <strong>07793 251550</strong></a></div></div>
   </section>
 </template>
-
 <script setup lang="ts">
-import { depotNames, DEPOT_COUNT } from '~/utils/depots'
-
-const depots = depotNames
+import { DEPOT_COUNT } from '~/utils/depots'
 </script>
+<style scoped>
+.home-hero {
+  background:#153e2c;
+  color:#fff;
+}
+
+.hero-layout {
+  display:grid;
+  grid-template-columns:1.05fr 1fr;
+  gap:64px;
+  align-items:center;
+  padding-top:64px;
+  padding-bottom:64px;
+}
+
+.home-eyebrow {
+  color:#d8bc74;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  margin-bottom:26px;
+}
+
+h1 {
+  font-size:clamp(42px,4.4vw,64px);
+  line-height:1.06;
+  letter-spacing:-.045em;
+  font-weight:600;
+}
+
+h1 span {
+  color:#dfc27b;
+}
+
+.hero-description {
+  color:#d0ddd5;
+  font-size:17px;
+  line-height:1.8;
+  max-width:440px;
+  margin-top:25px;
+}
+
+.hero-actions {
+  display:flex;
+  align-items:center;
+  gap:24px;
+  margin-top:32px;
+  flex-wrap:wrap;
+}
+
+.home-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
+  background:#dfc27b;
+  color:#183b2b;
+  padding:16px 22px;
+  font-weight:700;
+  font-size:14px;
+  border-radius:3px;
+  transition:background .2s;
+}
+
+.home-button:hover {
+  background:#edcf88;
+}
+
+.hero-secondary {
+  font-size:14px;
+  font-weight:600;
+  padding:12px 0;
+  border-bottom:1px solid #8aa293;
+}
+
+.hero-secondary span {
+  margin-left:10px;
+}
+
+.hero-note {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  font-size:11px;
+  color:#c2d2c8;
+  margin-top:28px;
+}
+
+.hero-note span {
+  color:#dfc27b;
+}
+
+.hero-note span:nth-child(2) {
+  margin-left:10px;
+}
+
+.hero-photo {
+  margin:0;
+  position:relative;
+  min-width:0;
+}
+
+.hero-photo img {
+  width:100%;
+  height:480px;
+  object-fit:cover;
+  border-radius:3px 3px 0 0;
+}
+
+.hero-photo figcaption {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:19px 24px;
+  background:#0e3021;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.hero-photo figcaption>span {
+  color:#c1d0c6;
+}
+
+.hero-photo strong {
+  color:#fff;
+  font-weight:500;
+}
+
+.hero-photo a {
+  color:#dfc27b;
+  font-size:12px;
+  white-space:nowrap;
+}
+
+.hero-photo a span {
+  margin-left:14px;
+}
+
+.hero-foot {
+  border-top:1px solid #ffffff20;
+}
+
+.hero-foot>.container-custom {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  padding-top:18px;
+  padding-bottom:18px;
+  font-size:12px;
+  color:#c1d0c6;
+}
+
+.hero-foot strong {
+  color:white;
+  margin-left:16px;
+  font-weight:500;
+}
+
+a:focus-visible {
+  outline:3px solid #f4d994;
+  outline-offset:5px;
+}
+
+@media(max-width:1023px) {
+  .hero-layout {
+    gap:32px;
+  }
+  .hero-photo img {
+    height:430px;
+  }
+}
+
+@media(max-width:767px) {
+  .hero-layout {
+    grid-template-columns:1fr;
+    padding-top:40px;
+    padding-bottom:28px;
+    gap:32px;
+  }
+  .home-eyebrow {
+    font-size:10px;
+    margin-bottom:22px;
+  }
+  h1 {
+    font-size:clamp(40px,8.4vw,60px);
+  }
+  .hero-description {
+    font-size:16px;
+    margin-top:20px;
+  }
+  .hero-photo img {
+    height:280px;
+    object-position:center 60%;
+  }
+  .hero-photo figcaption {
+    padding:14px 18px;
+  }
+  .hero-foot>.container-custom {
+    flex-direction:column;
+    gap:10px;
+  }
+  .hero-actions {
+    gap:18px;
+  }
+  .hero-note {
+    margin-top:22px;
+  }
+}
+
+.home-eyebrow { text-transform: none; letter-spacing: normal; font-size: 13px; }
+</style>

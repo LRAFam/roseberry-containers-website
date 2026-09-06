@@ -1,242 +1,70 @@
 <template>
-  <div>
+  <div class="conversions-page refined-page">
     <Header />
     <main>
-      <!-- Hero -->
-      <section class="relative text-white overflow-hidden" style="clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);">
-        <div class="absolute inset-0">
-          <img src="/container-conversion-full.jpg" alt="Bespoke shipping container conversions" class="w-full h-full object-cover" loading="lazy" />
-          <div class="absolute inset-0 bg-primary-950/88"></div>
-        </div>
-        <div class="absolute inset-0 opacity-[0.04] pointer-events-none" style="background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 28px 28px;"></div>
-        <div class="absolute top-0 right-0 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2"></div>
-        <div class="container-custom relative z-10 pt-20 md:pt-28 pb-24 md:pb-32">
-          <div class="max-w-3xl">
-            <div class="inline-flex items-center gap-2 bg-amber-500/10 text-amber-300 border border-amber-500/30 px-4 py-1.5 rounded-full text-sm font-semibold mb-6">
-              <span class="w-1.5 h-1.5 bg-amber-400 rounded-full animate-pulse"></span>
-              Bespoke Container Conversions · Teesside Built
+      <section class="conversion-hero" aria-labelledby="conversion-title">
+        <div class="container-custom conversion-hero-grid">
+          <div class="conversion-copy">
+            <p class="conversion-intro">Built at our Teesside yard</p>
+            <h1 id="conversion-title">Shipping container conversions</h1>
+            <p>Offices, shops and catering units made from shipping containers. Choose a full conversion or have us carry out the structural work for you to finish.</p>
+            <div class="conversion-actions">
+              <a href="#enquire" class="conversion-button">Discuss a conversion</a>
+              <a href="tel:07793251550" class="conversion-phone">Call 07793 251550</a>
             </div>
-            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-6">
-              Transform a Container<br><span class="hero-gold-text">Into Something Extraordinary</span>
-            </h1>
-            <p class="text-xl text-gray-300 mb-8 max-w-2xl">
-              We convert shipping containers into home offices, business premises, food stalls and more. Full conversions or partial — we handle the structural work, windows and doors.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 mb-12">
-              <a href="#enquire" class="btn-primary">
-                Discuss Your Project
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-              </a>
-              <a href="tel:07793251550" class="inline-flex items-center justify-center gap-2 border-2 border-white/40 hover:border-white text-white font-semibold py-3 px-8 rounded-lg transition-all duration-200 hover:bg-white/10">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-                Call 07793 251550
-              </a>
-            </div>
-            <div class="grid grid-cols-3 gap-4 max-w-xs border-t border-amber-500/20 pt-8">
-              <div class="text-center">
-                <div class="text-2xl font-bold hero-gold-text">Bespoke</div>
-                <div class="text-xs text-amber-300/70 mt-1 uppercase tracking-wide">Every Build</div>
-              </div>
-              <div class="text-center border-x border-white/10">
-                <div class="text-2xl font-bold hero-gold-text">Full</div>
-                <div class="text-xs text-amber-300/70 mt-1 uppercase tracking-wide">or Partial</div>
-              </div>
-              <div class="text-center">
-                <div class="text-2xl font-bold hero-gold-text">UK</div>
-                <div class="text-xs text-amber-300/70 mt-1 uppercase tracking-wide">Delivery</div>
-              </div>
-            </div>
+            <a href="#projects" class="conversion-examples-link">View conversion examples</a>
           </div>
         </div>
       </section>
 
-      <!-- Conversion types -->
-      <section class="section-padding bg-gray-50">
+      <section id="projects" class="section-padding conversion-projects" aria-labelledby="projects-title">
         <div class="container-custom">
-          <div class="text-center mb-12">
-            <div class="inline-flex items-center gap-2 text-amber-600 font-semibold text-sm uppercase tracking-widest mb-3">
-              <span class="w-8 h-px bg-amber-500"></span>
-              Popular Projects
-              <span class="w-8 h-px bg-amber-500"></span>
-            </div>
-            <h2 class="heading-lg text-gray-900 mb-4">What Can We Convert?</h2>
-            <p class="text-xl text-gray-500 max-w-2xl mx-auto">Every conversion is designed and built to your exact specification. Here are some of our most popular projects.</p>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bg-white rounded-2xl overflow-hidden hover:shadow-card-lg transition-all duration-300 group shadow-card">
-              <div class="relative h-52 overflow-hidden">
-                <img src="/container-conversion-basic.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Container home office conversion">
-                <div class="absolute inset-0 bg-gradient-to-t from-primary-950/60 to-transparent"></div>
-                <div class="absolute bottom-4 left-4">
-                  <span class="bg-amber-500 text-white text-xs font-bold px-3 py-1.5 rounded-full">Home Office</span>
-                </div>
+          <div class="conversion-section-heading"><h2 id="projects-title">Container conversion examples</h2><p>The layout, openings and fittings are agreed for each project.</p></div>
+          <div class="conversion-project-grid">
+            <article v-for="project in projects" :key="project.title" class="conversion-project">
+              <div class="conversion-project-photo"><img :src="project.image" :alt="project.alt" loading="lazy"></div>
+              <div class="conversion-project-content">
+                <h3>{{ project.title }}</h3>
+                <p>{{ project.description }}</p>
+                <ul><li v-for="feature in conversionTypes[project.featureIndex].features" :key="feature">{{ feature }}</li></ul>
+                <a href="#enquire" :aria-label="`Enquire about ${project.title.toLowerCase()}`">Enquire about this conversion <span aria-hidden="true">→</span></a>
               </div>
-              <div class="p-6">
-                <p class="text-gray-600 text-sm mb-4">Create a quiet, professional workspace in your garden. Fully insulated, electrics fitted, and finished to a high standard.</p>
-                <ul class="space-y-1.5">
-                  <li v-for="feature in conversionTypes[0].features" :key="feature" class="flex items-center gap-2 text-sm text-gray-600">
-                    <svg class="w-4 h-4 text-amber-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                    </svg>
-                    {{ feature }}
-                  </li>
-                </ul>
-              </div>
-            </div>
-            <div class="bg-white rounded-2xl overflow-hidden hover:shadow-card-lg transition-all duration-300 group shadow-card">
-              <div class="relative h-52 overflow-hidden">
-                <img src="/container-conversion-full.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Container business premises conversion">
-                <div class="absolute inset-0 bg-gradient-to-t from-primary-950/60 to-transparent"></div>
-                <div class="absolute bottom-4 left-4">
-                  <span class="bg-amber-500 text-white text-xs font-bold px-3 py-1.5 rounded-full">Business Premises</span>
-                </div>
-              </div>
-              <div class="p-6">
-                <p class="text-gray-600 text-sm mb-4">Cost-effective commercial space for retail, workshops, studios or pop-up businesses. Planning-friendly and relocatable.</p>
-                <ul class="space-y-1.5">
-                  <li v-for="feature in conversionTypes[1].features" :key="feature" class="flex items-center gap-2 text-sm text-gray-600">
-                    <svg class="w-4 h-4 text-amber-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                    </svg>
-                    {{ feature }}
-                  </li>
-                </ul>
-              </div>
-            </div>
-            <div class="bg-white rounded-2xl overflow-hidden hover:shadow-card-lg transition-all duration-300 group shadow-card">
-              <div class="relative h-52 overflow-hidden">
-                <img src="/container-food-stall.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Container food stall conversion">
-                <div class="absolute inset-0 bg-gradient-to-t from-primary-950/60 to-transparent"></div>
-                <div class="absolute bottom-4 left-4">
-                  <span class="bg-amber-500 text-white text-xs font-bold px-3 py-1.5 rounded-full">Food Stall / Catering</span>
-                </div>
-              </div>
-              <div class="p-6">
-                <p class="text-gray-600 text-sm mb-4">Fully fitted catering units for street food, markets, festivals and permanent pitches. Built to your menu.</p>
-                <ul class="space-y-1.5">
-                  <li v-for="feature in conversionTypes[2].features" :key="feature" class="flex items-center gap-2 text-sm text-gray-600">
-                    <svg class="w-4 h-4 text-amber-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                    </svg>
-                    {{ feature }}
-                  </li>
-                </ul>
-              </div>
-            </div>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- Our Process -->
-      <section class="section-padding bg-primary-950 text-white">
+      <section class="section-padding conversion-options" aria-labelledby="options-title">
         <div class="container-custom">
-          <div class="text-center mb-12">
-            <div class="inline-flex items-center gap-2 bg-amber-500/10 text-amber-300 border border-amber-500/30 px-4 py-1.5 rounded-full text-sm font-semibold mb-6">
-              <span class="w-1.5 h-1.5 bg-amber-400 rounded-full animate-pulse"></span>
-              How We Work
-            </div>
-            <h2 class="heading-lg text-white mb-4">Our Conversion Process</h2>
-            <p class="body-lg text-gray-400 max-w-2xl mx-auto">From initial idea to finished build — here's how a typical container conversion project unfolds.</p>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
-            <div class="bg-primary-900 rounded-2xl p-6 border border-primary-800 hover:border-amber-500/30 transition-all">
-              <div class="w-14 h-14 bg-amber-500 text-white rounded-full flex items-center justify-center font-black text-2xl mb-5">1</div>
-              <h3 class="font-bold text-white text-lg mb-2">Initial Consultation</h3>
-              <p class="text-gray-400 text-sm">Tell us your vision — what you need the space for, your budget and any specific requirements. We'll advise on the best approach.</p>
-            </div>
-            <div class="bg-primary-900 rounded-2xl p-6 border border-primary-800 hover:border-amber-500/30 transition-all">
-              <div class="w-14 h-14 bg-amber-500 text-white rounded-full flex items-center justify-center font-black text-2xl mb-5">2</div>
-              <h3 class="font-bold text-white text-lg mb-2">Design &amp; Quote</h3>
-              <p class="text-gray-400 text-sm">We'll produce a detailed quote covering all structural and finishing work. No hidden costs — what we quote is what you pay.</p>
-            </div>
-            <div class="bg-primary-900 rounded-2xl p-6 border border-primary-800 hover:border-amber-500/30 transition-all">
-              <div class="w-14 h-14 bg-amber-500 text-white rounded-full flex items-center justify-center font-black text-2xl mb-5">3</div>
-              <h3 class="font-bold text-white text-lg mb-2">Build &amp; Convert</h3>
-              <p class="text-gray-400 text-sm">Our experienced team carries out all structural modifications, insulation, windows, doors and finishing work at our Teesside yard.</p>
-            </div>
-            <div class="bg-primary-900 rounded-2xl p-6 border border-primary-800 hover:border-amber-500/30 transition-all">
-              <div class="w-14 h-14 bg-amber-500 text-white rounded-full flex items-center justify-center font-black text-2xl mb-5">4</div>
-              <h3 class="font-bold text-white text-lg mb-2">Delivery</h3>
-              <p class="text-gray-400 text-sm">Your finished container is delivered and positioned on your site. We'll talk you through everything and make sure you're delighted.</p>
-            </div>
+          <div class="conversion-section-heading"><h2 id="options-title">Full or partial conversion</h2><p>Choose how much of the work you want us to carry out.</p></div>
+          <div class="conversion-option-grid">
+            <article class="conversion-option conversion-option-full">
+              <h3>Full conversion</h3><p>We complete the structural alterations and fit-out to the specification agreed with you.</p>
+              <ul><li v-for="item in fullConversion" :key="item">{{ item }}</li></ul>
+              <a href="#enquire">Ask about a full conversion <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="conversion-option">
+              <h3>Partial conversion</h3><p>We carry out the structural work and fit windows and doors. You finish the interior.</p>
+              <ul><li v-for="item in partialConversion" :key="item">{{ item }}</li></ul>
+              <a href="#enquire">Ask about a partial conversion <span aria-hidden="true">→</span></a>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- Full vs Partial conversion -->
-      <section class="section-padding bg-white">
+      <section class="section-padding conversion-process" aria-labelledby="process-title">
         <div class="container-custom">
-          <div class="text-center mb-12">
-            <div class="inline-flex items-center gap-2 text-amber-600 font-semibold text-sm uppercase tracking-widest mb-3">
-              <span class="w-8 h-px bg-amber-500"></span>
-              Conversion Levels
-              <span class="w-8 h-px bg-amber-500"></span>
-            </div>
-            <h2 class="heading-lg text-gray-900 mb-4">Full or Partial Conversion?</h2>
-            <p class="text-xl text-gray-500 max-w-2xl mx-auto">We offer two levels of conversion to suit different budgets and requirements.</p>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <div class="bg-primary-950 rounded-2xl p-8 text-white">
-              <div class="flex items-center gap-3 mb-6">
-                <div class="w-12 h-12 bg-amber-500/10 border border-amber-500/30 rounded-xl flex items-center justify-center">
-                  <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-                  </svg>
-                </div>
-                <h3 class="text-xl font-bold">Full Conversion</h3>
-              </div>
-              <p class="text-gray-400 text-sm mb-6">We take care of everything from start to finish — a completely finished space ready to use, to your design brief.</p>
-              <ul class="space-y-3">
-                <li v-for="item in fullConversion" :key="item" class="flex items-start gap-2 text-sm text-gray-300">
-                  <svg class="w-4 h-4 text-amber-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                  </svg>
-                  {{ item }}
-                </li>
-              </ul>
-            </div>
-            <div class="bg-gray-50 rounded-2xl p-8 border-2 border-amber-200">
-              <div class="flex items-center gap-3 mb-6">
-                <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center">
-                  <svg class="w-6 h-6 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
-                  </svg>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900">Partial Conversion</h3>
-              </div>
-              <p class="text-gray-600 text-sm mb-6">We handle the structural work and fit the windows and doors — then hand over to you to finish the interior your way.</p>
-              <ul class="space-y-3">
-                <li v-for="item in partialConversion" :key="item" class="flex items-start gap-2 text-sm text-gray-700">
-                  <svg class="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                  </svg>
-                  {{ item }}
-                </li>
-              </ul>
-            </div>
-          </div>
+          <div class="conversion-section-heading"><h2 id="process-title">From specification to delivery</h2></div>
+          <ol><li v-for="step in steps" :key="step.title"><h3>{{ step.title }}</h3><p>{{ step.text }}</p></li></ol>
         </div>
       </section>
 
-      <!-- CTA -->
-      <section id="enquire" class="section-padding bg-primary-950 text-white">
-        <div class="container-custom text-center">
-          <div class="w-16 h-1 bg-amber-500 mx-auto mb-6 rounded-full"></div>
-          <h2 class="heading-lg mb-4">Have a Project in Mind?</h2>
-          <p class="body-lg text-gray-300 mb-8 max-w-xl mx-auto">Every conversion starts with a conversation. Tell us your idea and we'll tell you how we can make it happen.</p>
-          <div class="border-t border-amber-500/20 pt-8 flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="tel:07793251550" class="btn-primary">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-              </svg>
-              Call 07793 251550
-            </a>
-            <NuxtLink to="/contact" class="inline-flex items-center justify-center gap-2 border-2 border-white/40 hover:border-white text-white font-semibold py-3 px-8 rounded-lg transition-all duration-200 hover:bg-white/10">
-              Send an Enquiry
-            </NuxtLink>
-          </div>
+      <ContainerSalesFaq class="conversion-faq" :faqs="conversionFaqs" title="Container conversion questions" />
+
+      <section id="enquire" class="section-padding conversion-enquiry">
+        <div class="container-custom">
+          <div><h2>Get a conversion quote</h2><p>Tell us what you plan to use the container for, where it will go and the work you need. Include your preferred size, budget and timeframe if you know them.</p></div>
+          <div class="conversion-enquiry-actions"><NuxtLink to="/contact" class="conversion-button">Send a project enquiry</NuxtLink><a href="tel:07793251550" class="conversion-phone">Call 07793 251550</a></div>
         </div>
       </section>
     </main>
@@ -247,12 +75,30 @@
 <script setup lang="ts">
 import { DEPOT_COUNT } from '~/utils/depots'
 
+const conversionFaqs = [
+  { question: 'What types of container conversions do you offer?', answer: 'We offer full and partial conversions including garden offices, home gyms, business premises, catering units, food stalls and commercial builds.' },
+  { question: 'Can I customise my container conversion?', answer: 'Yes. We work with you to specify insulation, cladding, windows, doors, electrics and any additional features you need.' },
+  { question: 'How long does a container conversion take?', answer: 'Lead times depend on the work involved. Contact us on 07793 251550 to discuss your project and delivery date.' },
+  { question: 'Do you deliver the converted container?', answer: `Yes. We deliver converted containers across the UK, with ${DEPOT_COUNT} depot locations. We discuss site access and placement with you before delivery.` },
+]
+const projects = [
+  { featureIndex: 1, title: 'Shops and business premises', image: '/container-conversion-full.jpg', alt: 'Container converted into business premises with a shop front', description: 'Containers fitted out for retail, workshops and studios, with the layout agreed around your business.' },
+  { featureIndex: 0, title: 'Garden offices', image: '/container-conversion-basic.jpg', alt: 'Container conversion with windows and doors', description: 'A separate workspace with insulation, windows, doors and electrical installation.' },
+  { featureIndex: 2, title: 'Catering units', image: '/container-food-stall.jpg', alt: 'Shipping container catering unit', description: 'Food stalls and catering units with serving hatches, counters and ventilation.' },
+]
+const steps = [
+  { title: 'Discuss the project', text: 'Tell us what the container will be used for, your budget and where it will go.' },
+  { title: 'Agree the work', text: 'We set out the specification and quote for the structural work and finishing.' },
+  { title: 'Build at our Teesside yard', text: 'Our team carries out the agreed alterations, fittings and interior work.' },
+  { title: 'Arrange delivery', text: 'We confirm access and arrange delivery and placement at your site.' },
+]
+
 useHead({
   title: 'Container Conversions | Roseberry Containers',
   meta: [
     { name: 'description', content: 'Bespoke shipping container conversions including home offices, business premises, food stalls and more. Full and partial conversions available from Roseberry Containers.' },
     { property: 'og:title', content: 'Container Conversions | Roseberry Containers' },
-    { property: 'og:description', content: 'Bespoke shipping container conversions — offices, shops, catering units and more. Full and partial conversions with UK-wide delivery.' },
+    { property: 'og:description', content: 'Shipping container conversions for offices, shops, catering units and more. Full and partial conversions with UK-wide delivery.' },
     { property: 'og:url', content: 'https://www.roseberrycontainers.com/container-conversions' },
     { property: 'og:image', content: 'https://www.roseberrycontainers.com/logo.jpg' },
     { property: 'og:type', content: 'website' },
@@ -292,28 +138,10 @@ useHead({
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'What types of container conversions do you offer?',
-            acceptedAnswer: { '@type': 'Answer', text: 'We offer full and partial conversions including garden offices, home gyms, business premises, catering units, food stalls and bespoke commercial builds.' }
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I customise my container conversion?',
-            acceptedAnswer: { '@type': 'Answer', text: 'Yes — all our conversions are bespoke. We work with you to design insulation, cladding, windows, doors, electrics and any additional features you need.' }
-          },
-          {
-            '@type': 'Question',
-            name: 'How long does a container conversion take?',
-            acceptedAnswer: { '@type': 'Answer', text: 'Lead times vary depending on the complexity of the conversion. Contact us on 07793 251550 for a tailored quote and timeline.' }
-          },
-          {
-            '@type': 'Question',
-            name: 'Do you deliver the converted container?',
-            acceptedAnswer: { '@type': 'Answer', text: `Yes — we deliver converted containers across the UK. We have ${DEPOT_COUNT} depot locations to ensure fast delivery to your site.` }
-          },
-        ]
+        mainEntity: conversionFaqs.map(faq => ({
+          '@type': 'Question', name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        }))
       })
     }
   ]
@@ -346,7 +174,98 @@ const partialConversion = [
   'Windows and doors supplied and fitted',
   'Weatherproof and structurally sound',
   'Ready for your own interior fit-out',
-  'Great way to reduce costs',
+  'Interior finishing carried out by you',
   'We advise on best practice for finishing',
 ]
 </script>
+
+<style scoped>
+.conversions-page { color: #173e2c; }
+.conversion-hero, .conversion-enquiry { background: #123725; color: white; }
+.conversion-hero-grid { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 64px; padding-block: 64px; }
+.conversion-intro { display: flex; gap: 12px; align-items: center; color: #dec17b; font-size: 12px; margin-bottom: 24px; }
+.conversion-intro::before { content: ''; width: 24px; height: 2px; background: #dec17b; flex-shrink: 0; }
+.conversion-copy h1 { font-size: clamp(36px, 4.4vw, 60px); line-height: 1.08; font-weight: 600; letter-spacing: -.04em; }
+.conversion-copy h1 + p { font-size: 17px; line-height: 1.8; color: #d7e2da; margin-top: 24px; }
+.conversion-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 30px; }
+.conversion-button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 14px 24px; background: #dec17b; color: #173e2c; border-radius: 5px; font-size: 14px; font-weight: 600; transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
+.conversion-button:hover { background: #edcf88; box-shadow: 0 4px 12px rgb(0 0 0 / 12%); }
+.conversion-button:active { transform: translateY(1px); }
+.conversion-phone { color: #e1e9e3; font-size: 14px; padding-block: 12px; }
+.conversion-phone:hover { text-decoration: underline; text-underline-offset: 4px; }
+.conversion-examples-link { display: inline-block; font-size: 13px; color: #d7e2da; padding-block: 12px; margin-top: 16px; text-decoration: underline; text-underline-offset: 5px; }
+.conversion-photo { border: 1px solid rgb(255 255 255 / 17%); border-radius: 8px; overflow: hidden; box-shadow: 0 16px 40px rgb(0 0 0 / 15%); margin: 0; min-width: 0; }
+.conversion-photo img { width: 100%; height: 430px; object-fit: cover; }
+.conversion-photo figcaption { background: #1b4531; padding: 17px 22px; font-size: 12px; color: #d7e2da; line-height: 1.6; }
+.conversions-page section[id] { scroll-margin-top: 88px; }
+.conversion-section-heading { margin-bottom: 36px; }
+.conversions-page h2 { font-size: clamp(28px, 3vw, 36px); font-weight: 600; line-height: 1.2; letter-spacing: -.035em; }
+.conversion-section-heading p { margin-top: 18px; color: #5b685f; font-size: 16px; line-height: 1.8; }
+.conversion-project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+.conversion-project { display: flex; flex-direction: column; border: 1px solid #dce4d9; border-radius: 9px; overflow: hidden; box-shadow: 0 6px 22px rgb(20 49 33 / 6%); transition: border-color 200ms ease, box-shadow 200ms ease; }
+.conversion-project-photo { overflow: hidden; }
+.conversion-project img { width: 100%; height: 230px; object-fit: cover; }
+.conversion-project-content { display: flex; flex-direction: column; flex: 1; padding: 26px; }
+.conversions-page h3 { font-size: 23px; line-height: 1.3; font-weight: 600; letter-spacing: -.025em; }
+.conversion-project p { font-size: 14px; line-height: 1.8; color: #5b685f; margin-top: 16px; }
+.conversion-project ul { padding-left: 17px; list-style: disc; margin: 20px 0 24px; color: #5b685f; font-size: 13px; line-height: 1.8; flex: 1; }
+.conversion-project li + li { margin-top: 8px; }
+.conversion-project a, .conversion-option a { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 13px; font-weight: 600; padding-top: 18px; border-top: 1px solid #dce4d9; min-height: 44px; }
+.conversion-project a span, .conversion-option a span { transition: transform 180ms ease; }
+.conversion-project a:hover span, .conversion-option a:hover span { transform: translateX(3px); }
+.conversion-options { background: #f3f5f0; }
+.conversion-option-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.conversion-option { display: flex; flex-direction: column; padding: 36px; background: white; border: 1px solid #dce4d9; border-radius: 8px; }
+.conversion-option p { font-size: 15px; line-height: 1.8; color: #5b685f; margin-top: 18px; max-width: 460px; }
+.conversion-option ul { margin: 24px 0 28px; flex: 1; }
+.conversion-option li { font-size: 14px; line-height: 1.7; padding: 11px 0; border-bottom: 1px solid #e5e9e1; }
+.conversion-option a { border: 0; }
+.conversion-option-full { background: #173e2c; color: white; border-color: #173e2c; }
+.conversion-option-full p { color: #d7e2da; }
+.conversion-option-full li { color: #d7e2da; border-color: rgb(255 255 255 / 15%); }
+.conversion-option-full a { color: #dec17b; }
+.conversion-process ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; counter-reset: step; }
+.conversion-process li { counter-increment: step; padding-left: 20px; border-left: 1px solid #cdd8c5; }
+.conversion-process li::before { content: '0' counter(step); display: block; color: #667959; font-size: 13px; margin-bottom: 16px; }
+.conversion-process h3 { font-size: 18px; }
+.conversion-process p { color: #5b685f; font-size: 14px; line-height: 1.8; margin-top: 16px; }
+.conversions-page :deep(.conversion-faq) { background: #f3f5f0; }
+.conversions-page :deep(.conversion-faq .uppercase) { display: none; }
+.conversions-page :deep(.conversion-faq .rounded-2xl) { border-radius: 8px; }
+.conversions-page :deep(.conversion-faq summary) { color: #173e2c; line-height: 1.7; }
+.conversions-page :deep(.conversion-faq details[open]) { background: #f6f8f2; }
+.conversion-enquiry { border-top: 3px solid #bd9c51; }
+.conversion-enquiry > div { display: flex; justify-content: space-between; align-items: center; gap: 56px; }
+.conversion-enquiry p { max-width: 620px; color: #d7e2da; font-size: 16px; line-height: 1.8; margin-top: 24px; }
+.conversion-enquiry-actions { display: flex; flex-direction: column; gap: 12px; text-align: center; flex-shrink: 0; }
+.conversions-page :deep(a:focus-visible), .conversions-page :deep(button:focus-visible), .conversions-page :deep(summary:focus-visible) { outline: 3px solid #b79541; outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .conversion-copy { animation: site-copy-enter 500ms cubic-bezier(.22,.61,.36,1) both; }
+  .conversion-photo { animation: site-photo-enter 650ms cubic-bezier(.22,.61,.36,1) both; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .conversion-project:hover { border-color: #b4c4aa; box-shadow: 0 10px 28px rgb(20 49 33 / 10%); }
+}
+@media (max-width: 1023px) {
+  .conversion-hero-grid { gap: 32px; }
+  .conversion-photo img { height: 380px; }
+  .conversion-project-grid { gap: 20px; }
+  .conversion-project-content { padding: 22px; }
+  .conversion-project h3 { font-size: 20px; }
+  .conversion-process ol { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .conversion-enquiry > div { flex-direction: column; align-items: start; gap: 28px; }
+}
+@media (max-width: 767px) {
+  .conversion-hero-grid { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 32px; }
+  .conversion-copy h1 + p { font-size: 16px; }
+  .conversion-photo img { height: 290px; }
+  .conversion-photo figcaption { padding: 15px 18px; }
+  .conversions-page :deep(.section-padding) { padding-block: 48px; }
+  .conversion-project-grid, .conversion-option-grid { grid-template-columns: 1fr; }
+  .conversion-project img { height: 250px; }
+  .conversion-project-content, .conversion-option { padding: 26px; }
+  .conversion-enquiry-actions { width: 100%; }
+}
+@media (max-width: 479px) { .conversion-process ol { grid-template-columns: 1fr; } }
+@media (max-width: 374px) { .conversion-actions { flex-direction: column; align-items: stretch; text-align: center; gap: 4px; } }
+</style>

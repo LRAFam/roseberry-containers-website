@@ -1,26 +1,23 @@
 <template>
-  <div v-if="route.path === '/container-sales'">
+  <div v-if="route.path === '/container-sales'" class="sales-page refined-page">
     <Header />
     <main>
       <!-- Hero Section -->
-      <section class="relative text-white overflow-hidden" style="clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);">
-        <div class="absolute inset-0">
+      <section class="sales-hero relative text-white overflow-hidden">
+        <div class="sales-hero-image absolute inset-0">
           <img src="/container-20ft.jpg" alt="Buy shipping containers for sale across the UK" class="w-full h-full object-cover" fetchpriority="high" />
-          <div class="absolute inset-0 bg-primary-950/88"></div>
+          <div class="sales-hero-overlay absolute inset-0"></div>
         </div>
-        <div class="absolute inset-0 opacity-[0.04] pointer-events-none" style="background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 28px 28px;"></div>
-        <div class="absolute top-0 right-0 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2"></div>
 
-        <div class="container-custom relative z-10 pt-20 md:pt-28 pb-24 md:pb-32">
+        <div class="container-custom relative z-10 py-12 md:py-24">
           <div class="max-w-3xl">
-            <div class="inline-flex items-center gap-2 bg-amber-500/10 text-amber-300 border border-amber-500/30 px-4 py-1.5 rounded-full text-sm font-semibold mb-6">
-              <span class="w-1.5 h-1.5 bg-amber-400 rounded-full animate-pulse"></span>
+            <div class="sales-hero-eyebrow text-xs font-semibold mb-6">
               Direct from Port · Nationwide Delivery
             </div>
             <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-6">
               Shipping Containers<br><span class="hero-gold-text">For Sale Across the UK</span>
             </h1>
-            <p class="text-xl text-gray-300 mb-8 max-w-2xl">
+            <p class="sales-hero-description text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
               10ft, 20ft and 40ft containers in 1-trip new condition or quality used grades. Fast delivery from {{ DEPOT_COUNT }} UK depots. Same-day response guaranteed.
             </p>
             <div class="flex flex-col sm:flex-row gap-4 mb-12">
@@ -56,57 +53,61 @@
       </section>
 
       <!-- Trust bar -->
-      <div class="bg-primary-900 border-y border-primary-800">
+      <div class="sales-trust">
         <div class="container-custom">
-          <div class="flex flex-wrap justify-center divide-x divide-primary-700">
-            <div v-for="t in trustBar" :key="t.label" class="flex items-center gap-2 px-6 py-3 text-sm text-gray-300">
+          <div class="sales-trust-grid">
+            <div v-for="t in trustBar" :key="t.label" class="flex items-center gap-2 py-3 text-sm">
               <svg class="w-4 h-4 text-amber-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" v-html="t.icon" />
-              <span class="font-medium text-white">{{ t.label }}</span>
+              <span class="font-medium">{{ t.label }}</span>
             </div>
           </div>
         </div>
       </div>
 
+      <nav class="sales-jump" aria-label="Container sales sections">
+        <div class="container-custom">
+          <a href="#containers">Container sizes</a>
+          <a href="#grades">Condition guide</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#depots">UK depots</a>
+          <a href="#delivery">Delivery</a>
+        </div>
+      </nav>
+
       <!-- Container Sizes -->
       <section id="containers" class="section-padding bg-gray-50">
         <div class="container-custom">
-          <div class="text-center mb-16">
+          <div class="sales-section-heading mb-10">
             <div class="inline-flex items-center gap-2 text-amber-600 font-semibold text-sm uppercase tracking-widest mb-3">
-              <span class="w-8 h-px bg-amber-500"></span>
               Our Stock
-              <span class="w-8 h-px bg-amber-500"></span>
             </div>
             <h2 class="heading-lg text-gray-900 mb-4">Containers Available Now</h2>
             <p class="text-xl text-gray-500 max-w-2xl mx-auto">New 1-trip and quality used stock across all sizes. Delivered direct from our {{ DEPOT_COUNT }} UK depots, with a same-day response on all enquiries.</p>
           </div>
 
           <!-- Main Size Cards -->
-          <div class="space-y-8 mb-16">
+          <div class="sales-size-list space-y-8 mb-16">
 
             <!-- 10ft Container -->
-            <div class="bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-lg transition-all duration-300 group">
+            <div class="sales-size-card bg-white overflow-hidden">
               <div class="grid grid-cols-1 lg:grid-cols-2">
-                <div class="relative h-72 lg:h-auto overflow-hidden">
-                  <img src="/container-10ft-new.jpg" alt="10ft Shipping Container" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div class="sales-size-photo relative overflow-hidden">
+                  <img loading="lazy" src="/container-10ft-new.jpg" alt="10ft Shipping Container" class="w-full h-full object-cover" />
                   <div class="absolute inset-0 bg-gradient-to-r from-primary-950/40 to-transparent lg:from-transparent lg:to-primary-950/20"></div>
-                  <div class="absolute top-4 left-4 flex gap-2">
-                    <span class="bg-amber-500 text-white text-xs font-bold px-3 py-1.5 rounded-full">1-Trip Available</span>
-                    <span class="bg-white/90 text-gray-800 text-xs font-bold px-3 py-1.5 rounded-full">Used Available</span>
-                  </div>
                 </div>
-                <div class="p-8 lg:p-10 flex flex-col justify-center">
-                  <div class="flex items-baseline gap-3 mb-2">
+                <div class="sales-size-content flex flex-col justify-center">
+                  <div class="sales-size-heading">
                     <h3 class="text-3xl font-bold text-gray-900">10ft Container</h3>
                     <span class="text-gray-400 font-medium text-sm">Compact</span>
                   </div>
                   <p class="text-gray-500 mb-6">Suitable where space is tight, including driveways, gardens and small yards. Ideal for tool storage, garden use or small workshop conversions. Available used (Grade A/B) or in new 1-trip condition.</p>
-                  <div class="grid grid-cols-3 gap-4 mb-6 p-4 bg-gray-50 rounded-xl text-center text-sm">
+                  <div class="sales-specs grid grid-cols-3 text-center text-sm">
                     <div><div class="font-bold text-gray-900">10' × 8'</div><div class="text-gray-500 text-xs mt-0.5">Footprint</div></div>
                     <div class="border-x border-gray-200"><div class="font-bold text-gray-900">8'6"</div><div class="text-gray-500 text-xs mt-0.5">Height</div></div>
                     <div><div class="font-bold text-gray-900">~560 ft³</div><div class="text-gray-500 text-xs mt-0.5">Capacity</div></div>
                   </div>
                   <div class="flex flex-col gap-3">
-                    <div class="flex gap-3">
+                    <div class="sales-condition-actions">
                       <button @click="openEnquiry('10ft Container (Used)')" class="flex-1 py-3 px-4 border-2 border-primary-700 text-primary-700 font-semibold rounded-xl hover:bg-primary-700 hover:text-white transition-all duration-200 text-sm">
                         Enquire about used
                       </button>
@@ -123,21 +124,21 @@
             </div>
 
             <!-- 20ft Container -->
-            <div class="bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-lg transition-all duration-300 group">
+            <div class="sales-size-card bg-white overflow-hidden">
               <div class="grid grid-cols-1 lg:grid-cols-2">
-                <div class="p-8 lg:p-10 flex flex-col justify-center order-2 lg:order-1">
-                  <div class="flex items-baseline gap-3 mb-2">
+                <div class="sales-size-content flex flex-col justify-center order-2 lg:order-1">
+                  <div class="sales-size-heading">
                     <h3 class="text-3xl font-bold text-gray-900">20ft Container</h3>
                     <span class="text-gray-400 font-medium text-sm">Most Popular</span>
                   </div>
                   <p class="text-gray-500 mb-6">The industry standard, holding the equivalent of a 3-bedroom home. Used by businesses, builders and homeowners across the UK for secure on-site storage. Available used or 1-trip new.</p>
-                  <div class="grid grid-cols-3 gap-4 mb-6 p-4 bg-gray-50 rounded-xl text-center text-sm">
+                  <div class="sales-specs grid grid-cols-3 text-center text-sm">
                     <div><div class="font-bold text-gray-900">20' × 8'</div><div class="text-gray-500 text-xs mt-0.5">Footprint</div></div>
                     <div class="border-x border-gray-200"><div class="font-bold text-gray-900">8'6"</div><div class="text-gray-500 text-xs mt-0.5">Height</div></div>
                     <div><div class="font-bold text-gray-900">1,360 ft³</div><div class="text-gray-500 text-xs mt-0.5">Capacity</div></div>
                   </div>
                   <div class="flex flex-col gap-3">
-                    <div class="flex gap-3">
+                    <div class="sales-condition-actions">
                       <button @click="openEnquiry('20ft Container (Used)')" class="flex-1 py-3 px-4 border-2 border-primary-700 text-primary-700 font-semibold rounded-xl hover:bg-primary-700 hover:text-white transition-all duration-200 text-sm">
                         Enquire about used
                       </button>
@@ -150,8 +151,8 @@
                     </NuxtLink>
                   </div>
                 </div>
-                <div class="relative h-72 lg:h-auto overflow-hidden order-1 lg:order-2">
-                  <img src="/container-20ft-new.jpg" alt="20ft Shipping Container" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div class="sales-size-photo relative overflow-hidden order-1 lg:order-2">
+                  <img loading="lazy" src="/container-20ft-new.jpg" alt="20ft Shipping Container" class="w-full h-full object-cover" />
                   <div class="absolute inset-0 bg-gradient-to-l from-primary-950/40 to-transparent lg:from-transparent lg:to-primary-950/10"></div>
                   <div class="absolute top-4 right-4 flex gap-2">
                     <span class="bg-primary-600 text-white text-xs font-bold px-3 py-1.5 rounded-full">Most Popular</span>
@@ -161,29 +162,25 @@
             </div>
 
             <!-- 40ft Container -->
-            <div class="bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-lg transition-all duration-300 group">
+            <div class="sales-size-card bg-white overflow-hidden">
               <div class="grid grid-cols-1 lg:grid-cols-2">
-                <div class="relative h-72 lg:h-auto overflow-hidden">
-                  <img src="/container-40ft-new.jpg" alt="40ft Shipping Container" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div class="sales-size-photo relative overflow-hidden">
+                  <img loading="lazy" src="/container-40ft-new.jpg" alt="40ft Shipping Container" class="w-full h-full object-cover" />
                   <div class="absolute inset-0 bg-gradient-to-r from-primary-950/40 to-transparent lg:from-transparent lg:to-primary-950/20"></div>
-                  <div class="absolute top-4 left-4 flex gap-2">
-                    <span class="bg-amber-500 text-white text-xs font-bold px-3 py-1.5 rounded-full">1-Trip Available</span>
-                    <span class="bg-white/90 text-gray-800 text-xs font-bold px-3 py-1.5 rounded-full">Hi-Cube Available</span>
-                  </div>
                 </div>
-                <div class="p-8 lg:p-10 flex flex-col justify-center">
-                  <div class="flex items-baseline gap-3 mb-2">
+                <div class="sales-size-content flex flex-col justify-center">
+                  <div class="sales-size-heading">
                     <h3 class="text-3xl font-bold text-gray-900">40ft Container</h3>
                     <span class="text-gray-400 font-medium text-sm">Maximum Capacity</span>
                   </div>
                   <p class="text-gray-500 mb-6">Our largest standard size, with capacity for large-scale storage, industrial use or container conversions. Standard and Hi-Cube (9'6" height) options are available new or used.</p>
-                  <div class="grid grid-cols-3 gap-4 mb-6 p-4 bg-gray-50 rounded-xl text-center text-sm">
+                  <div class="sales-specs grid grid-cols-3 text-center text-sm">
                     <div><div class="font-bold text-gray-900">40' × 8'</div><div class="text-gray-500 text-xs mt-0.5">Footprint</div></div>
                     <div class="border-x border-gray-200"><div class="font-bold text-gray-900">8'6" / 9'6"</div><div class="text-gray-500 text-xs mt-0.5">Std / Hi-Cube</div></div>
                     <div><div class="font-bold text-gray-900">2,720 ft³</div><div class="text-gray-500 text-xs mt-0.5">Capacity</div></div>
                   </div>
                   <div class="flex flex-col gap-3">
-                    <div class="flex gap-3">
+                    <div class="sales-condition-actions">
                       <button @click="openEnquiry('40ft Container (Used)')" class="flex-1 py-3 px-4 border-2 border-primary-700 text-primary-700 font-semibold rounded-xl hover:bg-primary-700 hover:text-white transition-all duration-200 text-sm">
                         Enquire about used
                       </button>
@@ -200,16 +197,17 @@
             </div>
           </div>
 
+          <div class="sales-section-heading mb-8">
+            <h2 class="heading-md">Specialist containers</h2>
+            <p class="text-gray-600 mt-3">Extra access, more headroom or a space made for your business.</p>
+          </div>
           <!-- Specialty Containers -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="sales-specialties grid grid-cols-1 lg:grid-cols-3 gap-6">
             <!-- Side Opening -->
-            <div class="bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-lg hover:-translate-y-1 transition-all duration-300 group">
+            <div class="sales-specialty bg-white overflow-hidden">
               <div class="relative h-52 overflow-hidden">
-                <img src="/container-side-opening.jpg" alt="Side Opening Container" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <img loading="lazy" src="/container-side-opening.jpg" alt="Side Opening Container" class="w-full h-full object-cover" />
                 <div class="absolute inset-0 bg-gradient-to-t from-primary-950/70 via-transparent to-transparent"></div>
-                <div class="absolute bottom-4 left-4">
-                  <span class="bg-primary-600/90 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full">Specialist</span>
-                </div>
               </div>
               <div class="p-6">
                 <h3 class="text-xl font-bold text-gray-900 mb-2">Side Opening Container</h3>
@@ -224,13 +222,10 @@
             </div>
 
             <!-- Hi-Cube -->
-            <div class="bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-lg hover:-translate-y-1 transition-all duration-300 group">
+            <div class="sales-specialty bg-white overflow-hidden">
               <div class="relative h-52 overflow-hidden">
-                <img src="/container-40ft-new.jpg" alt="Hi-Cube Container" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <img loading="lazy" src="/container-40ft-new.jpg" alt="Hi-Cube Container" class="w-full h-full object-cover" />
                 <div class="absolute inset-0 bg-gradient-to-t from-primary-950/70 via-transparent to-transparent"></div>
-                <div class="absolute bottom-4 left-4">
-                  <span class="bg-primary-600/90 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full">Extra Height</span>
-                </div>
               </div>
               <div class="p-6">
                 <h3 class="text-xl font-bold text-gray-900 mb-2">Hi-Cube Container</h3>
@@ -245,13 +240,10 @@
             </div>
 
             <!-- Container Conversions -->
-            <div class="bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-card-lg hover:-translate-y-1 transition-all duration-300 group">
+            <div class="sales-specialty bg-white overflow-hidden">
               <div class="relative h-52 overflow-hidden">
-                <img src="/container-conversion-full.jpg" alt="Container Conversion" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <img loading="lazy" src="/container-conversion-full.jpg" alt="Container Conversion" class="w-full h-full object-cover" />
                 <div class="absolute inset-0 bg-gradient-to-t from-primary-950/70 via-transparent to-transparent"></div>
-                <div class="absolute bottom-4 left-4">
-                  <span class="bg-amber-500/90 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full">Bespoke</span>
-                </div>
               </div>
               <div class="p-6">
                 <h3 class="text-xl font-bold text-gray-900 mb-2">Container Conversions</h3>
@@ -269,18 +261,16 @@
       </section>
 
       <!-- Container Grades Explained -->
-      <section class="section-padding bg-primary-950 text-white">
+      <section id="grades" class="sales-grades section-padding text-white">
         <div class="container-custom">
           <div class="text-center mb-12">
             <div class="inline-flex items-center gap-2 text-amber-400 font-semibold text-sm uppercase tracking-widest mb-3">
-              <span class="w-8 h-px bg-amber-500"></span>
               Condition Guide
-              <span class="w-8 h-px bg-amber-500"></span>
             </div>
             <h2 class="heading-lg text-white mb-4">Understanding Container Grades</h2>
             <p class="text-gray-400 text-lg max-w-2xl mx-auto">Not sure what condition to choose? Here's our straightforward guide to every grade we sell.</p>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <div class="sales-grade-grid grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-8">
               <div class="flex items-center gap-3 mb-4">
                 <div class="w-10 h-10 bg-amber-500 rounded-full flex items-center justify-center flex-shrink-0">
@@ -288,8 +278,8 @@
                 </div>
                 <h3 class="text-xl font-bold text-white">1-Trip New</h3>
               </div>
-              <p class="text-gray-300 text-sm leading-relaxed mb-4">Used once to ship cargo from the manufacturer, so it is as close to brand new as a shipping container gets. Expect a pristine interior and minimal exterior wear. Ideal for conversions, offices and premium storage.</p>
-              <div class="text-amber-300 text-xs font-semibold uppercase tracking-wide">Best for: Conversions · Premium storage · Long term</div>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">A 1-trip container has carried cargo once from the manufacturer. It usually has less wear than a used container and is often chosen for offices and conversions.</p>
+              <div class="text-amber-300 text-xs font-semibold uppercase tracking-wide">Common uses: Conversions and long-term storage</div>
             </div>
             <div class="bg-white/5 border border-white/10 rounded-2xl p-8">
               <div class="flex items-center gap-3 mb-4">
@@ -298,8 +288,8 @@
                 </div>
                 <h3 class="text-xl font-bold text-white">Grade A Used</h3>
               </div>
-              <p class="text-gray-300 text-sm leading-relaxed mb-4">Structurally sound, watertight, and wind-tight with only minor surface wear. Serviced and inspected before sale. A reliable mid-range option delivering great value without compromising on quality.</p>
-              <div class="text-gray-400 text-xs font-semibold uppercase tracking-wide">Best for: Business storage · Site use · Value buyers</div>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">Structurally sound, watertight, and wind-tight with only minor surface wear. Serviced and inspected before sale. Less visible wear than Grade B stock.</p>
+              <div class="text-gray-400 text-xs font-semibold uppercase tracking-wide">Common uses: Business and site storage</div>
             </div>
             <div class="bg-white/5 border border-white/10 rounded-2xl p-8">
               <div class="flex items-center gap-3 mb-4">
@@ -309,7 +299,7 @@
                 <h3 class="text-xl font-bold text-white">Grade B Used</h3>
               </div>
               <p class="text-gray-300 text-sm leading-relaxed mb-4">Fully functional and watertight with more visible surface wear. Dents, surface rust and faded paintwork are normal. Each unit is structurally sound and checked before despatch. This is our most cost-effective option.</p>
-              <div class="text-gray-400 text-xs font-semibold uppercase tracking-wide">Best for: Tight budgets · Short-term · Site storage</div>
+              <div class="text-gray-400 text-xs font-semibold uppercase tracking-wide">Common uses: Site and temporary storage</div>
             </div>
           </div>
           <div class="text-center mt-10">
@@ -319,7 +309,7 @@
       </section>
 
       <!-- Price guide -->
-      <section class="section-padding bg-white border-t border-gray-100">
+      <section id="pricing" class="sales-pricing section-padding bg-white border-t border-gray-100">
         <div class="container-custom max-w-3xl text-center">
           <h2 class="heading-md text-gray-900 mb-4">How Much Does a Shipping Container Cost?</h2>
           <p class="text-gray-600 leading-relaxed mb-6">
@@ -332,16 +322,16 @@
         </div>
       </section>
 
-      <DepotLinksSection variant="dark" />
+      <DepotLinksSection id="depots" class="sales-depots" />
 
-      <ContainerSalesFaq
+      <ContainerSalesFaq class="sales-faq"
         :faqs="containerSalesFaqs"
         title="Shipping Container Sales FAQs"
         subtitle="Everything you need to know before buying a container."
       />
 
       <!-- Delivery Calculator -->
-      <section class="section-padding bg-gray-50">
+      <section id="delivery" class="sales-delivery section-padding bg-gray-50">
         <div class="container-custom">
           <div class="max-w-3xl mx-auto">
             <DeliveryCalculator />
@@ -350,16 +340,14 @@
       </section>
 
       <!-- Why Choose Us -->
-      <section class="section-padding bg-white">
+      <section class="sales-reasons section-padding bg-white">
         <div class="container-custom">
-          <div class="text-center mb-16">
+          <div class="sales-section-heading mb-10">
             <div class="inline-flex items-center gap-2 text-amber-600 font-semibold text-sm uppercase tracking-widest mb-3">
-              <span class="w-8 h-px bg-amber-500"></span>
               Why Roseberry
-              <span class="w-8 h-px bg-amber-500"></span>
             </div>
-            <h2 class="heading-lg text-gray-900 mb-4">Built on Trust. Driven by Results.</h2>
-            <p class="text-xl text-gray-500 max-w-2xl mx-auto">Hundreds of businesses and homeowners choose Roseberry Containers for reliability, quality, and service that doesn't stop at delivery.</p>
+            <h2 class="heading-lg text-gray-900 mb-4">Buying from Roseberry</h2>
+            <p class="text-xl text-gray-500 max-w-2xl mx-auto">We supply new and used containers to businesses and homeowners across the UK.</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
             <div v-for="reason in whyUs" :key="reason.title" class="bg-gray-50 rounded-2xl p-8 hover:bg-primary-50 hover:border-primary-100 border border-transparent transition-all duration-300 group">
@@ -373,40 +361,16 @@
         </div>
       </section>
 
-      <!-- CTA Section -->
-      <section class="section-padding bg-primary-950 text-white relative overflow-hidden">
-        <div class="absolute inset-0 opacity-[0.04] pointer-events-none" style="background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 28px 28px;"></div>
-        <div class="absolute top-0 right-0 w-80 h-80 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="container-custom relative z-10">
-          <div class="max-w-3xl mx-auto text-center">
-            <div class="w-16 h-1 bg-amber-500 mx-auto mb-6 rounded-full"></div>
-            <h2 class="heading-lg mb-4 text-white">Ready to Get Your Container?</h2>
-            <p class="text-gray-300 text-xl mb-8 max-w-xl mx-auto">Call us today for an instant quote. We'll match you to the right container, arrange delivery, and get it on-site fast.</p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-10">
-              <div class="bg-white/5 border border-white/10 rounded-xl p-4 text-center">
-                <div class="text-amber-300 font-bold text-lg">Same Day</div>
-                <div class="text-gray-400 text-xs mt-1">Response Guarantee</div>
-              </div>
-              <div class="bg-white/5 border border-white/10 rounded-xl p-4 text-center">
-                <div class="text-amber-300 font-bold text-lg">{{ DEPOT_COUNT }} Depots</div>
-                <div class="text-gray-400 text-xs mt-1">Nationwide UK Coverage</div>
-              </div>
-              <div class="bg-white/5 border border-white/10 rounded-xl p-4 text-center">
-                <div class="text-amber-300 font-bold text-lg">25+ Years</div>
-                <div class="text-gray-400 text-xs mt-1">Container Lifespan</div>
-              </div>
-            </div>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center border-t border-amber-500/20 pt-8">
-              <a href="tel:07793251550" class="btn-primary text-lg">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-                Call 07793 251550
-              </a>
-              <NuxtLink to="/contact" class="inline-flex items-center justify-center gap-2 border-2 border-white/40 hover:border-white text-white font-semibold py-3 px-8 rounded-lg transition-all duration-200 hover:bg-white/10">
-                Send an Enquiry
-              </NuxtLink>
-            </div>
+      <section class="sales-final section-padding">
+        <div class="container-custom">
+          <div>
+
+            <h2 class="heading-lg mb-4">Get a container quote</h2>
+            <p>Tell us the size, condition and delivery location.<br>We’ll send you a quote for the container and delivery.</p>
+          </div>
+          <div class="sales-final-actions">
+            <button @click="openEnquiry('Shipping Container')" class="btn-primary">Get a container quote</button>
+            <a href="tel:07793251550">Or call 07793 251550</a>
           </div>
         </div>
       </section>
@@ -417,13 +381,13 @@
     <Teleport to="body">
       <div
         v-if="enquiryOpen"
-        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60"
+        class="sales-modal fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60"
         @click.self="enquiryOpen = false"
       >
-        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-8 relative">
+        <div class="sales-modal-panel bg-white w-full max-w-lg relative">
           <button
             @click="enquiryOpen = false"
-            class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
+            class="absolute top-3 right-3 p-2 text-gray-600 hover:text-gray-900 transition-colors"
             aria-label="Close"
           >
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -431,7 +395,7 @@
             </svg>
           </button>
 
-          <h3 class="text-2xl font-bold text-gray-900 mb-1">Container Enquiry</h3>
+          <h3 class="text-2xl font-bold text-gray-900 mb-1 pr-10">Container Enquiry</h3>
           <p class="text-gray-500 mb-6 text-sm">Interested in a <strong>{{ enquirySubject }}</strong>? Fill in your details and we'll be in touch.</p>
 
           <form @submit.prevent="submitEnquiry" class="space-y-4">
@@ -535,33 +499,33 @@ const trustBar = [
 
 const whyUs = [
   {
-    title: 'Rigorous Quality Checks',
-    body: 'Every container, whether 1-trip or used, passes inspection before despatch. No nasty surprises on delivery.',
+    title: 'Container inspections',
+    body: 'We inspect new and used containers before despatch.',
     icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>',
   },
   {
-    title: 'Transparent Pricing',
-    body: 'No hidden costs. Get a clear quote upfront that includes delivery, placement and VAT so you know exactly what you\'re paying.',
+    title: 'Itemised quotes',
+    body: 'Your quote sets out the container price, delivery, placement and VAT.',
     icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>',
   },
   {
-    title: 'Expert Site Delivery',
+    title: 'Site delivery',
     body: 'Our drivers are experienced with narrow lanes, sloped ground and tight yards. We place the container where you need it.',
     icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1"/>',
   },
   {
-    title: 'Knowledgeable Team',
-    body: 'Not sure what grade or size you need? Our team has seen every use case. We\'ll match you to the right container, fast.',
+    title: 'Advice on size and condition',
+    body: 'Tell us what you need to store and how much space you have. We can advise on size and condition.',
     icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>',
   },
   {
-    title: 'Built to Last 25+ Years',
-    body: 'Corten steel construction is designed to be watertight, weather-resistant and structurally sound for decades with minimal maintenance.',
+    title: 'Steel construction',
+    body: 'Containers are built from corten steel. Condition and maintenance affect how long a used container will last.',
     icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/>',
   },
   {
-    title: 'Versatile by Design',
-    body: 'From simple on-site storage to full bespoke conversions, containers are adaptable modular structures. We stock options for a wide range of uses.',
+    title: 'Storage and conversions',
+    body: 'Use a container for storage or have it converted into an office, workshop or retail unit.',
     icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>',
   },
 ]
@@ -616,3 +580,171 @@ const submitEnquiry = async () => {
   }
 }
 </script>
+
+<style scoped>
+.sales-hero {
+  background: #153e2c;
+}
+.sales-hero-image {
+  display: none;
+}
+.sales-hero-overlay {
+  background: rgba(12, 39, 27, 0.9);
+}
+.sales-hero-eyebrow {
+  color: #dfc27b;
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+}
+.sales-hero h1 {
+  font-size: clamp(2rem, 7.8vw, 3.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.sales-hero-description {
+  color: #d7e2da;
+}
+.sales-hero .hero-gold-text {
+  background: none;
+  color: #dfc27b;
+  -webkit-text-fill-color: currentColor;
+}
+.sales-hero .text-amber-300\/70 {
+  color: #d7e2da;
+}
+.sales-hero .btn-primary {
+  background: #dfc27b;
+  color: #183b2b;
+  box-shadow: none;
+  transform: none;
+}
+.sales-hero .btn-primary:hover {
+  background: #edcf88;
+}
+.sales-hero a {
+  border-radius: 4px;
+}
+.sales-hero a:focus-visible {
+  outline: 3px solid #dfc27b;
+  outline-offset: 5px;
+}
+#containers {
+  scroll-margin-top: 80px;
+}
+@media (min-width: 768px) {
+  .sales-hero-image {
+    display: block;
+  }
+}
+
+/* Keep the sales page styling local to this route. */
+.sales-trust {
+  background: #f1f3ee;
+  color: #254533;
+  border-bottom: 1px solid #dce3da;
+}
+.sales-trust-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 24px;
+  padding: 12px 0;
+}
+.sales-trust svg { color: #677b5d; }
+.sales-jump { border-bottom: 1px solid #dce3da; background: white; }
+.sales-jump > div { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.sales-jump a { padding: 18px 0; font-size: 13px; color: #254533; font-weight: 600; }
+.sales-jump a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.sales-page :deep(section[id]) { scroll-margin-top: 80px; }
+.sales-section-heading h2 { color: #183b2b; letter-spacing: -0.03em; }
+.sales-section-heading > p { margin-left: 0; font-size: 17px; line-height: 1.7; }
+.sales-size-card, .sales-specialty { border: 1px solid #dce3da; border-radius: 4px; }
+.sales-size-photo { min-height: 360px; }
+.sales-size-photo img { position: absolute; inset: 0; }
+.sales-size-content { padding: 36px; }
+.sales-size-content > p { color: #5b685f; line-height: 1.8; font-size: 15px; }
+.sales-size-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 16px; }
+.sales-size-heading h3 { color: #183b2b; font-size: 30px; letter-spacing: -0.03em; font-weight: 600; }
+.sales-size-heading > span { color: #657365; }
+.sales-specs { padding: 18px 0; margin-bottom: 24px; border-block: 1px solid #e0e5df; gap: 8px; }
+.sales-condition-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sales-condition-actions button { border-radius: 4px; min-height: 48px; }
+.sales-condition-actions button:first-child { border: 1px solid #183b2b; color: #183b2b; }
+.sales-condition-actions button:first-child:hover { background: #183b2b; color: white; }
+.sales-condition-actions button:last-child { background: #dfc27b; color: #183b2b; }
+.sales-condition-actions button:last-child:hover { background: #edcf88; }
+.sales-stock-labels span { background: #f8faf5; color: #254533; border-radius: 3px; font-weight: 600; }
+.sales-specialty { display: flex; flex-direction: column; }
+.sales-specialty > .p-6 { display: flex; flex-direction: column; flex: 1; }
+.sales-specialty p { color: #5b685f; line-height: 1.8; }
+.sales-specialty .btn-primary { margin-top: auto; }
+.sales-specialty .rounded-full { border-radius: 3px; background: #183b2b; }
+.sales-page :deep(.btn-primary), .sales-modal .btn-primary {
+  background: #183b2b;
+  color: white;
+  border-radius: 4px;
+  box-shadow: none;
+  transform: none;
+  min-height: 48px;
+}
+.sales-page :deep(.btn-primary:hover), .sales-modal .btn-primary:hover { background: #28513b; }
+.sales-page .sales-hero .btn-primary, .sales-final .btn-primary { background: #dfc27b; color: #183b2b; }
+.sales-page .sales-hero .btn-primary:hover, .sales-final .btn-primary:hover { background: #edcf88; }
+.sales-grades { background: #153e2c; }
+.sales-grades .text-gray-400 { color: #c5d4ca; }
+.sales-grade-grid > div { border-radius: 4px; padding: 28px; background: #ffffff05; border-color: #ffffff30; }
+.sales-grade-grid > div:first-child { border-top: 3px solid #dfc27b; }
+.sales-grade-grid .rounded-full { background: transparent; border-radius: 0; width: 24px; height: 24px; }
+.sales-grade-grid .rounded-full svg { color: #dfc27b; }
+.sales-grade-grid p { line-height: 1.8; }
+.sales-grade-grid > div > div:last-child { text-transform: none; letter-spacing: normal; line-height: 1.8; border-top: 1px solid #ffffff20; padding-top: 16px; }
+.sales-page :deep(.sales-depots .rounded-xl), .sales-page :deep(.sales-faq .rounded-2xl) { border-radius: 4px; box-shadow: none; }
+.sales-page :deep(.sales-depots) { background: #f1f3ee; }
+.sales-page :deep(.sales-faq summary) { color: #183b2b; line-height: 1.6; }
+.sales-page :deep(.sales-faq .text-xl) { font-size: 17px; }
+.sales-page :deep(.sales-delivery .shadow-lg) { border: 1px solid #dce3da; border-radius: 4px; box-shadow: none; }
+.sales-page :deep(.sales-delivery input), .sales-page :deep(.sales-delivery select) { border-radius: 4px; min-width: 0; }
+.sales-reasons .group { background: white; border-radius: 0; border-top: 1px solid #dce3da; padding: 24px 0; }
+.sales-reasons .group > div { background: transparent; width: 32px; height: 32px; margin-bottom: 18px; }
+.sales-reasons .group svg { color: #61745e; }
+.sales-reasons .group p { color: #5b685f; }
+.sales-final { background: #153e2c; color: white; }
+.sales-final > div { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.sales-final h2 + p { color: #d7e2da; line-height: 1.8; }
+.sales-final-actions { display: flex; flex-direction: column; gap: 20px; text-align: center; }
+.sales-final-actions > a { color: #d7e2da; font-size: 14px; padding: 4px; }
+.sales-modal-panel { border-radius: 6px; padding: 32px; max-height: calc(100dvh - 32px); overflow-y: auto; }
+.sales-modal input, .sales-modal textarea { border-radius: 4px; font-size: 16px; }
+.sales-page :deep(a:focus-visible), .sales-page :deep(button:focus-visible), .sales-page :deep(summary:focus-visible), .sales-modal button:focus-visible { outline: 3px solid #aa8736; outline-offset: 4px; }
+@media (max-width: 1023px) {
+  .sales-size-photo { min-height: 300px; }
+  .sales-final > div { align-items: start; flex-direction: column; }
+}
+@media (max-width: 639px) {
+  .sales-trust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .sales-trust-grid > div { font-size: 11px; padding: 10px 0; }
+  .sales-trust-grid > div:last-child { grid-column: 1 / -1; }
+  .sales-jump > div { gap: 0 22px; }
+  .sales-jump a { font-size: 12px; padding: 12px 0; }
+  .sales-page :deep(.section-padding) { padding-block: 48px; }
+  .sales-section-heading { margin-bottom: 28px; }
+  .sales-page :deep(.heading-lg) { font-size: 28px; line-height: 1.2; letter-spacing: -0.03em; }
+  .sales-section-heading > p { font-size: 16px; }
+  .sales-size-photo { min-height: 230px; }
+  .sales-size-content { padding: 22px 18px; }
+  .sales-size-heading h3 { font-size: 26px; }
+  .sales-size-heading > span { font-size: 12px; }
+  .sales-size-content > p { font-size: 14px; }
+  .sales-condition-actions { grid-template-columns: 1fr; gap: 10px; }
+  .sales-size-content a { display: block; padding-block: 10px; line-height: 1.5; }
+  .sales-grade-grid > div { padding: 24px; }
+  .sales-page :deep(.sales-delivery .p-8) { padding: 24px 20px; }
+  .sales-final-actions { width: 100%; }
+  .sales-modal-panel { padding: 28px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sales-page :deep(img) { transition: none; transform: none; }
+}
+.sales-page :deep(.uppercase) { text-transform: none; letter-spacing: normal; }
+.sales-hero-eyebrow { letter-spacing: normal; }
+</style>

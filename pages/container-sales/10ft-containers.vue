@@ -3,7 +3,7 @@
     size-label="10ft"
     slug="10ft-containers"
     h1="10ft Shipping Containers For Sale"
-    hero-description="Compact 10ft shipping containers for sale — ideal for gardens, driveways and tight spaces. New 1-trip and quality used stock with nationwide delivery."
+    hero-description="Compact 10ft shipping containers for sale, ideal for gardens, driveways and tight spaces. New 1-trip and quality used stock with nationwide delivery."
     hero-image="/container-10ft-new.jpg"
     :body-paragraphs="bodyParagraphs"
     :specs="specs"
@@ -20,7 +20,7 @@ import { DEPOT_COUNT } from '~/utils/depots'
 const canonical = 'https://www.roseberrycontainers.com/container-sales/10ft-containers'
 
 const bodyParagraphs = [
-  'A 10ft shipping container is the most compact standard size — perfect where space is limited on driveways, in gardens or small commercial yards. Despite its smaller footprint it offers secure, weatherproof storage equivalent to a large garden shed.',
+  'A 10ft shipping container suits smaller driveways, gardens and commercial yards. It provides enclosed storage for tools, equipment and stock where a larger container would not fit.',
   'Roseberry Containers supply 10ft containers in new 1-trip condition and quality used grades. They are popular for tool storage, garden equipment, small workshop conversions and residential use where a 20ft container would be too large.',
   'We deliver 10ft containers across the UK. Contact us for a quote tailored to your location and access requirements.',
 ]
@@ -62,7 +62,7 @@ useHead({
   meta: [
     { name: 'description', content: `Buy 10ft shipping containers in the UK. Refurbished from £1,650 + VAT, new 1-trip from £2,750 + VAT. Nationwide delivery from ${DEPOT_COUNT} UK depots. Get a free quote today.` },
     { property: 'og:title', content: 'Buy 10ft Shipping Containers UK | Roseberry Containers' },
-    { property: 'og:description', content: 'Buy compact 10ft shipping containers — new 1-trip and quality used with nationwide UK delivery.' },
+    { property: 'og:description', content: 'Buy new and used 10ft shipping containers with nationwide UK delivery.' },
     { property: 'og:url', content: canonical },
     { property: 'og:image', content: 'https://www.roseberrycontainers.com/container-10ft-new.jpg' },
     { property: 'og:type', content: 'website' },
