@@ -30,11 +30,11 @@ export const birminghamTowns: DepotTown[] = [
     parentDepotName: 'Birmingham',
     heroText: 'Buy shipping containers in Coventry with delivery from our Birmingham depot. 10ft, 20ft and 40ft new and used stock with clear Midlands pricing.',
     areaDescription: 'Coventry sits east of Birmingham on the A45 and M6 corridor, so it is a natural delivery area for our West Midlands depot. We supply shipping containers for sale to homes, farms, yards and construction sites across Coventry and nearby Warwickshire without needing a separate Coventry depot.',
-    deliveryInfo: 'Most Coventry postcodes can be reached within 24–48 hours of order confirmation from Birmingham, depending on stock and site access. We quote delivery upfront with no hidden costs.',
+    deliveryInfo: 'Coventry deliveries are planned from Birmingham using the A45 or M6 approach appropriate to the site. Send the postcode, entrance width and a photograph of the intended container position. We confirm stock, the vehicle, unloading arrangements and the delivery date before booking.',
     extraFaqs: [
       {
-        question: 'Do you have a depot in Coventry?',
-        answer: 'Stock is held at our Birmingham depot. We deliver shipping containers for sale throughout Coventry and surrounding areas from there, which keeps pricing competitive on the short Midlands haul.',
+        question: 'How is a Coventry container delivery quote calculated?',
+        answer: 'We quote the container and delivery separately, with VAT shown. Delivery from Birmingham depends on your Coventry postcode, vehicle access and the distance between the unloading vehicle and the container position. Tell us about timed goods-in access or shared yard entrances when you enquire.',
       },
       {
         question: 'Can I buy a 20ft shipping container for delivery to Coventry?',
@@ -517,7 +517,17 @@ export const newcastleTowns = defineDepotTowns('newcastle', 'Newcastle', [
     name: 'Gateshead',
     heroText: 'Shipping containers for sale in Gateshead with local delivery from our Newcastle depot.',
     areaDescription: 'Gateshead sits directly across the Tyne from Newcastle and is a core delivery area for our Tyneside depot. We supply industrial estates, construction projects, businesses and suitable private sites.',
-    deliveryInfo: 'Urban traffic, restricted entrances and limited crane space can affect Gateshead deliveries. We review the exact site before confirming the vehicle and price.',
+    deliveryInfo: 'Gateshead orders are supplied from Newcastle. A short journey across Tyneside still needs enough room at the destination for the delivery vehicle and unloading equipment. Send the site postcode, entrance measurements and photos of the approach; include any shared access, parked vehicles or overhead obstructions.',
+    extraFaqs: [
+      {
+        question: 'Can you deliver a container into a shared Gateshead yard?',
+        answer: 'We need to check the access and working area first. Tell us when the entrance is available, whether other businesses share the route, and where the vehicle can stand while unloading. We confirm a suitable delivery plan before booking.',
+      },
+      {
+        question: 'Should I choose a 10ft or 20ft container for a Gateshead site?',
+        answer: 'Compare the external dimensions with the space available for the container and its open doors. A 10ft container takes up less ground, while a 20ft provides more storage. Both still need suitable vehicle access; a smaller container does not automatically make a restricted site accessible.',
+      },
+    ],
   },
   {
     slug: 'sunderland',
@@ -610,7 +620,17 @@ export const bathgateTowns = defineDepotTowns('bathgate', 'Bathgate', [
     name: 'Edinburgh',
     heroText: 'Shipping containers for sale in Edinburgh with delivery from our Bathgate depot in West Lothian.',
     areaDescription: 'Edinburgh is served east from Bathgate along the M8 and local city routes. We supply containers for commercial, construction, education and suitable private sites across the capital and the Lothians.',
-    deliveryInfo: 'City restrictions, parking and limited crane space can affect Edinburgh delivery. We review the exact site and any local controls before confirming the quote.',
+    deliveryInfo: 'Edinburgh deliveries are supplied from Bathgate via the M8 and the approach suitable for your postcode. For city sites, tell us about delivery windows, parking restrictions and the space available for unloading. For sites outside the city, include gateway widths, gradients and ground conditions. The date and delivery charge are confirmed after the access review.',
+    extraFaqs: [
+      {
+        question: 'Can you deliver a container to a restricted Edinburgh site?',
+        answer: 'Send the exact postcode and photos of the full approach and unloading position. Tell us about timed access, parking restrictions and any permissions you have arranged. We check the vehicle and working space before confirming whether delivery is possible.',
+      },
+      {
+        question: 'Is Edinburgh delivery included in the container price?',
+        answer: 'No. The published starting prices are for the container only, plus VAT. Delivery from Bathgate is quoted for your site and unloading requirements, so you can see the container cost, delivery and VAT before placing an order.',
+      },
+    ],
   },
   {
     slug: 'glasgow',

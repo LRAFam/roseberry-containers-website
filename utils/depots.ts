@@ -50,7 +50,7 @@ export const depots: Depot[] = [
     streetAddress: 'Westerby Rd',
     addressLocality: 'Middlesbrough',
     addressRegion: 'Teesside',
-    postalCode: 'TS3',
+    postalCode: 'TS3 8TD',
     areasServed: ['Middlesbrough', 'Stockton-on-Tees', 'Hartlepool', 'Darlington', 'County Durham', 'North Yorkshire', 'Teesside'],
   },
   {

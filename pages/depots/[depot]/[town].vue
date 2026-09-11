@@ -22,10 +22,10 @@
             </h1>
             <p class="text-xl text-gray-300 mb-8">{{ town.heroText }}</p>
             <div class="flex flex-col sm:flex-row gap-4">
-              <a href="tel:07793251550" class="btn-primary inline-flex items-center gap-2">
+              <NuxtLink to="/contact#enquire" class="btn-primary inline-flex items-center gap-2">
                 Get a Quote
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-              </a>
+              </NuxtLink>
               <a href="tel:07793251550" class="inline-flex items-center justify-center gap-2 border-2 border-white/40 hover:border-white text-white font-semibold py-3 px-8 rounded-lg transition-all duration-200 hover:bg-white/10">Call 07793 251550</a>
             </div>
           </div>
@@ -75,6 +75,8 @@
       </section>
 
       <DepotPricingSection :location-name="town.name" :depot-name="town.parentDepotName" />
+
+      <ContainerEnquiryLinks />
 
       <DeliveryAccessSection
         :location-name="town.name"
@@ -183,7 +185,7 @@ useHead(() => {
 
   const t = town.value
   const canonical = townPageUrl(t.parentDepotSlug, t.slug)
-  const description = `Buy shipping containers in ${t.name}. 10ft, 20ft and 40ft new and used containers from £950 + VAT, delivered from our ${t.parentDepotName} depot. Call 07793 251550.`
+  const description = `Buy shipping containers in ${t.name}. New and used 10ft, 20ft and 40ft sizes. Used 20ft from £950 + VAT; delivery quoted separately from ${t.parentDepotName}. Call 07793 251550.`
   const socialImage = parentDepot.value.heroImage
     ? `${SITE_URL}${parentDepot.value.heroImage}`
     : `${SITE_URL}/logo.jpg`

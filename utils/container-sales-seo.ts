@@ -11,7 +11,7 @@ export const BUSINESS_ADDRESS = {
   streetAddress: 'Westerby Rd',
   addressLocality: 'Middlesbrough',
   addressRegion: 'Teesside',
-  postalCode: 'TS3',
+  postalCode: 'TS3 8TD',
   addressCountry: 'GB',
 } as const
 
@@ -212,7 +212,7 @@ export function townFaqs(town: {
     },
     {
       question: `Do you deliver shipping containers to ${town.name}?`,
-      answer: `Yes. We deliver 10ft, 20ft and 40ft shipping containers to ${town.name} from our ${town.parentDepotName} depot. Most local postcodes can be reached within a few working days of order confirmation.`,
+      answer: `Yes. We deliver 10ft, 20ft and 40ft shipping containers to ${town.name} from our ${town.parentDepotName} depot. Delivery dates depend on stock, the postcode and suitable vehicle access. We confirm the date before booking.`,
     },
     {
       question: `Is there a Roseberry Containers depot in ${town.name}?`,
@@ -220,7 +220,7 @@ export function townFaqs(town: {
     },
     {
       question: `How do I get a quote for a container in ${town.name}?`,
-      answer: `Call us on 07793 251550 or submit an enquiry through our website. We respond the same day with a clear quote covering the container, delivery to ${town.name} and VAT.`,
+      answer: `Call us on 07793 251550 or submit an enquiry through our website. Include the size, condition, delivery postcode and access details so we can quote the container, delivery to ${town.name} and VAT.`,
     },
     {
       question: `What access information do you need for delivery in ${town.name}?`,

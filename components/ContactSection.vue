@@ -10,7 +10,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
               </svg>
-              Middlesbrough, TS1
+              Middlesbrough, TS3 8TD
             </div>
             <h2 class="heading-lg text-gray-900 mb-4">Get In Touch</h2>
             <p class="text-lg text-gray-600">
@@ -28,7 +28,7 @@
               </div>
               <div>
                 <h3 class="font-semibold text-gray-900 mb-1">Address</h3>
-                <p class="text-gray-600">Westerby Rd, Middlesbrough, TS1, UK</p>
+                <p class="text-gray-600">Westerby Rd, Middlesbrough, TS3 8TD, UK</p>
               </div>
             </div>
 
@@ -63,7 +63,7 @@
           <!-- Map -->
           <div class="rounded-2xl overflow-hidden shadow-lg h-48 md:h-64 bg-gray-200">
             <iframe 
-              src="https://maps.google.com/maps?q=Westerby+Road,+Middlesbrough,+TS1&output=embed"
+              src="https://maps.google.com/maps?q=Westerby+Road,+Middlesbrough,+TS3+8TD&output=embed"
               width="100%" 
               height="100%" 
               style="border:0;" 

@@ -13,7 +13,7 @@
         <div class="container-custom contact-layout">
           <div class="contact-details">
             <h2>Speak to the team</h2>
-            <p class="opening-hours">Monday to Saturday, 8am to 6pm</p>
+            <p class="opening-hours">Call us 24 hours a day</p>
             <div class="contact-method"><h3>Call us</h3><a class="phone-primary" href="tel:07793251550">07793 251550</a><a class="phone-secondary" href="tel:07873082655">07873 082655</a></div>
             <div class="contact-method"><h3>Email</h3><a class="email-link" href="mailto:james@roseberrycontainers.com">james@roseberrycontainers.com</a></div>
             <a class="whatsapp-link" href="https://wa.me/447793251550" target="_blank" rel="noopener noreferrer">Message us on WhatsApp <span aria-hidden="true">↗</span></a>
@@ -24,8 +24,8 @@
       </section>
       <section class="contact-location" aria-labelledby="location-heading">
         <div class="container-custom location-layout">
-          <div class="location-copy"><h2 id="location-heading">Find us in Middlesbrough</h2><address>Roseberry Containers<br>Westerby Road<br>Middlesbrough, TS1</address><p>Monday to Saturday<br>8am to 6pm</p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Westerby+Road,+Middlesbrough,+TS1" target="_blank" rel="noopener noreferrer" class="directions-link">Get directions <span aria-hidden="true">↗</span></a></div>
-          <div class="location-map"><iframe title="Map showing Westerby Road in Middlesbrough" src="https://maps.google.com/maps?q=Westerby+Road,+Middlesbrough,+TS1&amp;output=embed" width="100%" height="100%" style="border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <div class="location-copy"><h2 id="location-heading">Find us in Middlesbrough</h2><address>Roseberry Containers<br>Westerby Road<br>Middlesbrough, TS3 8TD</address><p>Phone enquiries: 24 hours a day</p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Westerby+Road,+Middlesbrough,+TS3+8TD" target="_blank" rel="noopener noreferrer" class="directions-link">Get directions <span aria-hidden="true">↗</span></a></div>
+          <div class="location-map"><iframe title="Map showing Westerby Road in Middlesbrough" src="https://maps.google.com/maps?q=Westerby+Road,+Middlesbrough,+TS3+8TD&amp;output=embed" width="100%" height="100%" style="border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
         </div>
       </section>
       <nav class="contact-services container-custom" aria-label="Our container services"><p>Explore our services</p><div><NuxtLink v-for="service in services" :key="service.href" :to="service.href">{{ service.title }}<span aria-hidden="true">→</span></NuxtLink></div></nav>

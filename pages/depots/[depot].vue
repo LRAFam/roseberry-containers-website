@@ -154,7 +154,7 @@
                     {{ use }}
                   </li>
                 </ul>
-                <a href="tel:07793251550" class="btn-primary w-full justify-center text-sm">Enquire</a>
+                <NuxtLink :to="`/container-sales/${container.size}-containers`" class="btn-primary w-full justify-center text-sm">View {{ container.size }} sizes and prices</NuxtLink>
               </div>
             </div>
           </div>
@@ -162,6 +162,8 @@
       </section>
 
       <DepotPricingSection v-if="depot.slug !== 'leeds'" :location-name="depot.name" />
+
+      <ContainerEnquiryLinks />
 
       <DeliveryAccessSection
         :location-name="depot.name"
@@ -253,6 +255,10 @@ import { depotLocalBusinessSchema, depotBreadcrumbSchema, depotFaqs, faqPageSche
 const route = useRoute()
 
 const depot = computed(() => getDepotBySlug(String(route.params.depot)))
+
+if (!depot.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Depot not found' })
+}
 const depotTowns = computed(() => depot.value ? townsForDepot(depot.value.slug) : [])
 
 const depotFaqItems = computed(() => {
@@ -261,6 +267,9 @@ const depotFaqItems = computed(() => {
 })
 
 useHead(() => {
+  // Nested town pages provide their own metadata and structured data.
+  if (route.params.town) return {}
+
   if (!depot.value) {
     return {
       title: 'Depot | Roseberry Containers',

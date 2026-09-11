@@ -12,8 +12,8 @@
           </div>
           <aside class="storage-visit" aria-labelledby="visit-title">
             <h2 id="visit-title">Visiting the site</h2>
-            <address>Roseberry Containers<br>Westerby Road<br>Middlesbrough, TS1</address>
-            <dl><div><dt>Monday to Saturday</dt><dd>8am to 6pm</dd></div><div><dt>Sunday</dt><dd>By appointment</dd></div></dl>
+            <address>Roseberry Containers<br>Westerby Road<br>Middlesbrough, TS3 8TD</address>
+            <dl><div><dt>Storage access</dt><dd>24 hours</dd></div><div><dt>Phone enquiries</dt><dd>24 hours</dd></div></dl>
             <a href="tel:07793251550" class="storage-visit-phone">07793 251550</a>
             <a href="#location" class="storage-text-link">View location and map <span aria-hidden="true">→</span></a>
           </aside>
@@ -48,8 +48,8 @@
 
       <section id="location" class="section-padding storage-location" aria-labelledby="location-title">
         <div class="container-custom storage-location-grid">
-          <div><h2 id="location-title">Find us in Middlesbrough</h2><p>Westerby Road, Middlesbrough, TS1.</p><p>Call to check availability or arrange a visit.</p><a href="tel:07793251550" class="storage-text-link">Call 07793 251550</a><a href="https://maps.google.com/maps?q=Westerby+Road,+Middlesbrough,+TS1" target="_blank" rel="noopener noreferrer" class="storage-map-link">Open in Google Maps <span aria-hidden="true">↗</span></a></div>
-          <iframe title="Map showing Westerby Road in Middlesbrough" src="https://maps.google.com/maps?q=Westerby+Road,+Middlesbrough,+TS1&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <div><h2 id="location-title">Find us in Middlesbrough</h2><p>Westerby Road, Middlesbrough, TS3 8TD.</p><p>Call to check availability or arrange a visit.</p><a href="tel:07793251550" class="storage-text-link">Call 07793 251550</a><a href="https://maps.google.com/maps?q=Westerby+Road,+Middlesbrough,+TS3+8TD" target="_blank" rel="noopener noreferrer" class="storage-map-link">Open in Google Maps <span aria-hidden="true">↗</span></a></div>
+          <iframe title="Map showing Westerby Road in Middlesbrough" src="https://maps.google.com/maps?q=Westerby+Road,+Middlesbrough,+TS3+8TD&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
       </section>
 
@@ -73,7 +73,7 @@ const storageFaqs = [
   { question: 'What sizes of storage units do you offer?', answer: 'We offer 10ft, 20ft and 40ft container storage units at our Teesside facility for personal and business use.' },
   { question: 'Is the self storage site secure?', answer: 'The site has 24-hour CCTV monitoring. Containers are fitted with lock boxes, and you supply your own padlock and keep the key.' },
   { question: 'How long are rental periods?', answer: 'The minimum rental period is one month. Rentals continue month by month, with no long-term contract. Contact us to discuss your dates.' },
-  { question: 'Where is your self storage facility?', answer: 'The site is on Westerby Road, Middlesbrough, TS1. Access hours are Monday to Saturday, 8am to 6pm, and Sunday by appointment.' },
+  { question: 'Where is your self storage facility?', answer: 'The site is on Westerby Road, Middlesbrough, TS3 8TD. Storage access is available 24 hours a day. Call us to check availability or arrange your first visit.' },
   { question: 'Do I need to provide my own lock?', answer: 'Yes. Bring your own padlock for the container lock box. You keep the key.' },
 ]
 const facilities = [
