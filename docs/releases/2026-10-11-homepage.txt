@@ -1,0 +1,50 @@
+Roseberry homepage redesign release
+Date: 11 October 2026
+Baseline commit: 3dfab252a6fc5c2c4949945a3afc5bc2e0db0288
+
+Approved scope
+Deploy the reviewed version 10 homepage design. New component styling is scoped
+to the homepage; the existing shared header, footer and other public pages are
+unchanged. Original logo and product photos are retained. Local TikTok preview
+images link to the original videos without loading third-party embeds.
+
+Search intent and preservation
+Affected public URL: https://www.roseberrycontainers.com/
+Intent remains new and used shipping container sales/hire with UK delivery,
+conversions and self storage. Homepage title, description, canonical, social
+metadata and structured data are unchanged. The original hero description and
+all existing homepage internal destination URLs are retained. Depot sales and
+depot-location links remain server-rendered and crawlable.
+
+No GSC, conversion or backlink analytics connector was available in this session.
+No claims about ranking or traffic gains are made. Visual presentation and the
+enquiry path are the hypotheses for improvement. Main regression risks were
+lost internal links, scoped styling leakage, form transport and seasonal expiry.
+
+Pre-release verification
+- Production build succeeded. Local blog fetch warnings reflect missing client
+  configuration in this isolated checkout; production environment settings are
+  not changed by this release.
+- Homepage, 20ft sales, Teesside sales, Teesside depot and contact page metadata,
+  canonical, structured data and H1 count compared to saved live responses.
+- All 96 sitemap URLs have rendered pages, one canonical and one H1, with no
+  noindex introduced. Sitemap URL set and robots.txt match the live baseline.
+- Real production build viewed at desktop and 390px mobile widths; no horizontal
+  overflow or browser hydration errors. Mobile menu and Escape close verified.
+- Size-specific quote buttons prefill the form. Existing /api/contact POST
+  contract is retained. Test requests were mocked, so no customer messages were
+  sent. Payload, success, API rejection, malformed response and network failure
+  checks: node --experimental-strip-types scripts/check-homepage-release.mjs
+- Halloween tests include start/end and UK daylight-saving transition. Visitor
+  date is evaluated after hydration, with an expiry timer and visibility refresh.
+  Decorations end at 00:00 Europe/London on 1 November 2026, not at build time.
+
+Rollback
+Revert only this homepage release commit and push main to trigger the same Vercel
+pipeline. The baseline commit above identifies the prior known-good state.
+Do not reset main or discard unrelated changes.
+
+After release
+Verify the Vercel commit check, live homepage, metadata, assets and navigation.
+Compare homepage organic page/query and conversion cohorts at 7, 14 and 28 days
+when analytics are available; no scheduled automation is created by this release.
