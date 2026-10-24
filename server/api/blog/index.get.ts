@@ -1,4 +1,5 @@
 import { listPublishedBlogPosts } from '../../db/repositories/blog'
+import { blogPagination, readPublicBlog } from '../../utils/public-blog'
 
 export default defineEventHandler(async (event) => {
   const query = getQuery(event)
@@ -7,11 +8,11 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, message: 'clientId query parameter is required' })
   }
 
-  const page = query.page ? Number(query.page) : 1
-  const perPage = query.per_page ? Number(query.per_page) : 12
+  const { page, perPage } = blogPagination(query)
   const category = query.category ? String(query.category) : undefined
 
-  const result = await listPublishedBlogPosts(clientId, { category, page, perPage })
+  setHeader(event, 'Cache-Control', 'no-store')
+  const result = await readPublicBlog(event, () => listPublishedBlogPosts(clientId, { category, page, perPage }))
   return {
     posts: result.posts,
     pagination: {

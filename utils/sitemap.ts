@@ -40,10 +40,14 @@ export const staticSitemapEntries: SitemapEntry[] = [
 /** @deprecated use staticSitemapEntries */
 export const sitemapEntries = staticSitemapEntries
 
+function escapeXml(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
+}
+
 export function buildSitemapXml(extraEntries: SitemapEntry[] = []) {
   const allEntries = [...staticSitemapEntries, ...extraEntries]
   const urls = allEntries.map(entry => `  <url>
-    <loc>${SITE_URL}${entry.loc === '/' ? '' : entry.loc}</loc>
+    <loc>${escapeXml(`${SITE_URL}${entry.loc === '/' ? '' : entry.loc}`)}</loc>
     <changefreq>${entry.changefreq}</changefreq>
     <priority>${entry.priority}</priority>
   </url>`).join('\n')
@@ -53,22 +57,4 @@ export function buildSitemapXml(extraEntries: SitemapEntry[] = []) {
 ${urls}
 </urlset>
 `
-}
-
-export async function fetchBlogSitemapEntries(baseUrl = ''): Promise<SitemapEntry[]> {
-  const clientId = process.env.NUXT_PUBLIC_CLIENT_ID
-  if (!clientId) return []
-
-  try {
-    const res = await fetch(`${baseUrl}/api/blog?clientId=${clientId}&per_page=100`)
-    if (!res.ok) return []
-    const data = await res.json()
-    return (data.posts ?? []).map((post: { slug: string }) => ({
-      loc: `/blog/${post.slug}`,
-      changefreq: 'monthly' as const,
-      priority: 0.75,
-    }))
-  } catch {
-    return []
-  }
 }

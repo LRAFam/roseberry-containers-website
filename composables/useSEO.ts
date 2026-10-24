@@ -1,3 +1,5 @@
+import { SITE_URL } from '~/utils/depots'
+
 interface SEOConfig {
   title: string
   description: string
@@ -9,9 +11,9 @@ interface SEOConfig {
 }
 
 export function useSEO() {
-  const config = useRuntimeConfig()
   const route = useRoute()
-  const siteUrl = config.public.siteUrl || 'https://www.roseberrycontainers.com'
+  // Use the same canonical origin as regional pages and the sitemap.
+  const siteUrl = SITE_URL
 
   function setPageSEO(seo: SEOConfig) {
     const url = seo.url || `${siteUrl}${route.path}`
@@ -48,6 +50,7 @@ export function useSEO() {
   }) {
     useHead({
       script: [{
+        key: 'blog-article',
         type: 'application/ld+json',
         innerHTML: JSON.stringify({
           '@context': 'https://schema.org',
@@ -64,7 +67,7 @@ export function useSEO() {
             name: 'Roseberry Containers',
             logo: { '@type': 'ImageObject', url: `${siteUrl}/logo.jpg` },
           },
-        }),
+        }).replace(/</g, '\\u003c'),
       }],
     })
   }
@@ -72,6 +75,7 @@ export function useSEO() {
   function setBreadcrumbJsonLd(items: Array<{ name: string; url: string }>) {
     useHead({
       script: [{
+        key: 'blog-breadcrumbs',
         type: 'application/ld+json',
         innerHTML: JSON.stringify({
           '@context': 'https://schema.org',
@@ -82,7 +86,7 @@ export function useSEO() {
             name: item.name,
             item: item.url,
           })),
-        }),
+        }).replace(/</g, '\\u003c'),
       }],
     })
   }

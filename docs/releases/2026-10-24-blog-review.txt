@@ -1,0 +1,123 @@
+Roseberry: narrow blog fixes prepared for review
+24 October 2026
+Status: local verification passed; NOT PUSHED OR DEPLOYED
+
+Verified release baseline
+GitHub main and its latest successful Production deployment identify commit
+9fb4a1fcb2b8ac06b517393949f64505d33aaae8, released on 11 October 2026.
+Production deployment ID: 6997761038; recorded status: success.
+Commit: https://github.com/LRAFam/roseberry-containers-website/commit/9fb4a1fcb2b8ac06b517393949f64505d33aaae8
+
+A fresh read-only crawl compared all 96 current sitemap pages with the saved
+18 October live search contracts. All return a direct 200; no contract differs.
+Robots.txt is unchanged. The existing host/protocol redirects were recorded.
+The public homepage still matches the saved title, description, canonical,
+headings, substantive content, links, images and structured data. This combines
+GitHub release records with public HTTP evidence; the Vercel domain-alias control
+plane was not independently inspected.
+
+Review location and scope
+Branch: codex/roseberry-blog-review, based directly on 9fb4a1f.
+Worktree: /Users/adamdowning/.codex/worktrees/roseberry-blog-review/roseberry-storage-website
+The blog patch from 41352e6 was applied without its unrelated depot WebP ancestor.
+The original checkout's pending changes remain untouched. No homepage, regional
+page, shared navigation, business schema, public asset or public URL was edited.
+The 18 October release record and audit are historical evidence, not fresh test
+results for this branch. This document records the current verification.
+
+Changes and reasons
+1. /blog and /blog/[slug]: use the established production origin for canonical
+   and social URLs. The live /blog canonical was NUXT_PUBLIC_SITE_URL/blog.
+   The archive's existing title, description, content and links are preserved.
+2. /blog/[slug]: genuine absent, draft, scheduled and other-client posts return
+   404. Storage failures return 503 with Retry-After: 60 and no-store. Live missing
+   articles currently fail with an ESM-loading 500. Node 22 is now selected in
+   package.json and .nvmrc, and in the generated Vercel artifact. Article HTML,
+   safe Markdown, escaped JSON-LD and metadata work on the tested Node 22 runtime.
+   This verifies the candidate fix; it does not establish the current provider's
+   exact runtime configuration. No dependency package versions were changed.
+3. Blog editing: changing a title retains its URL. Published slug changes are
+   rejected without a redirect plan, including after moving a post back to draft.
+4. /blog?page=N: crawlable previous/next links, distinct canonicals, correct
+   metadata on navigation, deterministic ordering and validated pagination.
+   Every published article can be reached; invalid pages return 404.
+5. /sitemap.xml: include all published article slugs, rather than a truncated
+   API page. Exclude draft, future and other-client records. A database outage
+   returns 503 instead of a successful but incomplete sitemap.
+6. /blog, article routes and /sitemap.xml remain fully server-rendered and current
+   between builds. Only their prerendering is disabled. Other rendering rules
+   stay intact; required prerender failures now fail the build.
+
+SEO intent remains container advice, guides and news. There is no migration,
+retargeting, merger, deindexing, bulk copy rewrite or crawler-permission change.
+No database migration or production content change is required. The only
+intentional changes to the existing 96-page search contracts are the exact /blog
+canonical/social-origin corrections in the saved exception file.
+
+Verification performed on 24 October
+- npm run build: passed with Node 22.23.3.
+- NITRO_PRESET=vercel npm run build: passed without database credentials at build
+  time. The generated function declares nodejs22.x. It contains 94 prerendered
+  commercial/regional pages; homepage, blog and sitemap are served by the server.
+  All 96 protected page URLs remain available.
+- Final Vercel artifact served locally using its generated Node listener and
+  static files. This exercises the artifact, not the hosted Vercel edge platform.
+- check:seo: passed for all 96 sitemap pages, including direct 200 responses,
+  indexability, single title/description/H1/canonical, asset existence and schema.
+- check:seo-preservation: passed for all 96 protected pages, allowing only the
+  recorded exact-value blog origin correction. Robots and sitemap membership
+  remain protected. The homepage's complete captured search contract is unchanged.
+- check:blog: passed against 123 disposable local published posts with tied dates.
+  Covers complete API/archive/sitemap discovery; title edits and slug protection;
+  server-rendered articles and metadata; safe Markdown/JSON-LD; drafts, future and
+  other-client isolation; 404s, invalid page numbers, and simulated storage outages
+  returning 503 with no-store and Retry-After. Fixtures were added after building,
+  demonstrating publication is discoverable without rebuilding. Fixtures removed.
+- check:homepage: existing seasonal boundaries and mocked contact success,
+  payload preservation, API failure and network failure checks passed. No messages
+  or production form submissions were sent.
+- Browser navigation: archive page 1 -> page 2 -> article -> archive -> a different
+  article showed correct titles and one canonical, and cleared article schema on
+  exit. No captured browser warnings/errors during this sequence.
+- Mobile layout: archive and article visually reviewed in 390px-wide frames on
+  the final artifact. Text and pagination fit; the previous-page link worked.
+  This is responsive browser-width coverage, not a physical-device test.
+- git diff --check passed; dependency versions are unchanged. Original checkout
+  status and binary tracked diff match the audit's saved before state.
+
+Evidence
+docs/seo/2026-10-18-live-search-contracts.json: protected 96-page baseline.
+docs/seo/2026-10-18-approved-corrections.json: exact blog metadata corrections.
+docs/seo/2026-10-24-live-release-verification.json: current release and crawl record.
+docs/seo/2026-10-24-local-verification.txt: final command summaries.
+Mobile screenshot: /Users/adamdowning/.codex/visualizations/2026/10/24/01a16e40-d444-79e3-baf1-09cdfa0fa05d/roseberry-blog-review/mobile-blog-review.png
+
+Remaining risk and release conditions
+The archive and sitemap now depend on the database at request time. The tested
+503 behaviour prevents a false deletion signal, but prolonged outages still
+require operational attention. Sitemap responses have a five-minute cache.
+The production client ID/database/runtime settings and hosted responses must be
+verified on an authorized deployment before calling a live release successful.
+No hosted preview was created. Build warnings about stale Browserslist data and
+a large client bundle remain; this task does not claim a Core Web Vitals gain.
+The earlier audit's unrelated SEO/GEO findings remain outside this release.
+No ranking stability or traffic gain is guaranteed by these technical checks.
+
+After review and separate deployment authorization
+Record the final commit/deployment and production environment settings. Use this
+review branch, preserving the existing Vercel project and domain configuration.
+Verify affected URLs, all protected URLs, robots, redirects, canonical hosts,
+article HTML, error statuses, sitemap and publication freshness on the hosted
+release. Never deploy the older original working directory wholesale.
+
+Rollback
+No schema migration needs reversal. Record the current known-good deployment
+before release. If an introduced technical regression is confirmed and rollback
+is authorized, restore that deployment or revert only the reviewed blog release
+commit(s), keeping the 9fb4a1f homepage and unrelated work intact. Recheck live
+responses afterwards. Reversion also restores the known older blog faults.
+Investigate ordinary ranking fluctuations before attributing them to this change.
+
+Measure matched page/query cohorts after 7, 14 and 28 days against the saved
+28-day comparison and three-month evidence, allowing for GSC delay and seasonal
+effects. No monitoring automation has been created.

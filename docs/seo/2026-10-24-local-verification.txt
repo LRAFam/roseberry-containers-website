@@ -1,0 +1,27 @@
+Final verification on Node 22.23.3; local Vercel artifact and disposable PostgreSQL database.
+Vercel build: passed; function runtime nodejs22.x; 94 prerendered commercial/regional pages.
+No deployment or production data writes.
+
+
+> check:blog
+> node scripts/check-blog-release.mjs
+
+Blog checks passed: 123 published fixtures, complete sitemap/archive pagination, article SSR/metadata, safe markdown/JSON-LD, stable URLs, draft/future/client isolation, 404s and 503 outage handling. Production data untouched.
+
+
+> check:seo
+> node scripts/check-seo-output.mjs --base-url=http://127.0.0.1:4318
+
+SEO output checks passed for all 96 sitemap pages.
+
+
+> check:seo-preservation
+> python3 scripts/check-seo-preservation.py --base-url http://127.0.0.1:4318
+
+SEO preservation passed: all 96 protected pages retain their protected search contracts, allowing only the recorded exact-value corrections.
+
+
+> check:homepage
+> node --experimental-strip-types scripts/check-homepage-release.mjs
+
+Seasonal date boundaries and contact success, payload preservation, API failure and network failure checks passed. No messages sent.

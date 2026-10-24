@@ -45,25 +45,37 @@
 <script setup lang="ts">
 import { renderMarkdown } from '~/utils/markdown'
 
+definePageMeta({ key: route => route.path })
+
 const route = useRoute()
 const config = useRuntimeConfig()
 const clientId = config.public.clientId
 const { setPageSEO, setArticleJsonLd, setBreadcrumbJsonLd, siteUrl } = useSEO()
 
-const { data: post, pending } = await useFetch(() => `/api/blog/${route.params.slug}`, {
+const { data: post, pending, error } = await useFetch(() => `/api/blog/${encodeURIComponent(String(route.params.slug))}`, {
   query: { clientId },
   watch: false,
 })
 
+if (error.value || !post.value) {
+  const missing = error.value?.statusCode === 404
+  if (import.meta.server && !missing) {
+    useResponseHeader('Cache-Control').value = 'no-store'
+    useResponseHeader('Retry-After').value = '60'
+  }
+  throw createError({ statusCode: missing ? 404 : 503, statusMessage: missing ? 'Post not found' : 'Blog temporarily unavailable', fatal: true })
+}
+
 const htmlContent = computed(() => post.value?.content ? renderMarkdown(post.value.content) : '')
 
-watch(post, (p) => {
-  if (!p) return
-  const url = `${siteUrl}/blog/${p.slug}`
+{
+  const p = post.value
+  const url = `${siteUrl}/blog/${encodeURIComponent(p.slug)}`
+  const image = p.featured_image ? new URL(p.featured_image, `${siteUrl}/`).href : undefined
   setPageSEO({
     title: `${p.seo_title || p.title} | Roseberry Containers`,
     description: p.seo_description || p.excerpt,
-    image: p.featured_image ? (p.featured_image.startsWith('http') ? p.featured_image : `${siteUrl}${p.featured_image}`) : undefined,
+    image,
     url,
     type: 'article',
     publishedTime: p.published_at,
@@ -73,7 +85,7 @@ watch(post, (p) => {
     title: p.title,
     description: p.excerpt,
     url,
-    image: p.featured_image,
+    image,
     publishedAt: p.published_at,
     modifiedAt: p.updated_at,
   })
@@ -82,7 +94,7 @@ watch(post, (p) => {
     { name: 'Blog', url: `${siteUrl}/blog` },
     { name: p.title, url },
   ])
-}, { immediate: true })
+}
 
 function fmtDate(iso?: string) {
   return iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : ''

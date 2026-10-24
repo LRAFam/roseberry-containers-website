@@ -17,7 +17,6 @@ export default defineNuxtConfig({
     public: {
       apiBase: process.env.NUXT_PUBLIC_API_BASE ?? 'http://localhost:3001',
       clientId: process.env.NUXT_PUBLIC_CLIENT_ID ?? '',
-      siteUrl: process.env.NUXT_PUBLIC_SITE_URL ?? 'https://www.roseberrycontainers.com',
       plausibleDomain: process.env.NUXT_PUBLIC_PLAUSIBLE_DOMAIN ?? '',
       gaId: process.env.NUXT_PUBLIC_GA_ID ?? '',
       trustpilotBusinessUnitId: process.env.NUXT_PUBLIC_TRUSTPILOT_BUSINESS_UNIT_ID ?? '',
@@ -27,6 +26,10 @@ export default defineNuxtConfig({
 
   routeRules: {
     '/admin/**': { ssr: false },
+    // Keep published articles discoverable between deployments, with full server HTML.
+    '/blog': { prerender: false },
+    '/blog/**': { prerender: false },
+    '/sitemap.xml': { prerender: false },
     '/**': {
       headers: {
         'X-Frame-Options': 'SAMEORIGIN',
@@ -40,8 +43,8 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
+      failOnError: true,
       routes: [
-        '/sitemap.xml',
         '/container-sales',
         '/container-sales/10ft-containers',
         '/container-sales/20ft-containers',
@@ -53,7 +56,6 @@ export default defineNuxtConfig({
         '/self-storage',
         '/contact',
         '/guides/shipping-container-prices-uk',
-        '/blog',
         ...depots.map(d => `/depots/${d.slug}`),
         ...allDepotTowns().map(t => `/depots/${t.parentDepotSlug}/${t.slug}`),
       ],

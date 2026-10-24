@@ -91,12 +91,23 @@ export async function listPublishedBlogPosts(
     `SELECT id, client_id, title, slug, excerpt, category, status, seo_title, seo_description,
             featured_image, tags, view_count, published_at, created_at, updated_at
      FROM blog_posts WHERE ${where}
-     ORDER BY published_at DESC
+     ORDER BY published_at DESC, id DESC
      LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,
     [...params, perPage, offset],
   )
 
   return { posts, total }
+}
+
+/** All published URLs, without the archive API's page-size cap. */
+export async function listPublishedBlogSlugs(clientId: string): Promise<Array<{ slug: string }>> {
+  return query<{ slug: string }>(
+    `SELECT slug FROM blog_posts
+     WHERE client_id = $1 AND status = 'published'
+       AND published_at IS NOT NULL AND published_at <= NOW()
+     ORDER BY published_at DESC, id DESC`,
+    [clientId],
+  )
 }
 
 export async function getBlogPostBySlug(clientId: string, slug: string, publishedOnly = true): Promise<BlogPost | null> {
@@ -130,7 +141,7 @@ async function ensureUniqueSlug(clientId: string, baseSlug: string, excludeId?: 
 export async function createBlogPost(
   data: Omit<BlogPost, 'id' | 'created_at' | 'updated_at' | 'view_count' | 'slug'> & { slug?: string },
 ): Promise<BlogPost> {
-  const baseSlug = data.slug?.trim() || slugify(data.title)
+  const baseSlug = slugify(data.slug?.trim() || data.title)
   const slug = await ensureUniqueSlug(data.client_id, baseSlug)
   const publishedAt = data.status === 'published'
     ? (data.published_at ? new Date(data.published_at) : new Date())
@@ -165,9 +176,10 @@ export async function updateBlogPost(clientId: string, id: string, data: Partial
   if (!existing) return null
 
   let slug = existing.slug
-  if (data.title && data.title !== existing.title && !data.slug) {
-    slug = await ensureUniqueSlug(clientId, slugify(data.title), id)
-  } else if (data.slug) {
+  if (data.slug && data.slug !== existing.slug) {
+    if (existing.status === 'published' || existing.published_at) {
+      throw createError({ statusCode: 409, message: 'Published post URLs cannot be changed without a redirect plan.' })
+    }
     slug = await ensureUniqueSlug(clientId, slugify(data.slug), id)
   }
 
@@ -177,9 +189,9 @@ export async function updateBlogPost(clientId: string, id: string, data: Partial
     publishedAt = data.published_at ? new Date(data.published_at) : new Date()
   } else if (data.published_at) {
     publishedAt = new Date(data.published_at)
-  } else if (nextStatus === 'draft') {
-    publishedAt = null
   }
+  // Retain the first publication date when a post is moved back to draft,
+  // so its existing URL stays protected on subsequent edits.
 
   const row = await queryOne<BlogPost>(
     `UPDATE blog_posts SET

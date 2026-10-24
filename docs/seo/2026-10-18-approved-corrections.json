@@ -1,0 +1,126 @@
+[
+  {
+    "route": "/blog",
+    "field": "canonicals",
+    "before": [
+      "NUXT_PUBLIC_SITE_URL/blog"
+    ],
+    "after": [
+      "https://www.roseberrycontainers.com/blog"
+    ],
+    "reason": "Repair the literal environment variable in the canonical; retain the existing blog URL."
+  },
+  {
+    "route": "/blog",
+    "field": "metadata",
+    "before": [
+      {
+        "name": "twitter:title",
+        "content": "Blog & Guides | Roseberry Containers"
+      },
+      {
+        "property": "og:title",
+        "content": "Blog & Guides | Roseberry Containers"
+      },
+      {
+        "property": "og:url",
+        "content": "NUXT_PUBLIC_SITE_URL/blog"
+      },
+      {
+        "name": "twitter:image",
+        "content": "NUXT_PUBLIC_SITE_URL/logo.jpg"
+      },
+      {
+        "property": "og:image",
+        "content": "NUXT_PUBLIC_SITE_URL/logo.jpg"
+      },
+      {
+        "property": "og:image:alt",
+        "content": "Roseberry Containers - Shipping Containers for Sale"
+      },
+      {
+        "name": "description",
+        "content": "Shipping container guides, buying advice, and news from Roseberry Containers — UK-wide delivery from 13 depots."
+      },
+      {
+        "name": "twitter:description",
+        "content": "Shipping container guides, buying advice, and news from Roseberry Containers — UK-wide delivery from 13 depots."
+      },
+      {
+        "property": "og:description",
+        "content": "Shipping container guides, buying advice, and news from Roseberry Containers — UK-wide delivery from 13 depots."
+      },
+      {
+        "property": "og:locale",
+        "content": "en_GB"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      }
+    ],
+    "after": [
+      {
+        "name": "twitter:title",
+        "content": "Blog & Guides | Roseberry Containers"
+      },
+      {
+        "property": "og:title",
+        "content": "Blog & Guides | Roseberry Containers"
+      },
+      {
+        "property": "og:image:alt",
+        "content": "Roseberry Containers - Shipping Containers for Sale"
+      },
+      {
+        "name": "description",
+        "content": "Shipping container guides, buying advice, and news from Roseberry Containers — UK-wide delivery from 13 depots."
+      },
+      {
+        "name": "twitter:description",
+        "content": "Shipping container guides, buying advice, and news from Roseberry Containers — UK-wide delivery from 13 depots."
+      },
+      {
+        "property": "og:description",
+        "content": "Shipping container guides, buying advice, and news from Roseberry Containers — UK-wide delivery from 13 depots."
+      },
+      {
+        "property": "og:locale",
+        "content": "en_GB"
+      },
+      {
+        "property": "og:url",
+        "content": "https://www.roseberrycontainers.com/blog"
+      },
+      {
+        "name": "twitter:image",
+        "content": "https://www.roseberrycontainers.com/logo.jpg"
+      },
+      {
+        "property": "og:image",
+        "content": "https://www.roseberrycontainers.com/logo.jpg"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      }
+    ],
+    "reason": "Repair the same invalid origin in Open Graph and Twitter URLs."
+  }
+]

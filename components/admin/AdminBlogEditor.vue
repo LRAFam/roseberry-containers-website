@@ -115,7 +115,7 @@
         </div>
         <div>
           <label class="admin-label">URL slug</label>
-          <p class="text-xs text-slate-500 mb-2">Leave blank to generate from the title.</p>
+          <p class="text-xs text-slate-500 mb-2">{{ isNew ? 'Leave blank to generate from the title.' : 'Title edits keep the current URL. Published URLs require a redirect plan before they can change.' }}</p>
           <input v-model="form.slug" type="text" class="admin-input font-mono text-sm" placeholder="auto-generated" />
           <p class="text-xs text-slate-400 mt-1.5">roseberrycontainers.com/blog/{{ slugPreview }}</p>
         </div>

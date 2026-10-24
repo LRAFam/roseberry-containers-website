@@ -1,4 +1,5 @@
 import { getBlogPostBySlug, incrementBlogViewCount } from '../../db/repositories/blog'
+import { readPublicBlog } from '../../utils/public-blog'
 
 export default defineEventHandler(async (event) => {
   const slug = getRouterParam(event, 'slug')
@@ -10,7 +11,8 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, message: 'Post not found' })
   }
 
-  const post = await getBlogPostBySlug(clientId, slug, true)
+  setHeader(event, 'Cache-Control', 'no-store')
+  const post = await readPublicBlog(event, () => getBlogPostBySlug(clientId, slug, true))
   if (!post) {
     throw createError({ statusCode: 404, message: 'Post not found' })
   }

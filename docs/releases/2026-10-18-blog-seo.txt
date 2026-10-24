@@ -1,0 +1,113 @@
+Roseberry blog fixes and homepage preservation review
+18 October 2026
+Status: approved rendering change implemented; local release checks pass; NOT DEPLOYED
+
+Release base and homepage review
+The original checkout was at 3dfab25. GitHub main and the successful current Vercel
+deployment are at 9fb4a1fcb2b8ac06b517393949f64505d33aaae8 (11 October).
+Deploying the older local pages/index.vue would undo the live HomeRedesign page.
+The isolated release checkout starts at that live revision and keeps the homepage
+component, title, description, canonical, content, headings, internal links,
+structured data and existing three video cards intact. The older pending
+ContainerVideoStories addition is already represented by the live design; adding
+it again is unnecessary. The pending removal of hard-coded business rating data
+is not included in this small blog release; no live rating value was reverified.
+Unrelated chat, CRM admin, town-page copy and other original working changes are
+left in the original checkout for separate review.
+
+Evidence and protected assets
+The live sitemap contains 96 URLs, all HTTP 200. The exact live baseline is
+docs/seo/2026-10-18-live-search-contracts.json. The earlier audit JSON retains GSC
+recent 28-day, preceding 28-day and 3-month page/query evidence, not a replacement
+for this live-release baseline. Homepage has 151 recent-period clicks and 527
+three-month clicks. Missing query rows do not establish lack of value.
+Conversions, valuable backlinks and year-over-year evidence were unavailable.
+
+Read-only checks against the configured production database and live API agree:
+the blog table exists, the live/public client ID matches the local configuration,
+and there are zero posts for that client. No database rows were changed.
+The live blog canonical/social URLs contain the literal NUXT_PUBLIC_SITE_URL.
+The live missing-article page returns 500 while its API correctly returns 404.
+The old local renderer returns a 200 "Post not found" page, another failure mode.
+
+Implemented changes
+- Correct the blog canonical and social origins to the established production
+  host. Keep /blog, its title, description, visible content and links unchanged.
+- Propagate a genuine missing/unpublished article as 404; use 503, Retry-After
+  and no-store for database failure instead of returning an empty archive.
+- Keep article URLs stable when titles change. Reject published slug changes
+  without a redirect plan, retaining that protection if moved back to draft.
+- Match API pagination metadata to the real 50-item maximum; validate bad page
+  inputs and use a deterministic secondary sort.
+- Add crawlable archive pagination and per-page canonical URLs, and remount the
+  page on navigation so another article/page gets its own data and metadata.
+- Read every published slug directly for the sitemap; do not silently publish
+  a truncated or empty list on an API/database failure. Exclude drafts, future
+  posts and other clients. Escape sitemap XML and article JSON-LD safely.
+- Keep the previously verified optional depot WebP sources, original JPEGs,
+  original alt text and original image URLs.
+
+Approved rendering change
+Affected paths: /blog, /blog?page=N, /blog/[slug], /sitemap.xml.
+Intent remains buying advice, news and guides. No page migration or retargeting.
+The user approved this exact change on 18 October 2026: "Yes, keep the blog and
+sitemap current (recommended)". The proposal patch was applied and retained as a
+record of that approved scope; it should not be applied again.
+It prevents prerendering of blog routes/sitemap, retaining complete server HTML.
+The published archive/sitemap now reflect the current database rather than
+the list at build time. Articles already use server rendering; explicitly keeping
+them out of prerendering prevents stale article copies discovered by the crawler.
+All other rendering rules, URLs, redirects and crawl permissions stay intact.
+Benefit: new publications and pagination remain discoverable between releases.
+Risk: the blog index/sitemap depend on request-time database availability. Failures
+return temporary 503 responses rather than falsely reporting deleted content.
+
+Verification completed
+- Final approved source builds successfully for Vercel Node 22 without database
+  credentials at build time. Vercel output contains 94 prerendered commercial and
+  regional pages, with homepage/blog/sitemap served by the server. All 96 original
+  page URLs remain available; the smaller static-file count is intentional.
+- Full blog and all 96 SEO checks pass on that exact Vercel artifact.
+- HTTP comparison passes for all 96 existing URLs, allowing only the exact blog
+  origin corrections recorded in 2026-10-18-approved-corrections.json.
+- All 96 URLs return 200; title/H1/description/canonical counts, indexability,
+  original assets, structured data and sitemap membership checks pass.
+- Existing homepage seasonal date, request payload, success and failure checks
+  pass with mocked transport; no contact messages sent.
+- Homepage reviewed at 390px and 1280px; mobile menu opens and closes with Escape.
+  The 20ft quote link selects 20ft and fills the enquiry subject correctly. Desktop
+  content width is 1280px at a 1280px viewport, with the existing three video cards.
+- Full blog checks pass against 123 isolated published fixtures, including tied
+  publication dates: API pagination, complete archive and sitemap discovery,
+  article HTML/metadata/schema, malicious markdown and JSON-LD escaping, stable
+  URLs through title/draft edits, private/future/client isolation, 404s and temporary
+  API/article/archive/sitemap 503 errors. Production database untouched.
+- Browser navigation from archive page 1 to page 2, then an article, back to the
+  archive and into a different article displays the correct content, titles and
+  one canonical throughout. Article schema clears when leaving an article. No
+  browser warnings or errors occurred during this navigation.
+- At 390px, archive and article content widths are both 390px, with one H1 and
+  canonical each. Pagination remains readable. Test articles were local fixtures.
+  Screenshots were saved in this chat's visualization workspace.
+
+Hosting verification before declaring a live release successful
+The original sitemap-freezing regression is resolved: newly added local fixtures
+appear in both the server-rendered archive and sitemap without rebuilding.
+The actual hosted preview/production article response has not yet been verified;
+Vercel CLI/UI authentication is unavailable in this session. Local Vercel artifact
+checks do not substitute for that hosting check. No push or deployment occurred.
+Use the prepared codex/blog-seo-preservation branch, not the older original checkout,
+for any authorized deployment. Confirm the deployed commit and repeat live checks.
+
+Known earlier SEO observations (including nationwide social metadata and existing
+business-rating markup) remain separate from this narrowly scoped change.
+
+Rollback and measurement
+No database migration is required. Before production, record the final release
+commit and Vercel deployment. Revert only the new release commit(s) if a confirmed
+technical regression requires rollback, retaining the 9fb4a1f homepage design and
+all unrelated work. Rebuild and verify affected live URLs after rollback.
+After an authorized deployment, record time/commit and check statuses, canonicals,
+robots, content, links and sitemap. Compare matched page/query cohorts after 7,
+14 and 28 days, allowing for GSC delay and seasonality. No monitoring was scheduled.
+These checks reduce avoidable technical risk; they cannot guarantee rankings.

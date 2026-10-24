@@ -1,0 +1,104 @@
+{
+  "verifiedAt": "2026-10-24T15:07:45.853020+00:00",
+  "scope": "Read-only live release verification; local candidate testing only; no deployment",
+  "githubMain": {
+    "date": "2026-10-11T15:35:08Z",
+    "message": "Launch refined Roseberry homepage with seasonal Halloween design",
+    "sha": "9fb4a1fcb2b8ac06b517393949f64505d33aaae8",
+    "url": "https://github.com/LRAFam/roseberry-containers-website/commit/9fb4a1fcb2b8ac06b517393949f64505d33aaae8"
+  },
+  "githubProductionDeployment": {
+    "created_at": "2026-10-11T15:35:59Z",
+    "environment": "Production",
+    "id": 6997761038,
+    "sha": "9fb4a1fcb2b8ac06b517393949f64505d33aaae8",
+    "statuses_url": "https://api.github.com/repos/LRAFam/roseberry-containers-website/deployments/6997761038/statuses"
+  },
+  "githubProductionStatus": {
+    "created_at": "2026-10-11T15:35:59Z",
+    "description": "Deployment has completed",
+    "environment_url": "https://roseberry-containers-website-a5xn4powf-adam-downings-projects.vercel.app",
+    "state": "success"
+  },
+  "liveContractBaseline": {
+    "file": "docs/seo/2026-10-18-live-search-contracts.json",
+    "sha256": "008dfeb0a98e6d99305f1f10f13ca55c3b58633feb1f7471b902d261eab03a36",
+    "protectedPages": 96,
+    "sitemapMembershipUnchanged": true,
+    "contractDifferences": {},
+    "robotsUnchanged": true
+  },
+  "controls": [
+    {
+      "url": "https://www.roseberrycontainers.com/robots.txt",
+      "status": 200,
+      "effectiveUrl": "https://www.roseberrycontainers.com/robots.txt",
+      "redirectCount": 0
+    },
+    {
+      "url": "https://www.roseberrycontainers.com/sitemap.xml",
+      "status": 200,
+      "effectiveUrl": "https://www.roseberrycontainers.com/sitemap.xml",
+      "redirectCount": 0
+    },
+    {
+      "url": "https://roseberrycontainers.com/",
+      "status": 200,
+      "effectiveUrl": "https://www.roseberrycontainers.com/",
+      "redirectCount": 1
+    },
+    {
+      "url": "http://roseberrycontainers.com/",
+      "status": 200,
+      "effectiveUrl": "https://www.roseberrycontainers.com/",
+      "redirectCount": 2
+    },
+    {
+      "url": "http://www.roseberrycontainers.com/",
+      "status": 200,
+      "effectiveUrl": "https://www.roseberrycontainers.com/",
+      "redirectCount": 1
+    },
+    {
+      "url": "https://www.roseberrycontainers.com/depots/newcastle/",
+      "status": 200,
+      "effectiveUrl": "https://www.roseberrycontainers.com/depots/newcastle/",
+      "redirectCount": 0
+    },
+    {
+      "url": "https://www.roseberrycontainers.com/seo-audit-nonexistent-20261024",
+      "status": 404,
+      "effectiveUrl": "https://www.roseberrycontainers.com/seo-audit-nonexistent-20261024",
+      "redirectCount": 0
+    },
+    {
+      "url": "https://www.roseberrycontainers.com/blog/seo-audit-nonexistent-20261024",
+      "status": 500,
+      "effectiveUrl": "https://www.roseberrycontainers.com/blog/seo-audit-nonexistent-20261024",
+      "redirectCount": 0
+    },
+    {
+      "url": "https://www.roseberrycontainers.com/container-sales/nonexistent-depot",
+      "status": 404,
+      "effectiveUrl": "https://www.roseberrycontainers.com/container-sales/nonexistent-depot",
+      "redirectCount": 0
+    },
+    {
+      "url": "https://www.roseberrycontainers.com/depots/nonexistent-depot",
+      "status": 404,
+      "effectiveUrl": "https://www.roseberrycontainers.com/depots/nonexistent-depot",
+      "redirectCount": 0
+    },
+    {
+      "url": "https://www.roseberrycontainers.com/admin/login",
+      "status": 200,
+      "effectiveUrl": "https://www.roseberrycontainers.com/admin/login",
+      "redirectCount": 0
+    }
+  ],
+  "limitations": [
+    "Vercel production domain-alias control plane not independently inspected.",
+    "Local Vercel function/static adapter does not reproduce the hosted edge platform.",
+    "The current candidate has not been deployed."
+  ]
+}

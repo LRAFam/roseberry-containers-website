@@ -30,7 +30,7 @@
               :key="post.id"
               class="bg-white rounded-2xl shadow-card overflow-hidden hover:shadow-lg transition-shadow"
             >
-              <NuxtLink :to="`/blog/${post.slug}`" class="block md:flex">
+              <NuxtLink :to="`/blog/${encodeURIComponent(post.slug)}`" class="block md:flex">
                 <div v-if="post.featured_image" class="md:w-72 flex-shrink-0">
                   <img :src="post.featured_image" :alt="post.title" class="w-full h-48 md:h-full object-cover" loading="lazy" />
                 </div>
@@ -45,6 +45,11 @@
               </NuxtLink>
             </article>
           </div>
+          <nav v-if="lastPage > 1" aria-label="Blog pages" class="flex items-center justify-between gap-4 mt-8">
+            <NuxtLink v-if="page > 1" :to="pageLink(page - 1)" rel="prev" class="text-emerald-700 hover:underline">Previous page</NuxtLink>
+            <span class="text-sm text-gray-600">Page {{ page }} of {{ lastPage }}</span>
+            <NuxtLink v-if="page < lastPage" :to="pageLink(page + 1)" rel="next" class="text-emerald-700 hover:underline">Next page</NuxtLink>
+          </nav>
         </div>
       </section>
     </main>
@@ -53,25 +58,45 @@
 </template>
 
 <script setup lang="ts">
-import { DEPOT_COUNT, depotNamesList } from '~/utils/depots'
+import { DEPOT_COUNT } from '~/utils/depots'
+
+definePageMeta({ key: route => route.fullPath })
+const route = useRoute()
+const page = route.query.page === undefined ? 1 : Number(route.query.page)
+const perPage = 20
+if (!Number.isSafeInteger(page) || page < 1 || !Number.isSafeInteger((page - 1) * perPage)) {
+  throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
+}
 
 const config = useRuntimeConfig()
 const clientId = config.public.clientId
-const { setPageSEO } = useSEO()
+const { setPageSEO, siteUrl } = useSEO()
 
 setPageSEO({
-  title: 'Blog & Guides | Roseberry Containers',
+  title: page === 1 ? 'Blog & Guides | Roseberry Containers' : `Blog & Guides | Page ${page} | Roseberry Containers`,
+  url: `${siteUrl}/blog${page === 1 ? '' : `?page=${page}`}`,
   description: `Shipping container guides, buying advice, and news from Roseberry Containers — UK-wide delivery from ${DEPOT_COUNT} depots.`,
   type: 'website',
 })
 
-const { data, pending } = await useFetch('/api/blog', {
-  query: { clientId, per_page: 20 },
-  default: () => ({ posts: [] }),
+const { data, pending, error } = await useFetch('/api/blog', {
+  query: { clientId, page, per_page: perPage },
   watch: false,
 })
 
-const posts = computed(() => data.value?.posts ?? [])
+if (error.value || !data.value) {
+  if (import.meta.server) {
+    useResponseHeader('Cache-Control').value = 'no-store'
+    useResponseHeader('Retry-After').value = '60'
+  }
+  throw createError({ statusCode: 503, statusMessage: 'Blog temporarily unavailable', fatal: true })
+}
+if (page > data.value.pagination.last_page) {
+  throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
+}
+const posts = data.value.posts
+const lastPage = data.value.pagination.last_page
+const pageLink = (number: number) => number === 1 ? '/blog' : `/blog?page=${number}`
 
 function fmtDate(iso?: string) {
   return iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : ''

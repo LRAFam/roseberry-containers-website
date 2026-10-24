@@ -1,0 +1,11 @@
+--- a/nuxt.config.ts
++++ b/nuxt.config.ts
+@@ -28,0 +29,4 @@
++    // Keep published articles discoverable between deployments, with full server HTML.
++    '/blog': { prerender: false },
++    '/blog/**': { prerender: false },
++    '/sitemap.xml': { prerender: false },
+@@ -44 +47,0 @@
+-        '/sitemap.xml',
+@@ -56 +58,0 @@
+-        '/blog',
