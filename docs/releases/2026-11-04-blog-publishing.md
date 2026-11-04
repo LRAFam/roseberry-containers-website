@@ -18,7 +18,7 @@ Verification includes signed assertion boundaries, active target business, tenan
 
 ## Configuration and rollback
 
-Railway service `roseberry-demo`, project `roseberry-private-demo`: `TEAM_BLOG_ENABLED=true`, `TEAM_BLOG_WEBSITE_ORIGIN=https://www.roseberrycontainers.com`, `TEAM_BLOG_WEBSITE_CLIENT_ID=c77a0537-c611-4bd0-b027-f1a37719b8eb`, and `TEAM_BLOG_PUBLISHER_PRIVATE_KEY` (secret). Website trust is in `server/utils/blogPublisherTrust.ts`.
+Railway service `roseberry-demo`, project `roseberry-private-demo`: `TEAM_BLOG_ENABLED=true`, `TEAM_BLOG_WEBSITE_ORIGIN=https://www.roseberrycontainers.com`, `TEAM_BLOG_WEBSITE_CLIENT_ID=c77a0537-c611-4bd0-b027-f1a37719b8eb`, and `TEAM_BLOG_PUBLISHER_PRIVATE_KEY` (secret). Website trust is in `server/utils/blogPublisherTrust.ts`. Vercel production also requires `NODE_OPTIONS=--experimental-require-module` for the existing DOMPurify/jsdom dependency. Vercel disables this Node 22 capability by default; its [documented setting](https://vercel.com/docs/functions/runtimes/node-js/advanced-node-configuration#experimental-node.js-require-of-es-module) restores the normal Node behavior. Without it, the live endpoint fails at module loading with ERR_REQUIRE_ESM. This was reproduced locally with the disabled flag, and sanitization passes with the setting enabled.
 
 Apply `server/db/migrations/003_blog_publisher.sql` once to the existing website database. It is additive and does not modify existing content. The hosted app database and login-key state were backed up on its volume at `/data/private/backups/blog-release-20261104` before release.
 
