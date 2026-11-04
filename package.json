@@ -15,7 +15,8 @@
     "check:seo": "node scripts/check-seo-output.mjs",
     "check:seo-preservation": "python3 scripts/check-seo-preservation.py",
     "check:homepage": "node --experimental-strip-types scripts/check-homepage-release.mjs",
-    "check:blog": "node scripts/check-blog-release.mjs"
+    "check:blog": "node scripts/check-blog-release.mjs",
+    "test:publisher": "node --test tests/blog-publisher.test.cjs"
   },
   "dependencies": {
     "@types/three": "^0.183.1",
@@ -35,6 +36,7 @@
     "@nuxtjs/tailwindcss": "^6.14.0",
     "@types/bcrypt": "^6.0.0",
     "@types/jsonwebtoken": "^9.0.10",
-    "@types/pg": "^8.20.0"
+    "@types/pg": "^8.20.0",
+    "typescript": "5.9.3"
   }
 }
