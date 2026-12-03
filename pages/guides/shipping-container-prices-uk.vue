@@ -133,7 +133,7 @@ const faqs = containerSalesFaqs
 useHead({
   title: 'Shipping Container Prices UK (2026) | Cost Guide | Roseberry Containers',
   meta: [
-    { name: 'description', content: 'How much does a shipping container cost in the UK? 20ft low grade from £950 + VAT, 10ft refurb from £1,650 + VAT, 40ft used from £1,450 + VAT. 1-trip new from £1,900 + VAT. Get an exact quote from Roseberry Containers.' },
+    { name: 'description', content: 'How much does a shipping container cost in the UK? 20ft low grade from £950 + VAT, 10ft refurb from £1,650 + VAT, 40ft used from £1,450 + VAT. 1-trip new from £1,950 + VAT. Get an exact quote from Roseberry Containers.' },
     { property: 'og:title', content: 'Shipping Container Prices UK | Roseberry Containers' },
     { property: 'og:description', content: 'UK shipping container price guide with typical costs for 10ft, 20ft and 40ft containers by condition, plus delivery.' },
     { property: 'og:url', content: canonical },

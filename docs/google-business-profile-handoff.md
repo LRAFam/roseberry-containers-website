@@ -17,9 +17,9 @@ Create separate entries where the profile supports them:
 - 10ft refurbished shipping container, from £1,650 + VAT
 - 10ft new 1-trip shipping container, from £2,750 + VAT
 - 20ft low-grade used shipping container, from £950 + VAT
-- 20ft new 1-trip shipping container, from £1,900 + VAT
+- 20ft new 1-trip shipping container, from £1,950 + VAT
 - 40ft used shipping container, from £1,450 + VAT
-- 40ft new 1-trip shipping container, from £3,050 + VAT
+- 40ft new 1-trip shipping container, from £3,100 + VAT
 
 Each entry should use a clear stock photo, the external dimensions, a short condition description and the matching product-page link. State that delivery is additional and quoted for the customer's postcode and site access.
 

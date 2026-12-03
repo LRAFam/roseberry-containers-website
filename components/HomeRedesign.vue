@@ -43,6 +43,7 @@
 </p>
 </div>
 </div>
+<FreeGuideBanner />
 <section class="section range" id="container-range" aria-labelledby="range-title">
 <div class="wrap">
 <div class="section-heading">

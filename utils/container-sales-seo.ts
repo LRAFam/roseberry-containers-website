@@ -23,7 +23,7 @@ export type ContainerFaq = {
 export const containerSalesFaqs: ContainerFaq[] = [
   {
     question: 'How much does a shipping container cost in the UK?',
-    answer: 'Prices depend on size, condition and delivery location. 20ft low-grade used containers start from £950 + VAT, 10ft refurbished units from £1,650 + VAT, and 40ft used containers from £1,450 + VAT. New 1-trip containers start from £1,900 + VAT (20ft), £2,750 + VAT (10ft) and £3,050 + VAT (40ft). Contact Roseberry Containers for an accurate quote tailored to your requirements.',
+    answer: 'Prices depend on size, condition and delivery location. 20ft low-grade used containers start from £950 + VAT, 10ft refurbished units from £1,650 + VAT, and 40ft used containers from £1,450 + VAT. New 1-trip containers start from £1,950 + VAT (20ft), £2,750 + VAT (10ft) and £3,100 + VAT (40ft). Contact Roseberry Containers for an accurate quote tailored to your requirements.',
   },
   {
     question: 'What is a 1-trip shipping container?',
@@ -110,7 +110,7 @@ export function depotFaqs(depot: Pick<DepotSchemaInput, 'name' | 'region' | 'add
   return [
     {
       question: `How much does a shipping container cost in ${depot.name}?`,
-      answer: `Prices depend on size and condition. 20ft low-grade used containers start from £950 + VAT, with new 1-trip 20ft units from £1,900 + VAT. Delivery from our ${depot.name} depot across ${depot.region} typically adds £250–£700 + VAT. Call Roseberry Containers on 07793 251550 for a quote tailored to your ${locality} postcode.`,
+      answer: `Prices depend on size and condition. 20ft low-grade used containers start from £950 + VAT, with new 1-trip 20ft units from £1,950 + VAT. Delivery from our ${depot.name} depot across ${depot.region} typically adds £250–£700 + VAT. Call Roseberry Containers on 07793 251550 for a quote tailored to your ${locality} postcode.`,
     },
     {
       question: `Do you deliver shipping containers to ${depot.name}?`,
@@ -180,7 +180,7 @@ export function depotLocalBusinessSchema(depot: DepotSchemaInput) {
     description: `Buy shipping containers near ${depot.name}, ${depot.region}. Roseberry Containers supply 10ft, 20ft and 40ft containers with fast local delivery.`,
     url: depotPageUrl(depot.slug),
     telephone: '+447793251550',
-    priceRange: '£950–£3,050 plus VAT and delivery',
+    priceRange: '£950–£3,100 plus VAT and delivery',
     image: depot.heroImage ? `${SITE_URL}${depot.heroImage}` : `${SITE_URL}/logo.jpg`,
     address: {
       '@type': 'PostalAddress',
@@ -208,7 +208,7 @@ export function townFaqs(town: {
   return [
     {
       question: `How much does a shipping container cost in ${town.name}?`,
-      answer: `Prices depend on size and condition. 20ft low-grade used containers start from £950 + VAT, with new 1-trip 20ft units from £1,900 + VAT. Delivery from our ${town.parentDepotName} depot to ${town.name} typically adds £250–£700 + VAT. Call Roseberry Containers on 07793 251550 for a quote to your postcode.`,
+      answer: `Prices depend on size and condition. 20ft low-grade used containers start from £950 + VAT, with new 1-trip 20ft units from £1,950 + VAT. Delivery from our ${town.parentDepotName} depot to ${town.name} typically adds £250–£700 + VAT. Call Roseberry Containers on 07793 251550 for a quote to your postcode.`,
     },
     {
       question: `Do you deliver shipping containers to ${town.name}?`,

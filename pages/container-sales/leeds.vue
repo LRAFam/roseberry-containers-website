@@ -146,7 +146,7 @@ const buyingSteps = [
 ]
 
 const faqs: ContainerFaq[] = [
-  { question: 'How much is a shipping container in Leeds?', answer: 'Prices depend on size and condition. Published starting prices range from £950 + VAT for a low-grade used 20ft container to £3,050 + VAT for a new 1-trip 40ft container. Delivery is quoted separately for your postcode and site.' },
+  { question: 'How much is a shipping container in Leeds?', answer: 'Prices depend on size and condition. Published starting prices range from £950 + VAT for a low-grade used 20ft container to £3,100 + VAT for a new 1-trip 40ft container. Delivery is quoted separately for your postcode and site.' },
   { question: 'Do you sell new and used containers in Leeds?', answer: 'Yes. We supply new 1-trip, refurbished and used shipping containers in 10ft, 20ft and 40ft sizes. We confirm current stock and the condition of the unit when quoting.' },
   { question: 'Where do you deliver around Leeds?', answer: 'We arrange delivery across Leeds and West Yorkshire, including Bradford, Wakefield, Huddersfield, Halifax and surrounding areas. Contact us with your postcode for an accurate delivered price.' },
   { question: 'Can the delivery vehicle place the container on site?', answer: 'Crane-assisted placement can usually be arranged where access and working space are suitable. Send measurements, photos and details of overhead obstructions so we can confirm the right vehicle.' },

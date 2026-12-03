@@ -56,6 +56,7 @@ export default defineNuxtConfig({
         '/self-storage',
         '/contact',
         '/guides/shipping-container-prices-uk',
+        '/guides/off-market-land-for-container-self-storage',
         ...depots.map(d => `/depots/${d.slug}`),
         ...allDepotTowns().map(t => `/depots/${t.parentDepotSlug}/${t.slug}`),
       ],

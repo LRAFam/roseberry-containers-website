@@ -43,7 +43,7 @@ const useCases = [
 const faqs = [
   {
     question: 'How much does a 40ft shipping container cost in the UK?',
-    answer: 'Used 40ft containers start from £1,450 + VAT. New 1-trip 40ft containers start from £3,050 + VAT, with hi-cube variants at a premium. Contact us for an exact quote including delivery.',
+    answer: 'Used 40ft containers start from £1,450 + VAT. New 1-trip 40ft containers start from £3,100 + VAT, with hi-cube variants at a premium. Contact us for an exact quote including delivery.',
   },
   containerSalesFaqs[1],
   {
@@ -63,7 +63,7 @@ const otherSizes = [
 useHead({
   title: 'Buy 40ft Shipping Containers UK | New & Used For Sale | Roseberry',
   meta: [
-    { name: 'description', content: `Buy 40ft shipping containers in the UK. Used from £1,450 + VAT, new 1-trip from £3,050 + VAT. Nationwide delivery from ${DEPOT_COUNT} UK depots. Get a free quote today.` },
+    { name: 'description', content: `Buy 40ft shipping containers in the UK. Used from £1,450 + VAT, new 1-trip from £3,100 + VAT. Nationwide delivery from ${DEPOT_COUNT} UK depots. Get a free quote today.` },
     { property: 'og:title', content: 'Buy 40ft Shipping Containers UK | Roseberry Containers' },
     { property: 'og:description', content: 'Buy standard and hi-cube 40ft shipping containers, new or used, with nationwide UK delivery.' },
     { property: 'og:url', content: canonical },

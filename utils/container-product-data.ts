@@ -37,8 +37,8 @@ export const containerPriceRows: ContainerPriceRow[] = [
   {
     size: '20ft',
     condition: 'New 1-trip',
-    startingPrice: 1900,
-    displayPrice: 'From £1,900 + VAT',
+    startingPrice: 1950,
+    displayPrice: 'From £1,950 + VAT',
     dimensions: '6.1m × 2.4m × 2.6m',
     link: '/container-sales/20ft-containers',
   },
@@ -53,8 +53,8 @@ export const containerPriceRows: ContainerPriceRow[] = [
   {
     size: '40ft',
     condition: 'New 1-trip',
-    startingPrice: 3050,
-    displayPrice: 'From £3,050 + VAT',
+    startingPrice: 3100,
+    displayPrice: 'From £3,100 + VAT',
     dimensions: '12.2m × 2.4m × 2.6m',
     link: '/container-sales/40ft-containers',
   },

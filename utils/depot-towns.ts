@@ -133,7 +133,7 @@ export const birminghamTowns: DepotTown[] = [
       },
       {
         question: 'How much does a shipping container cost in Leicester?',
-        answer: 'Prices depend on size and condition. 20ft low-grade used containers start from £950 + VAT, with new 1-trip options from £1,900 + VAT. Delivery from Birmingham is quoted separately based on your postcode.',
+        answer: 'Prices depend on size and condition. 20ft low-grade used containers start from £950 + VAT, with new 1-trip options from £1,950 + VAT. Delivery from Birmingham is quoted separately based on your postcode.',
       },
     ],
   },

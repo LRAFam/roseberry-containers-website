@@ -313,7 +313,7 @@
         <div class="container-custom max-w-3xl text-center">
           <h2 class="heading-md text-gray-900 mb-4">How Much Does a Shipping Container Cost?</h2>
           <p class="text-gray-600 leading-relaxed mb-6">
-            Prices vary by size, condition and delivery location. 20ft low-grade used containers start from £950 + VAT, 10ft refurbished from £1,650 + VAT, and 40ft used from £1,450 + VAT. New 1-trip containers start from £1,900 + VAT.
+            Prices vary by size, condition and delivery location. 20ft low-grade used containers start from £950 + VAT, 10ft refurbished from £1,650 + VAT, and 40ft used from £1,450 + VAT. New 1-trip containers start from £1,950 + VAT.
           </p>
           <NuxtLink to="/guides/shipping-container-prices-uk" class="inline-flex items-center gap-2 text-primary-700 font-semibold hover:text-primary-900 transition-colors">
             Read our full UK container price guide

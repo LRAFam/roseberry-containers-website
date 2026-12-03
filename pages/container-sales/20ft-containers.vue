@@ -44,7 +44,7 @@ const faqs = [
   containerSalesFaqs[0],
   {
     question: 'How much does a 20ft shipping container cost in the UK?',
-    answer: 'Low-grade used 20ft containers start from £950 + VAT. New 1-trip 20ft containers start from £1,900 + VAT. Delivery is additional. Contact us for an exact quote for your location.',
+    answer: 'Low-grade used 20ft containers start from £950 + VAT. New 1-trip 20ft containers start from £1,950 + VAT. Delivery is additional. Contact us for an exact quote for your location.',
   },
   containerSalesFaqs[1],
   containerSalesFaqs[2],
@@ -61,7 +61,7 @@ const otherSizes = [
 useHead({
   title: 'Buy 20ft Shipping Containers UK | New & Used For Sale | Roseberry',
   meta: [
-    { name: 'description', content: `Buy 20ft shipping containers in the UK. Low grade used from £950 + VAT, new 1-trip from £1,900 + VAT. Nationwide delivery from ${DEPOT_COUNT} UK depots. Get a free quote today.` },
+    { name: 'description', content: `Buy 20ft shipping containers in the UK. Low grade used from £950 + VAT, new 1-trip from £1,950 + VAT. Nationwide delivery from ${DEPOT_COUNT} UK depots. Get a free quote today.` },
     { property: 'og:title', content: 'Buy 20ft Shipping Containers UK | Roseberry Containers' },
     { property: 'og:description', content: 'Buy new 1-trip and used 20ft shipping containers with nationwide UK delivery. Same-day response, transparent pricing.' },
     { property: 'og:url', content: canonical },

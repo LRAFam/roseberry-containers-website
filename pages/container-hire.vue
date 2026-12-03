@@ -8,6 +8,7 @@
             <p class="hire-intro">Short and long-term hire across the UK</p>
             <h1 id="hire-title">Shipping container hire</h1>
             <p class="hire-description">Hire a 10ft, 20ft or 40ft container for your site, business or home. We arrange delivery to your location and collection when the hire ends.</p>
+            <p class="hire-hero-prices"><span>20ft from <strong>£1 a day</strong></span><span>40ft from <strong>£1.50 a day</strong></span></p>
             <div class="hire-actions">
               <a href="#enquire" class="hire-button">Get a hire quote</a>
               <a href="tel:07793251550" class="hire-call">Call 07793 251550</a>
@@ -36,6 +37,7 @@
               <img :src="container.image" :alt="`${container.size} hire container`" loading="lazy">
               <div class="hire-card-content">
                 <h3>{{ container.size }} container</h3>
+                <p v-if="container.price" class="hire-price">{{ container.price }}</p>
                 <p class="hire-dimensions">{{ container.dimensions }}<span>Approximate external dimensions (L × W × H)</span></p>
                 <p class="hire-card-description">{{ container.description }}</p>
                 <a href="#enquire" class="hire-card-link" :aria-label="`Get a ${container.size} hire quote`">Ask about {{ container.size }} hire</a>
@@ -95,8 +97,8 @@ const hireFaqs = [
 
 const containers = [
   { size: '10ft', image: '/container-10ft.jpg', dimensions: '3.0 × 2.4 × 2.6m', description: 'For tools, garden equipment and storage on smaller sites.' },
-  { size: '20ft', image: '/container-20ft.jpg', dimensions: '6.1 × 2.4 × 2.6m', description: 'For construction materials, business stock and event equipment.' },
-  { size: '40ft', image: '/container-40ft.jpg', dimensions: '12.2 × 2.4 × 2.6m', description: 'For bulk storage, larger equipment and warehouse overflow.' },
+  { size: '20ft', image: '/container-20ft.jpg', dimensions: '6.1 × 2.4 × 2.6m', price: 'From £1 a day', description: 'For construction materials, business stock and event equipment.' },
+  { size: '40ft', image: '/container-40ft.jpg', dimensions: '12.2 × 2.4 × 2.6m', price: 'From £1.50 a day', description: 'For bulk storage, larger equipment and warehouse overflow.' },
 ]
 
 const hireSteps = [
@@ -109,7 +111,7 @@ const hireSteps = [
 useHead({
   title: 'Container Hire | Roseberry Containers',
   meta: [
-    { name: 'description', content: 'Flexible shipping container hire delivered to your site. 10ft, 20ft and 40ft containers available for short and long-term hire across the UK. Call Roseberry Containers today.' },
+    { name: 'description', content: 'Shipping container hire delivered to your site. 20ft containers from £1 a day and 40ft from £1.50 a day, plus 10ft units, for short and long-term hire across the UK.' },
     { property: 'og:title', content: 'Container Hire | Roseberry Containers' },
     { property: 'og:description', content: 'Flexible shipping container hire delivered anywhere in the UK. 10ft, 20ft and 40ft for short and long-term hire. Same-day response.' },
     { property: 'og:url', content: 'https://www.roseberrycontainers.com/container-hire' },
@@ -200,6 +202,10 @@ const useCases = [
 .hire-card > img { width: 100%; height: 230px; object-fit: cover; }
 .hire-card-content { padding: 26px; display: flex; flex-direction: column; flex: 1; }
 .hire-card h3 { font-size: 26px; font-weight: 600; letter-spacing: -.03em; margin-bottom: 20px; }
+.hire-card h3:has(+ .hire-price) { margin-bottom: 6px; }
+.hire-price { font-size: 17px; font-weight: 600; color: #8a6a1f; margin-bottom: 18px; }
+.hire-hero-prices { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 18px; font-size: 15px; color: #d7e2da; }
+.hire-hero-prices strong { color: #dfc27b; font-weight: 600; }
 .hire-dimensions { font-size: 15px; }
 .hire-dimensions span { display: block; color: #687364; font-size: 11px; line-height: 1.6; margin-top: 5px; }
 .hire-card-description { font-size: 14px; color: #5b685f; line-height: 1.8; margin: 20px 0 24px; flex: 1; }

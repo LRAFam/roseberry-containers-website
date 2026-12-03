@@ -35,6 +35,8 @@
         </div>
       </section>
 
+      <FreeGuideBanner />
+
       <section class="section-padding storage-facilities" aria-labelledby="facilities-title">
         <div class="container-custom storage-facilities-grid">
           <div><h2 id="facilities-title">Security and access</h2><p>CCTV operates 24 hours a day. Access to your unit is during the site hours shown above.</p></div>
