@@ -67,3 +67,7 @@
     background-clip: text;
   }
 }
+
+/* Festive snow host: content stays above the snow canvas */
+.festive-host { position: relative; overflow: hidden; }
+.festive-host > :not(.festive-snow) { position: relative; z-index: 2; }

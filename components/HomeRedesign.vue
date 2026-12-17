@@ -3,15 +3,17 @@
 
 <a class="skip" href="#main-content">Skip to content</a>
 
+<FestiveBanner />
 <header>
 <div class="wrap masthead"><a href="/" aria-label="Roseberry Containers home"><img class="logo" src="/logo-nav.png" alt="Roseberry Containers" width="1423" height="458"></a>
 <p class="brand-note">Based in Teesside.<br> Delivering across the UK.</p><a class="header-phone" href="tel:07793251550"><small>Speak to the team</small>07793 251550</a><a class="button gold header-quote" href="#contact">Get a quote </a><button ref="menuButton" class="menu-button" type="button" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen" aria-controls="primary-nav">Menu <span aria-hidden="true">☰</span></button>
 </div>
 <nav id="primary-nav" class="wrap navigation" :class="{ open: menuOpen }" @click="closeNavigation" aria-label="Main navigation"><a href="/" aria-current="page">Home</a><a href="/container-sales">Container Sales</a><a href="/container-hire">Container Hire</a><a href="/container-conversions">Conversions</a><a href="/self-storage">Self Storage</a><a href="/blog">Blog &amp; Guides</a><a href="#contact">Contact</a><a class="nav-depots" href="#depots">Our UK depots </a>
 </nav>
+<FestiveLights />
 </header>
 <main id="main-content">
-<section ref="heroSection" class="hero" aria-labelledby="hero-title"><svg class="season-web seasonal" viewBox="0 0 160 160" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M0 0L160 0M0 0L155 48M0 0L125 98M0 0L80 140M0 0L0 160"/><path d="M30 0Q25 8 29 9Q20 12 24 19Q13 20 15 27Q5 26 0 30M65 0Q56 18 62 19Q46 26 50 40Q31 44 30 58Q11 54 0 65M105 0Q90 29 100 31Q77 43 82 66Q51 72 49 95Q18 89 0 105M150 0Q128 42 144 44Q112 62 118 94Q74 104 70 135Q25 128 0 150"/></g></svg>
+<section ref="heroSection" class="hero" aria-labelledby="hero-title"><FestiveSnow /><svg class="season-web seasonal" viewBox="0 0 160 160" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M0 0L160 0M0 0L155 48M0 0L125 98M0 0L80 140M0 0L0 160"/><path d="M30 0Q25 8 29 9Q20 12 24 19Q13 20 15 27Q5 26 0 30M65 0Q56 18 62 19Q46 26 50 40Q31 44 30 58Q11 54 0 65M105 0Q90 29 100 31Q77 43 82 66Q51 72 49 95Q18 89 0 105M150 0Q128 42 144 44Q112 62 118 94Q74 104 70 135Q25 128 0 150"/></g></svg>
 <div class="wrap hero-grid">
 <div class="hero-content">
 <p class="eyebrow">10ft, 20ft and 40ft containers</p>
@@ -26,7 +28,7 @@
 </div>
 </div>
 <div class="hero-visual">
-<div class="hero-image-frame"><svg class="season-bats seasonal" viewBox="0 0 180 90" aria-hidden="true" focusable="false"><defs><path id="bat" d="M0 15Q8 8 9 0L17 10L22 7L27 10L35 0Q36 8 44 15Q32 10 31 23Q24 17 22 29Q20 17 13 23Q12 10 0 15Z"/></defs><g fill="currentColor"><use href="#bat" transform="translate(6 21) rotate(-16) scale(1.25)"/><use href="#bat" transform="translate(94 5) rotate(15) scale(.85)"/><use href="#bat" transform="translate(127 51) rotate(-12) scale(.7)"/></g></svg><img class="hero-photo" src="/images/hero-bg.jpg" alt="Rows of green shipping containers at a depot" width="1024" height="991" fetchpriority="high"><img class="halloween-art" src="/images/seasonal/halloween-corner.png" alt="" width="800" height="533" aria-hidden="true">
+<div class="hero-image-frame"><svg class="season-bats seasonal" viewBox="0 0 180 90" aria-hidden="true" focusable="false"><defs><path id="bat" d="M0 15Q8 8 9 0L17 10L22 7L27 10L35 0Q36 8 44 15Q32 10 31 23Q24 17 22 29Q20 17 13 23Q12 10 0 15Z"/></defs><g fill="currentColor"><use href="#bat" transform="translate(6 21) rotate(-16) scale(1.25)"/><use href="#bat" transform="translate(94 5) rotate(15) scale(.85)"/><use href="#bat" transform="translate(127 51) rotate(-12) scale(.7)"/></g></svg><img class="hero-photo" src="/images/hero-bg.jpg" alt="Rows of green shipping containers at a depot" width="1024" height="991" fetchpriority="high"><FestiveGreetingCard /><img class="halloween-art" src="/images/seasonal/halloween-corner.png" alt="" width="800" height="533" aria-hidden="true">
 </div><a class="hero-story" href="https://www.tiktok.com/@roseberrygroup1/video/7694342016905334019" target="_blank" rel="noopener"><span class="story-thumb"><img src="/images/video-stories/7694342016905334019.jpg" alt="" width="576" height="1018"><span aria-hidden="true">▶</span></span><span><small>Watch a delivery on TikTok</small><strong>A 20ft container arriving on site</strong></span><span class="sr-only">Watch on TikTok, opens in a new tab</span></a>
 </div>
 </div>
@@ -227,6 +229,7 @@
 </section>
 </main>
 <footer>
+<FestiveFooterSnow class="festive-footer-snow" />
 <div class="wrap footer-grid">
 <div class="footer-brand"><img src="/logo-nav.png" alt="Roseberry Containers" width="1423" height="458" loading="lazy">
 <p>Container sales, hire, conversions<br> and self storage.</p><a href="https://www.facebook.com/profile.php?id=100090823632941" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@roseberrygroup1" target="_blank" rel="noopener">TikTok</a> &nbsp; <a href="https://www.instagram.com/roseberrystorage/" target="_blank" rel="noopener">Instagram</a>
@@ -244,6 +247,7 @@
 </div>
 <nav class="wrap footer-depots" aria-label="Depot locations"><a v-for="depot in depots" :key="depot.slug" :href="`/depots/${depot.slug}`">{{ depot.name }}</a>
 </nav>
+<div v-if="festive" class="wrap festive-footer-note"><p class="festive-footer-greeting"><span aria-hidden="true">✦</span> {{ FESTIVE.footerText }} <span aria-hidden="true">✦</span></p><p>{{ FESTIVE.closureText }}</p></div>
 <div class="wrap footer-bottom"><span>© {{ year }} Roseberry Containers</span><span>Container sales, hire, conversions and self storage</span>
 </div>
 </footer>
@@ -256,6 +260,9 @@
 import { depots } from '~/utils/depots'
 import { sendContainerEnquiry } from '~/utils/submitContainerEnquiry'
 import { halloweenIsActive, HALLOWEEN_END } from '~/utils/halloween'
+import { FESTIVE } from '~/utils/seasonal'
+
+const festive = useFestive()
 
 const config = useRuntimeConfig()
 const year = new Date().getFullYear()
@@ -332,6 +339,12 @@ async function submitEnquiry() {
 
 </script>
 <style scoped>
+/* Christmas theme hooks */
+header{position:relative;z-index:6}
+.hero-grid{position:relative;z-index:2}
+.festive-footer-snow{margin-top:-52px;margin-bottom:34px}
+.festive-footer-note{text-align:center;font-size:13px;padding-block:18px 4px;color:#a9b39c}
+.festive-footer-greeting{color:#dfc27b;margin-bottom:4px}
 
 .roseberry-home { font-weight:400; }
 .roseberry-home p { margin-top:0; }

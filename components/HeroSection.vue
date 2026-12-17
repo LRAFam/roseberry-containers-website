@@ -1,5 +1,6 @@
 <template>
   <section class="home-hero" aria-labelledby="hero-title">
+    <FestiveSnow />
     <div class="container-custom hero-layout">
       <div class="hero-copy">
         <p class="home-eyebrow">Roseberry Containers · Nationwide supply</p>
@@ -13,6 +14,7 @@
       </div>
       <figure class="hero-photo">
         <img src="/images/hero-bg.jpg" alt="Rows of green shipping containers at a depot" width="1024" height="991" fetchpriority="high" loading="eager">
+        <FestiveGreetingCard />
       </figure>
     </div>
     <div class="hero-foot"><div class="container-custom"><NuxtLink to="/container-sales/nationwide">Delivery from {{ DEPOT_COUNT }} UK depots</NuxtLink><a href="tel:07793251550">Call us <strong>07793 251550</strong></a></div></div>
@@ -25,7 +27,12 @@ import { DEPOT_COUNT } from '~/utils/depots'
 .home-hero {
   background:#153e2c;
   color:#fff;
+  position:relative;
+  overflow:hidden;
 }
+
+.hero-layout, .hero-foot { position:relative; z-index:2; }
+.home-hero :deep(.festive-snow) { z-index:3; }
 
 .hero-layout {
   display:grid;

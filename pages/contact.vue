@@ -14,6 +14,7 @@
           <div class="contact-details">
             <h2>Speak to the team</h2>
             <p class="opening-hours">Call us 24 hours a day</p>
+            <p v-if="festive" class="festive-closure"><span aria-hidden="true">✦</span> {{ FESTIVE.closureText }}</p>
             <div class="contact-method"><h3>Call us</h3><a class="phone-primary" href="tel:07793251550">07793 251550</a><a class="phone-secondary" href="tel:07873082655">07873 082655</a></div>
             <div class="contact-method"><h3>Email</h3><a class="email-link" href="mailto:james@roseberrycontainers.com">james@roseberrycontainers.com</a></div>
             <a class="whatsapp-link" href="https://wa.me/447793251550" target="_blank" rel="noopener noreferrer">Message us on WhatsApp <span aria-hidden="true">↗</span></a>
@@ -35,6 +36,8 @@
 </template>
 
 <script setup lang="ts">
+import { FESTIVE } from '~/utils/seasonal'
+const festive = useFestive()
 useHead({
   title: 'Contact Us | Roseberry Containers',
   meta: [
@@ -72,6 +75,8 @@ const services = [
 .contact-details { padding-top: 12px; }
 .contact-page h2 { font-size: 28px; font-weight: 650; letter-spacing: -.03em; color: #173e2c; line-height: 1.2; }
 .opening-hours { margin-top: 14px; color: #596852; font-size: 14px; }
+.festive-closure { margin-top: 10px; padding: 10px 14px; background: #6b0d14; color: #f5e6c4; border-left: 3px solid #dfc27b; border-radius: 4px; font-size: 14px; }
+.festive-closure span { color: #dfc27b; }
 .contact-method { margin-top: 30px; padding-top: 24px; border-top: 1px solid #d9e2d2; }
 .contact-method h3 { color: #607059; font-size: 13px; margin-bottom: 10px; }
 .contact-method a { display: block; width: fit-content; color: #173e2c; }

@@ -1,5 +1,6 @@
 <template>
   <header class="bg-primary-950 shadow-md sticky top-0 z-50">
+    <FestiveBanner />
     <nav class="container-custom">
       <div class="flex items-center justify-between h-16">
         <!-- Logo -->
@@ -119,6 +120,7 @@
         </div>
       </Transition>
     </nav>
+    <FestiveLights />
   </header>
 </template>
 

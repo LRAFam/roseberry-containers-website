@@ -2,7 +2,8 @@
   <div class="hire-page refined-page">
     <Header />
     <main>
-      <section class="hire-hero" aria-labelledby="hire-title">
+      <section class="hire-hero festive-host" aria-labelledby="hire-title">
+        <FestiveSnow />
         <div class="container-custom hire-hero-grid">
           <div>
             <p class="hire-intro">Short and long-term hire across the UK</p>

@@ -2,7 +2,8 @@
   <div class="conversions-page refined-page">
     <Header />
     <main>
-      <section class="conversion-hero" aria-labelledby="conversion-title">
+      <section class="conversion-hero festive-host" aria-labelledby="conversion-title">
+        <FestiveSnow tone="light" />
         <div class="container-custom conversion-hero-grid">
           <div class="conversion-copy">
             <p class="conversion-intro">Built at our Teesside yard</p>
