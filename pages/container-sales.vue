@@ -4,6 +4,7 @@
     <main>
       <!-- Hero Section -->
       <section class="sales-hero relative text-white overflow-hidden">
+        <FestiveSnow />
         <div class="sales-hero-image absolute inset-0">
           <img src="/container-20ft.jpg" alt="Buy shipping containers for sale across the UK" class="w-full h-full object-cover" fetchpriority="high" />
           <div class="sales-hero-overlay absolute inset-0"></div>

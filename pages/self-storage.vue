@@ -2,7 +2,8 @@
   <div class="storage-page refined-page">
     <Header />
     <main>
-      <section class="storage-intro" aria-labelledby="storage-title">
+      <section class="storage-intro festive-host" aria-labelledby="storage-title">
+        <FestiveSnow tone="light" />
         <div class="container-custom storage-intro-grid">
           <div class="storage-copy">
             <p class="storage-local">Westerby Road, Middlesbrough</p>

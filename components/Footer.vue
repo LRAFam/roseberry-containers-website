@@ -1,5 +1,6 @@
 <template>
   <footer class="bg-gray-900 text-gray-300">
+    <FestiveFooterSnow />
     <div class="container-custom py-12">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         <!-- Company Info -->
@@ -124,6 +125,8 @@
       </div>
 
       <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm">
+        <p v-if="festive" class="text-amber-200 mb-2"><span aria-hidden="true">✦</span> {{ FESTIVE.footerText }} <span aria-hidden="true">✦</span></p>
+        <p v-if="festive" class="text-gray-400 mb-2">{{ FESTIVE.closureText }}</p>
         <p>&copy; {{ currentYear }} Roseberry Containers. All rights reserved.</p>
       </div>
     </div>
@@ -132,6 +135,9 @@
 
 <script setup lang="ts">
 import { depots, depotPagePath } from '~/utils/depots'
+import { FESTIVE } from '~/utils/seasonal'
+
+const festive = useFestive()
 
 const currentYear = new Date().getFullYear()
 </script>
