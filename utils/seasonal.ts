@@ -7,9 +7,9 @@ export const FESTIVE = {
   start: { month: 12, day: 1 },
   end: { month: 1, day: 6 },
   // PLACEHOLDER: banner wording — swap for the client's own message.
-  bannerText: "Season's greetings from Roseberry Containers. We're closed 25 December to 2 January.",
+  bannerText: "Season's greetings from Roseberry Containers. Our office is closed 25 December to 2 January; phone lines stay open.",
   // Christmas closure, shown in the footer and on the contact page.
-  closureText: 'Christmas closure: closed from Christmas Day (25 December) to 2 January.',
+  closureText: 'Christmas hours: our office is closed from Christmas Day (25 December) to 2 January. Phone lines stay open throughout.',
   bannerLinkText: 'Get a quote',
   bannerLinkTo: '/contact',
   // PLACEHOLDER: greeting card on the homepage photo.
