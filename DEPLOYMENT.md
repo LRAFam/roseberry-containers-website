@@ -62,8 +62,8 @@ Create a `.env` file in the project root (see `.env.example` for a template).
 | `NUXT_PUBLIC_API_BASE` | Roseberry Assistant API URL for chat only (e.g. `https://roseberry-assistant-production.up.railway.app`) |
 | `NUXT_PUBLIC_CLIENT_ID` | Client UUID — scopes blog posts and public API requests |
 | Canonical origin | Fixed by `SITE_URL` in `utils/depots.ts`; do not set a preview host or a variable name as the canonical URL |
-| `NUXT_PUBLIC_PLAUSIBLE_DOMAIN` | Plausible Analytics domain (optional) |
-| `NUXT_PUBLIC_GA_ID` | Google Analytics 4 measurement ID, e.g. `G-XXXXXXXXXX` (optional) |
+| `NUXT_PUBLIC_PLAUSIBLE_DOMAIN` | Plausible Analytics domain, `roseberrycontainers.com`. Redeploy after setting. Add Plausible goals named exactly `Enquiry sent`, `Phone click`, `WhatsApp click` and `Email click` |
+| `NUXT_PUBLIC_GA_ID` | Google Analytics 4 measurement ID, e.g. `G-XXXXXXXXXX` (optional; sets cookies, so add a consent banner first) |
 | `NUXT_PUBLIC_TRUSTPILOT_BUSINESS_UNIT_ID` | Trustpilot Business Unit ID for the TrustBox widget |
 | `NUXT_PUBLIC_TRUSTPILOT_DOMAIN` | Your Trustpilot domain (default: `roseberrycontainers.co.uk`) |
 

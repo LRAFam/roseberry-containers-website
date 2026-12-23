@@ -13,6 +13,7 @@
 </template>
 
 <script setup lang="ts">
+import { trackEvent } from '~/utils/trackEvent'
 const config = useRuntimeConfig()
 const clientId = config.public.clientId
 
@@ -49,6 +50,7 @@ const submitForm = async () => {
       throw new Error(readApiError(data, 'Submission failed'))
     }
 
+    trackEvent('Enquiry sent', { form: 'Contact' })
     submitSuccess.value = true
     submitMessage.value = "Thank you! We'll get back to you soon."
 
