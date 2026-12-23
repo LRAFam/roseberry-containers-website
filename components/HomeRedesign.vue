@@ -259,6 +259,7 @@
 
 import { depots } from '~/utils/depots'
 import { sendContainerEnquiry } from '~/utils/submitContainerEnquiry'
+import { trackEvent } from '~/utils/trackEvent'
 import { halloweenIsActive, HALLOWEEN_END } from '~/utils/halloween'
 import { FESTIVE } from '~/utils/seasonal'
 
@@ -325,6 +326,7 @@ async function submitEnquiry() {
   submitFailed.value = false
   try {
     await sendContainerEnquiry(form, selectedSize.value, config.public.clientId)
+    trackEvent('Enquiry sent', { form: 'Homepage' })
     submitMessage.value = 'Thank you. Your enquiry has been received and we’ll get back to you soon.'
     Object.assign(form, { name: '', email: '', phone: '', subject: '', message: '' })
     selectedSize.value = 'Not sure'

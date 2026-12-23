@@ -1,9 +1,10 @@
 import { depotPageUrl, SITE_URL } from './depots'
 import { containerOfferCatalogSchema } from './container-product-data'
 
+// Checked on Trustpilot 23 December 2026. Update both figures together.
 export const TRUSTPILOT_RATING = {
-  ratingValue: 4.3,
-  reviewCount: 10,
+  ratingValue: 4.7,
+  reviewCount: 30,
   bestRating: 5,
 } as const
 

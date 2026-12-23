@@ -45,7 +45,7 @@
                 <div class="text-xs text-amber-300/70 mt-1 uppercase tracking-wide">New Stock</div>
               </div>
               <div class="text-center">
-                <div class="text-2xl font-bold hero-gold-text">4.3★</div>
+                <div class="text-2xl font-bold hero-gold-text">{{ TRUSTPILOT_RATING.ratingValue }}★</div>
                 <div class="text-xs text-amber-300/70 mt-1 uppercase tracking-wide">Trustpilot</div>
               </div>
             </div>
@@ -438,8 +438,9 @@
 </template>
 
 <script setup lang="ts">
-import { containerSalesFaqs, faqPageSchema, localBusinessProvider } from '~/utils/container-sales-seo'
+import { containerSalesFaqs, faqPageSchema, localBusinessProvider, TRUSTPILOT_RATING } from '~/utils/container-sales-seo'
 import { DEPOT_COUNT } from '~/utils/depots'
+import { trackEvent } from '~/utils/trackEvent'
 
 const route = useRoute()
 
@@ -570,6 +571,7 @@ const submitEnquiry = async () => {
       throw new Error(String(data.message ?? data.statusMessage ?? data.error ?? 'Submission failed'))
     }
 
+    trackEvent('Enquiry sent', { form: 'Container sales' })
     enquirySuccess.value = true
     enquiryMessage.value = "Thanks! We'll be in touch shortly."
     setTimeout(() => { enquiryOpen.value = false }, 2500)

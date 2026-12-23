@@ -23,8 +23,8 @@
               <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
             </svg>
           </div>
-          <span class="text-2xl font-bold text-gray-900">4.3</span>
-          <span class="text-gray-500 text-sm">· 10 reviews</span>
+          <span class="text-2xl font-bold text-gray-900">{{ TRUSTPILOT_RATING.ratingValue }}</span>
+          <span class="text-gray-500 text-sm">· {{ TRUSTPILOT_RATING.reviewCount }} reviews</span>
         </div>
         <p class="text-gray-500 text-sm">Verified reviews on Trustpilot</p>
       </div>
@@ -107,6 +107,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import { TRUSTPILOT_RATING } from '~/utils/container-sales-seo'
 
 const scrollContainer = ref<HTMLElement | null>(null)
 
