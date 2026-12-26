@@ -1,16 +1,15 @@
 <template>
-  <div v-if="festive" class="festive-card">
+  <div v-if="messages" class="festive-card">
     <span class="star" aria-hidden="true">✦</span>
     <div>
-      <p class="kicker">{{ FESTIVE.cardKicker }}</p>
-      <p class="text">{{ FESTIVE.cardText }}</p>
+      <p class="kicker">{{ messages.cardKicker }}</p>
+      <p class="text">{{ messages.cardText }}</p>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { FESTIVE } from '~/utils/seasonal'
-const festive = useFestive()
+const { messages } = useSeason()
 </script>
 
 <style scoped>
