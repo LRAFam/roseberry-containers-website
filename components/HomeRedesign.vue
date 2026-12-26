@@ -202,6 +202,16 @@
 </p>
 </div>
 </section>
+<section class="recent-reviews" aria-labelledby="recent-reviews-title">
+<div class="wrap">
+<div class="recent-reviews-heading">
+<h2 id="recent-reviews-title">Recent Trustpilot reviews</h2>
+<p><strong>{{ TRUSTPILOT_RATING.ratingValue }} out of {{ TRUSTPILOT_RATING.bestRating }}</strong> from {{ TRUSTPILOT_RATING.reviewCount }} reviews</p>
+</div>
+<ul class="recent-reviews-grid"><li v-for="review in recentReviews" :key="review.name"><span class="review-stars" role="img" aria-label="Rated 5 out of 5">★★★★★</span><blockquote>“{{ review.quote }}”</blockquote><p><strong>{{ review.name }}</strong><span>{{ review.date }}</span></p></li></ul>
+<a class="line-link" href="https://uk.trustpilot.com/review/roseberrycontainers.com" target="_blank" rel="noopener">Read all our reviews on Trustpilot<span class="sr-only"> (opens in a new tab)</span></a>
+</div>
+</section>
 <section ref="contactSection" class="section contact" id="contact" aria-labelledby="contact-title">
 <div class="wrap contact-layout">
 <div>
@@ -260,8 +270,17 @@
 import { depots } from '~/utils/depots'
 import { sendContainerEnquiry } from '~/utils/submitContainerEnquiry'
 import { trackEvent } from '~/utils/trackEvent'
+import { TRUSTPILOT_RATING } from '~/utils/container-sales-seo'
 
 const { season, closure, messages, refresh: updateSeason } = useSeason()
+
+// Exact extracts from 5-star Trustpilot reviews, newest first. Checked 26 December 2026.
+// Refresh alongside TRUSTPILOT_RATING.
+const recentReviews = [
+  { name: 'Glyn', date: '4 December 2026', quote: 'Got a used 20ft container, came really quick and exactly as described…' },
+  { name: 'Craig Manders', date: '23 October 2026', quote: 'These guys are brilliant, top notch communications from start to finish…' },
+  { name: 'Dan', date: '23 September 2026', quote: 'Absolutely brilliant service from start to finish.' },
+]
 
 const config = useRuntimeConfig()
 const year = new Date().getFullYear()
@@ -690,5 +709,18 @@ form { border-radius: 7px; padding: 32px; }
 .form-error { color:#952c22; }
 .button:disabled { opacity:.65; cursor:wait; }
 @media(max-width:640px){.mobile-contact{right:88px;border-radius:0 6px 0 0}.roseberry-home{padding-bottom:62px}}
+
+
+/* Recent Trustpilot reviews */
+.recent-reviews { padding-block: 64px; background: var(--stone); }
+.recent-reviews-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px 40px; flex-wrap: wrap; margin-bottom: 28px; }
+.recent-reviews-heading p { margin: 0; }
+.recent-reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; list-style: none; margin: 0 0 24px; padding: 0; }
+.recent-reviews-grid li { display: flex; flex-direction: column; padding: 24px; background: #f3f1e6; border: 1px solid var(--line); border-radius: var(--control-radius); }
+.review-stars { color: #00793a; font-size: 18px; letter-spacing: .12em; line-height: 1; }
+.recent-reviews-grid blockquote { margin: 16px 0 20px; font-size: 17px; line-height: 1.55; }
+.recent-reviews-grid li p { margin: auto 0 0; font-size: 14px; }
+.recent-reviews-grid li p span { display: block; color: var(--muted); font-size: 13px; }
+@media(max-width:800px){.recent-reviews{padding-block:46px}.recent-reviews-grid{grid-template-columns:1fr;gap:14px}.recent-reviews-grid li{padding:20px}}
 
 </style>
