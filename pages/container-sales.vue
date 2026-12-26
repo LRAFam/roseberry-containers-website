@@ -33,7 +33,7 @@
             </div>
             <div class="grid grid-cols-4 gap-4 max-w-lg border-t border-amber-500/20 pt-8">
               <div class="text-center">
-                <div class="text-2xl font-bold hero-gold-text">500+</div>
+                <div class="text-2xl font-bold hero-gold-text">1,000+</div>
                 <div class="text-xs text-amber-300/70 mt-1 uppercase tracking-wide">Sold</div>
               </div>
               <div class="text-center border-x border-white/10">
