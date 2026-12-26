@@ -125,8 +125,8 @@
       </div>
 
       <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm">
-        <p v-if="festive" class="text-amber-200 mb-2"><span aria-hidden="true">✦</span> {{ FESTIVE.footerText }} <span aria-hidden="true">✦</span></p>
-        <p v-if="festive" class="text-gray-400 mb-2">{{ FESTIVE.closureText }}</p>
+        <p v-if="messages" class="text-amber-200 mb-2"><span aria-hidden="true">✦</span> {{ messages.footer }} <span aria-hidden="true">✦</span></p>
+        <p v-if="closure" class="text-gray-400 mb-2">{{ closure.text }}</p>
         <p>&copy; {{ currentYear }} Roseberry Containers. All rights reserved.</p>
       </div>
     </div>
@@ -135,9 +135,8 @@
 
 <script setup lang="ts">
 import { depots, depotPagePath } from '~/utils/depots'
-import { FESTIVE } from '~/utils/seasonal'
 
-const festive = useFestive()
+const { closure, messages } = useSeason()
 
 const currentYear = new Date().getFullYear()
 </script>

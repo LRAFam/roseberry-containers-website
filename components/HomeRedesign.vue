@@ -247,7 +247,7 @@
 </div>
 <nav class="wrap footer-depots" aria-label="Depot locations"><a v-for="depot in depots" :key="depot.slug" :href="`/depots/${depot.slug}`">{{ depot.name }}</a>
 </nav>
-<div v-if="festive" class="wrap festive-footer-note"><p class="festive-footer-greeting"><span aria-hidden="true">✦</span> {{ FESTIVE.footerText }} <span aria-hidden="true">✦</span></p><p>{{ FESTIVE.closureText }}</p></div>
+<div v-if="messages || closure" class="wrap festive-footer-note"><p v-if="messages" class="festive-footer-greeting"><span aria-hidden="true">✦</span> {{ messages.footer }} <span aria-hidden="true">✦</span></p><p v-if="closure">{{ closure.text }}</p></div>
 <div class="wrap footer-bottom"><span>© {{ year }} Roseberry Containers</span><span>Container sales, hire, conversions and self storage</span>
 </div>
 </footer>
@@ -260,14 +260,12 @@
 import { depots } from '~/utils/depots'
 import { sendContainerEnquiry } from '~/utils/submitContainerEnquiry'
 import { trackEvent } from '~/utils/trackEvent'
-import { halloweenIsActive, HALLOWEEN_END } from '~/utils/halloween'
-import { FESTIVE } from '~/utils/seasonal'
 
-const festive = useFestive()
+const { season, closure, messages, refresh: updateSeason } = useSeason()
 
 const config = useRuntimeConfig()
 const year = new Date().getFullYear()
-const halloweenActive = ref(false)
+const halloweenActive = computed(() => season.value === 'halloween')
 const menuOpen = ref(false)
 const menuButton = ref<HTMLButtonElement | null>(null)
 const heroSection = ref<HTMLElement | null>(null)
@@ -280,7 +278,7 @@ const isSubmitting = ref(false)
 const submitMessage = ref('')
 const submitFailed = ref(false)
 let observer: IntersectionObserver | undefined
-let seasonTimer: ReturnType<typeof setTimeout> | undefined
+let seasonTimer: ReturnType<typeof setInterval> | undefined
 
 function closeNavigation(event: MouseEvent) {
   if ((event.target as HTMLElement).closest('a')) menuOpen.value = false
@@ -298,13 +296,9 @@ function chooseSize(size: string) {
     suggestedSubject.value = form.subject
   }
 }
-function updateSeason() {
-  halloweenActive.value = halloweenIsActive()
-}
 onMounted(() => {
-  updateSeason()
-  const untilEnd = HALLOWEEN_END - Date.now()
-  if (untilEnd > 0 && untilEnd <= 2147483647) seasonTimer = setTimeout(updateSeason, untilEnd)
+  // Pages left open still change theme on time.
+  seasonTimer = setInterval(updateSeason, 60_000)
   document.addEventListener('visibilitychange', updateSeason)
   const visible = new Set<Element>()
   observer = new IntersectionObserver(entries => {
@@ -316,7 +310,7 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   observer?.disconnect()
-  if (seasonTimer) clearTimeout(seasonTimer)
+  if (seasonTimer) clearInterval(seasonTimer)
   document.removeEventListener('visibilitychange', updateSeason)
 })
 async function submitEnquiry() {

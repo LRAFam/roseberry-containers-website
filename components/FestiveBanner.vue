@@ -1,30 +1,31 @@
 <template>
-  <div v-if="show" class="festive-banner" role="note">
+  <div v-if="show" class="festive-banner" :class="{ 'new-year': season === 'newyear' }" role="note">
     <div class="container-custom festive-inner">
       <span class="festive-star" aria-hidden="true">✦</span>
-      <span>{{ FESTIVE.bannerText }}</span>
-      <NuxtLink :to="FESTIVE.bannerLinkTo" class="festive-link">{{ FESTIVE.bannerLinkText }} <span aria-hidden="true">→</span></NuxtLink>
+      <span>{{ messages?.banner }} {{ closure?.banner }}</span>
+      <NuxtLink to="/contact" class="festive-link">Get a quote <span aria-hidden="true">→</span></NuxtLink>
       <button type="button" class="festive-close" aria-label="Dismiss festive message" @click="dismiss">×</button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { FESTIVE } from '~/utils/seasonal'
-
-const festive = useFestive()
+const { season, closure, messages } = useSeason()
 const dismissed = ref(false)
-const key = `festive-banner-dismissed-${new Date().getFullYear()}`
+const key = computed(() => `season-banner-dismissed-${season.value}`)
 
+watch(season, () => {
+  try { dismissed.value = sessionStorage.getItem(key.value) === '1' } catch {}
+})
 onMounted(() => {
-  try { dismissed.value = sessionStorage.getItem(key) === '1' } catch {}
+  try { dismissed.value = sessionStorage.getItem(key.value) === '1' } catch {}
 })
 
-const show = computed(() => festive.value && !dismissed.value)
+const show = computed(() => !!messages.value && !dismissed.value)
 
 function dismiss() {
   dismissed.value = true
-  try { sessionStorage.setItem(key, '1') } catch {}
+  try { sessionStorage.setItem(key.value, '1') } catch {}
 }
 </script>
 
@@ -35,6 +36,8 @@ function dismiss() {
   font-size: 13px;
   border-bottom: 1px solid rgba(223, 194, 123, 0.35);
 }
+
+.festive-banner.new-year { background: linear-gradient(90deg, #0c241b, #1d5039 50%, #0c241b); }
 
 .festive-inner {
   display: flex;
@@ -72,4 +75,10 @@ function dismiss() {
   padding: 4px 6px;
 }
 .festive-close:hover { opacity: 1; }
+
+@media (max-width: 640px) {
+  .festive-inner { flex-wrap: nowrap; text-align: left; font-size: 12px; line-height: 1.4; }
+  .festive-star { display: none; }
+  .festive-link { white-space: nowrap; }
+}
 </style>
